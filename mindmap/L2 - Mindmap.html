@@ -153,6 +153,17 @@ header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(-
 header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
 @media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
 @media print{header{position:static;box-shadow:none;clip-path:none}}
+/* expanded card: full width, animation on the left (pinned while reading), notes on the right */
+.card{overflow:clip;scroll-margin-top:72px}
+.card[open]{grid-column:1/-1}
+.card[open] .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.card[open] .content>*{grid-column:2}
+.card[open] .content>.stage{grid-column:1;grid-row:1/span 60;position:sticky;top:72px;margin:0}
+.card[open] .content>.stage+*{margin-top:0}
+.card[open] .stage svg{max-height:300px}
+@media(min-width:1200px){.card[open] .content{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
+@media(max-width:760px){.card[open] .content{display:block}.card[open] .content>.stage{position:relative;top:auto;margin:2px 0 14px}}
+@media print{.card[open]{grid-column:auto}.card[open] .content{display:block}}
 </style>
 </head>
 <body>
@@ -161,7 +172,7 @@ header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.st
 <div class="hub"><strong>✳ Software Testing</strong><span>Basics &amp; Concepts (cont.)</span></div>
 <section class="board">
 
-<details class="card blue" open><summary><div class="top"><span class="emoji">🔄</span><span class="num">01</span></div><div><h2>Software Testing Life Cycle</h2><div class="hint">STLC · Seven phases</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<details class="card blue"><summary><div class="top"><span class="emoji">🔄</span><span class="num">01</span></div><div><h2>Software Testing Life Cycle</h2><div class="hint">STLC · Seven phases</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
 <div class="stage s01" data-stage="s01" role="img" aria-label="Animation: testing moves through the seven STLC phases, from requirement analysis to test closure once the exit criteria are met">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Checkout feature · STLC</span></div>
   <div class="body phs">
@@ -431,10 +442,12 @@ header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.st
 <p class="note">Study tip: every card opens with a short animation of its idea. Cards 01–12 cover testing types and documents; 13–16 introduce the coverage criteria families that Lecture 3 goes deeper into. Use “Print / Save as PDF” to export a printable version.</p>
 </main>
 <script>
-function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+let bulk=false;function setAll(open){bulk=true;document.querySelectorAll('details').forEach(d=>d.open=open);setTimeout(()=>bulk=false,60)}
 // Compact the sticky header after scrolling (hysteresis so the height change can't make it flicker).
 {const hd=document.querySelector('header');let stuck=false;const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
 document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+// A card opened by hand jumps to its own full-width row, so bring it into view.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!bulk)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}));
 
 // Stage engine (same as Lectures 1 and 5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
 // [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.

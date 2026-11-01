@@ -110,6 +110,17 @@ header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(-
 header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
 @media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
 @media print{header{position:static;box-shadow:none;clip-path:none}}
+/* expanded card: full width, animation on the left (pinned while reading), notes on the right */
+.card{overflow:clip;scroll-margin-top:72px}
+.card[open]{grid-column:1/-1}
+.card[open] .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.card[open] .content>*{grid-column:2}
+.card[open] .content>.stage{grid-column:1;grid-row:1/span 60;position:sticky;top:72px;margin:0}
+.card[open] .content>.stage+*{margin-top:0}
+.card[open] .stage svg{max-height:300px}
+@media(min-width:1200px){.card[open] .content{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
+@media(max-width:760px){.card[open] .content{display:block}.card[open] .content>.stage{position:relative;top:auto;margin:2px 0 14px}}
+@media print{.card[open]{grid-column:auto}.card[open] .content{display:block}}
 </style>
 </head>
 <body>
@@ -118,7 +129,7 @@ header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.st
 <div class="hub"><strong>✳ Coverage Criteria</strong><span>Graph coverage · Input space partitioning</span></div>
 <section class="board">
 
-<details class="card blue" open><summary><div class="top"><span class="emoji">🕸️</span><span class="num">01</span></div><div><h2>Graphs: Why &amp; What</h2><div class="hint">N · N0 · Nf · E</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<details class="card blue"><summary><div class="top"><span class="emoji">🕸️</span><span class="num">01</span></div><div><h2>Graphs: Why &amp; What</h2><div class="hint">N · N0 · Nf · E</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
 <div class="stage s01" data-stage="s01" role="img" aria-label="Animation: a graph is built from its four sets: nodes, the initial node, the final node and edges; removing the initial node makes it invalid">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">G = (N, N0, Nf, E)</span><span class="tag bad" data-on="5" style="opacity:0;transition:opacity .4s" data-fade>Not valid</span></div>
   <div class="body"><svg class="gr" data-graph="g01"></svg></div>
@@ -358,10 +369,12 @@ print(y);</pre><svg class="gr" data-graph="gSw"></svg></div>
 <p class="note">Study tip: every card opens with a short animation of its idea. Cards 01–15 build graph coverage from definitions to data flow; 16–18 cover input space partitioning. Use “Print / Save as PDF” to export a printable version.</p>
 </main>
 <script>
-function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+let bulk=false;function setAll(open){bulk=true;document.querySelectorAll('details').forEach(d=>d.open=open);setTimeout(()=>bulk=false,60)}
 // Compact the sticky header after scrolling (hysteresis so the height change can't make it flicker).
 {const hd=document.querySelector('header');let stuck=false;const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
 document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+// A card opened by hand jumps to its own full-width row, so bring it into view.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!bulk)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}));
 
 // Graphs: n = node positions, e = directed edges "a-b" (optional "~bend"), on = steps each part is lit
 // (keys: n<id> node, a-b edge, m<a-b> red dashed overlay, i<id> initial arrow, f<id> final ring).

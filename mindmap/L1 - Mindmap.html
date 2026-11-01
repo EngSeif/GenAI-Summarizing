@@ -162,6 +162,17 @@ header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(-
 header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
 @media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
 @media print{header{position:static;box-shadow:none;clip-path:none}}
+/* expanded card: full width, animation on the left (pinned while reading), notes on the right */
+.card{overflow:clip;scroll-margin-top:72px}
+.card[open]{grid-column:1/-1}
+.card[open] .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.card[open] .content>*{grid-column:2}
+.card[open] .content>.stage{grid-column:1;grid-row:1/span 60;position:sticky;top:72px;margin:0}
+.card[open] .content>.stage+*{margin-top:0}
+.card[open] .stage svg{max-height:300px}
+@media(min-width:1200px){.card[open] .content{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
+@media(max-width:760px){.card[open] .content{display:block}.card[open] .content>.stage{position:relative;top:auto;margin:2px 0 14px}}
+@media print{.card[open]{grid-column:auto}.card[open] .content{display:block}}
 </style>
 </head>
 <body>
@@ -383,7 +394,7 @@ header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.st
 </div>
 <div class="cols"><div><h3>Verification</h3><ul><li>Checks documents (BRD, SRS), design and code</li><li>“Are we building the product right?”</li><li>Did we build the feature to the requirement?</li><li>Static testing: inspection, review, walkthrough</li><li>Comes first; finds bugs early</li></ul></div><div><h3>Validation</h3><ul><li>Tests the actual product</li><li>“Are we building the right product?”</li><li>Does the feature solve the user’s need?</li><li>Dynamic testing: unit, integration, system, acceptance</li><li>Comes later; finds bugs verification can’t catch</li></ul></div></div><h3>Verified but not valid: why?</h3><p><span class="pill">Misunderstood user need</span><span class="pill">Incomplete or missing requirement</span><span class="pill">Ambiguous wording</span><span class="pill">Outdated requirement</span><span class="pill">Missing stakeholder input</span></p></div></details>
 
-<details class="card teal wide" open><summary><div class="top"><span class="emoji">⏪</span><span class="num">14</span></div><div><h2>Shift-Left Testing</h2><div class="hint">Not an SDLC model · Test earlier on the timeline</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<details class="card teal wide"><summary><div class="top"><span class="emoji">⏪</span><span class="num">14</span></div><div><h2>Shift-Left Testing</h2><div class="hint">Not an SDLC model · Test earlier on the timeline</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
 <div class="stage s14" data-stage="s14" data-compact="600" role="img" aria-label="Animation: login test cases move from the Testing phase to the Requirements phase, and the cost to fix a bug drops from high to low">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Login page · Project timeline</span><div class="seg"><span data-t="trad" data-on="0">Traditional</span><span data-t="left" data-on="1">Shift-left</span></div></div>
   <div class="lanes">
@@ -401,10 +412,12 @@ header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.st
 <p class="note">Study tip: every card opens with a short animation of its idea. Work through the SDLC models in order (07 → 12), then read Verification vs Validation and Shift-Left. They explain <i>when</i> testing happens in each model. Use “Print / Save as PDF” to export a printable version.</p>
 </main>
 <script>
-function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+let bulk=false;function setAll(open){bulk=true;document.querySelectorAll('details').forEach(d=>d.open=open);setTimeout(()=>bulk=false,60)}
 // Compact the sticky header after scrolling (hysteresis so the height change can't make it flicker).
 {const hd=document.querySelector('header');let stuck=false;const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
 document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+// A card opened by hand jumps to its own full-width row, so bring it into view.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!bulk)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}));
 
 // Spiral (card 09): eight quarter-turn arcs, revealed one per step.
 document.querySelectorAll('svg[data-spiral]').forEach(svg=>{
