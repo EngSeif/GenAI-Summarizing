@@ -85,15 +85,22 @@ main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,10
 .s06 .msg .tag{width:62px;text-align:center}.s06 .msg span:last-child{flex:1;min-width:0}
 .s06 .tag.sys{background:#eceff2;color:#44566c}.s06 .tag.usr{background:#26384c;color:#fff}
 .s06 .msg .tag.good{width:auto;margin-left:6px}
-/* 07 comparing */
+/* 07 cognitive bias */
+.sb .bg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+.sb .rw{padding:6px 9px;margin-bottom:5px}.sb .rw>div{flex:1;min-width:0}
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.sb .rw.add{border-style:dashed;border-color:var(--edge)}
+.sb .box .btn{margin-top:8px}.sb .box .rs{margin-top:4px}
+.stage.compact.sb .bg{grid-template-columns:1fr}
+/* 08 comparing */
 .s07 .lr{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr 1fr 30px;gap:8px;align-items:center;padding:5px 6px;border-radius:7px;border:1px solid transparent}
 .s07 .lr.hd{padding-top:0;padding-bottom:2px}.s07 .jd{font-weight:700;text-align:right;color:var(--accent)}
-/* 08 context */
+/* 09 context */
 .s08 .pb{padding:8px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#f7f9fa}
 .s08 .pb .rt{margin-bottom:6px}.s08 .cx{display:flex;flex-wrap:wrap;gap:5px;min-height:20px}
 .s08 .cx .tag{white-space:normal}
 .s08 .out{margin-top:10px}
-/* 09 human + AI */
+/* 10 human + AI */
 .s09 .hx{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
 .s09 .rl{align-self:center;font-weight:600;color:#566577}
 .s09 .it{grid-column:var(--c)}.s09 .it.h{grid-row:1}.s09 .it.a{grid-row:2}
@@ -211,7 +218,30 @@ main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,10
 </div>
 <h3>Single-turn</h3><p>One user message and one model response; requests are independent unless context is supplied.</p><h3>Message structure</h3><ul><li><b>Role:</b> who sent it</li><li><b>Content:</b> message text</li><li><b>System:</b> assistant behavior</li><li><b>User:</b> request</li><li><b>Assistant:</b> response or tool call</li><li><b>Tool:</b> result returned by a tool</li></ul><h3>Multi-turn</h3><ul><li>Previous messages are maintained</li><li>History provides context for follow-up questions</li></ul><h3>Simple chatbot</h3><p>System instructions + user/assistant messages + conversation history.</p></div></details>
 
-<details class="card yellow"><summary><div class="top"><span class="emoji">⚖️</span><span class="num">07</span></div><div><h2>Comparing LLMs</h2><div class="hint">Selection · Evaluation</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<details class="card blue wide"><summary><div class="top"><span class="emoji">🪞</span><span class="num">07</span></div><div><h2>Cognitive Bias When Trusting LLMs</h2><div class="hint">Overtrust · Undertrust · How testers judge AI output</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage sb" data-stage="sb" data-compact="560" role="img" aria-label="Animation: three AI-generated login test cases are approved without checking (overtrust), rejected without reading (undertrust), then checked one by one and a missing case is added (calibrated trust)">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">AI-generated test cases · Login</span><div class="seg"><span data-t="ov" data-on="0-1">Overtrust</span><span data-t="un" data-on="2">Undertrust</span><span data-t="ca" data-on="3-4">Calibrated</span></div></div>
+  <div class="body bg">
+    <div>
+      <div class="muted" style="margin-bottom:5px">LLM: “These fully cover the login page.”</div>
+      <div class="rw"><div><div class="rt">TC-1 · Successful login</div><div class="rs">Valid credentials → dashboard</div></div><span class="roll"><span class="tag" data-on="0">Pending</span><span class="tag good" data-on="1">Approved</span><span class="tag bad" data-on="2">Rejected</span><i class="ck" data-on="3-4">✓</i></span></div>
+      <div class="rw"><div><div class="rt">TC-2 · Remember me</div><div class="rs">Reopen browser → still logged in</div></div><span class="roll"><span class="tag" data-on="0">Pending</span><span class="tag good" data-on="1">Approved</span><span class="tag bad" data-on="2">Rejected</span><i class="ck" data-on="3-4" style="--d:.4s">✓</i></span></div>
+      <div class="rw"><div><div class="rt">TC-3 · Invalid password</div><div class="rs">Error shown, stays on login page</div></div><span class="roll"><span class="tag" data-on="0">Pending</span><span class="tag good" data-on="1">Approved</span><span class="tag bad" data-on="2">Rejected</span><i class="ck" data-on="3-4" style="--d:.8s">✓</i></span></div>
+      <div class="rw add fx" data-on="4"><div><div class="rt">TC-4 · Empty fields</div><div class="rs">Added by the tester</div></div><span class="tag good">New</span></div>
+    </div>
+    <div class="stack">
+      <div class="fx box" data-on="0"><div class="rt">Reviewer</div><div class="rs">It sounds confident and well formatted…</div><span class="btn" data-t="ap">Approve all</span></div>
+      <div class="fx box" data-on="1"><div class="rt">Shipped without checking</div><div class="rs">Fluent, confident text is not proof of coverage.</div><span class="tag bad">Missed: empty fields, lockout</span></div>
+      <div class="fx box" data-on="2"><div class="rt">Rewrites all three by hand</div><div class="rs">“It’s AI, so it must be wrong.”</div><span class="tag bad">Correct work thrown away</span></div>
+      <div class="fx box" data-on="3"><div class="rt">Checks each case</div><div class="rs">Against the requirements, one by one</div><span class="tag">Reviewing…</span></div>
+      <div class="fx box" data-on="4"><div class="rt">Keeps 3, adds the missing case</div><div class="rs">Judgment stays with the tester.</div><span class="tag good">Trust, but verify</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Overtrust: accept because it sounds sure</b><b data-on="2">Undertrust: reject because it’s AI</b><b data-on="3-4">Calibrated: verify, then decide</b></span></div>
+</div>
+<div class="cols"><div><h3>What is cognitive bias?</h3><p>The natural tendency of human thinking to deviate from rational judgment.</p><h3>Bias with LLMs</h3><ul><li>Users may <b>overtrust</b> or <b>undertrust</b> an LLM’s responses</li><li>Caused by psychological shortcuts in reasoning</li></ul></div><div><h3>Why it matters in testing</h3><p>It affects how testers evaluate AI-generated:</p><p><span class="pill">Test cases</span><span class="pill">Bug reports</span><span class="pill">Analysis results</span></p></div></div><h3>Slide question · AI-generated login test cases</h3><ul><li><b>TC-1 Successful login:</b> valid credentials → redirected to the dashboard</li><li><b>TC-2 Remember Me:</b> check it, close and reopen the browser → still logged in</li><li><b>TC-3 Invalid password:</b> “Invalid username or password”, stays on the login page</li></ul><p>Before trusting them, ask: are they correct, and what is missing?</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">⚖️</span><span class="num">08</span></div><div><h2>Comparing LLMs</h2><div class="hint">Selection · Evaluation</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
 <div class="stage s07" data-stage="s07" role="img" aria-label="Animation: three models are scored on accuracy and recall, then by an LLM judge, and a human reviewer confirms the best one">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Model comparison</span><span class="btn" data-t="run">Evaluate</span></div>
   <div class="body">
@@ -224,7 +254,7 @@ main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,10
 </div>
 <h3>Model attributes</h3><ul><li>Parameter count</li><li>Training data</li><li>Extensibility and integration</li><li>Quality of responses</li></ul><h3>Objective metrics</h3><ul><li>Accuracy</li><li>Precision</li><li>Recall</li><li>Exact Match</li></ul><h3>Subjective · LLM-as-a-Judge</h3><ul><li>Correctness</li><li>Relevance</li><li>Completeness</li></ul><h3>Human evaluation</h3><p>Human reviewers assess responses, especially when context or expertise matters.</p></div></details>
 
-<details class="card sand"><summary><div class="top"><span class="emoji">🧭</span><span class="num">08</span></div><div><h2>Getting the Most Out of LLMs</h2><div class="hint">Mindset · Technique · Context</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<details class="card sand"><summary><div class="top"><span class="emoji">🧭</span><span class="num">09</span></div><div><h2>Getting the Most Out of LLMs</h2><div class="hint">Mindset · Technique · Context</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
 <div class="stage s08" data-stage="s08" role="img" aria-label="Animation: background, goals and an example are added to a bare prompt, and the output goes from generic to on target">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Prompt context</span><span class="btn ghost" data-t="add">+ Add context</span></div>
   <div class="body">
@@ -240,7 +270,7 @@ main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,10
 </div>
 <h3>Mindset</h3><ul><li>Understand the purpose and value of testing</li><li>Know capabilities and limitations</li><li>Use LLMs in focused, purposeful ways</li></ul><h3>Technique</h3><ul><li>Write clear, precise instructions</li><li>Explore LLM APIs</li><li>Explore AI agents</li></ul><h3>Context</h3><ul><li>Background details</li><li>Goals and requirements</li><li>Examples</li><li>Garbage in, garbage out</li></ul></div></details>
 
-<details class="card gray wide"><summary><div class="top"><span class="emoji">🤝</span><span class="num">09</span></div><div><h2>Human + AI Collaboration</h2><div class="hint">AI enhances human abilities; it does not replace human judgment.</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<details class="card gray wide"><summary><div class="top"><span class="emoji">🤝</span><span class="num">10</span></div><div><h2>Human + AI Collaboration</h2><div class="hint">AI enhances human abilities; it does not replace human judgment.</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
 <div class="stage s09" data-stage="s09" data-compact="560" role="img" aria-label="Animation: a human sets direction, AI drafts test cases, the human flags wrong ones, AI fixes and converts them, and the human approves">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Refund flow · test design</span></div>
   <div class="body">
@@ -273,6 +303,7 @@ const SCENES={
   s04:{poster:1,loop:12600,beats:[[0,'step',0],[1100,'step',1],[4000,'move','gr'],[4800,'click','gr',2],[5300,'rest'],[5800,'step',3],[6500,'step',4],[7300,'step',5],[10600,'move','free'],[11400,'click','free',0],[11900,'rest']]},
   s05:{poster:1,loop:11000,beats:[[1000,'move','lo'],[1800,'drag','hi',1],[3200,'rest'],[6600,'move','hi'],[7400,'drag','lo',0],[8800,'rest']]},
   s06:{poster:4,loop:9600,beats:[[0,'step',0],[1200,'step',1],[2400,'step',2],[3800,'step',3],[5000,'step',4]]},
+  sb:{poster:4,loop:14000,beats:[[0,'step',0],[900,'move','ap'],[1700,'click','ap',1],[2200,'rest'],[4600,'move','un'],[5400,'click','un',2],[5900,'rest'],[8200,'move','ca'],[9000,'click','ca',3],[9500,'rest'],[10800,'step',4]]},
   s07:{poster:4,loop:9600,beats:[[0,'step',0],[900,'move','run'],[1700,'click','run',1],[2200,'rest'],[2900,'step',2],[4100,'step',3],[5300,'step',4]]},
   s08:{poster:3,loop:9000,beats:[[0,'step',0],[1000,'move','add'],[1800,'click','add',1],[3000,'click','add',2],[4200,'click','add',3],[4700,'rest']]},
   s09:{poster:4,loop:10000,beats:[[0,'step',0],[1500,'step',1],[3000,'step',2],[4500,'step',3],[6000,'step',4]]}
