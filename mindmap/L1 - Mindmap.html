@@ -155,6 +155,13 @@ main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,10
 .stage.compact.s14 .tc{padding:4px 9px;border-radius:7px;width:auto!important}.stage.compact.s14 .tc ul{display:none}
 .stage.compact.s14 .wt{display:none}
 @media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+/* sticky header: full-width paper background, compacts once the page scrolls */
+header{position:sticky;top:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);transition:padding .2s}
+header h1{transition:font-size .2s}
+header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(--paper),0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -1px)}
+header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
+@media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
+@media print{header{position:static;box-shadow:none;clip-path:none}}
 </style>
 </head>
 <body>
@@ -395,6 +402,8 @@ main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,10
 </main>
 <script>
 function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+// Compact the sticky header after scrolling (hysteresis so the height change can't make it flicker).
+{const hd=document.querySelector('header');let stuck=false;const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
 document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
 
 // Spiral (card 09): eight quarter-turn arcs, revealed one per step.
