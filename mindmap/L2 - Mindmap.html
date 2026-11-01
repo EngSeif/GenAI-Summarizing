@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Testing Basics — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul,.content ol{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.content code{font:12px ui-monospace,Consolas,monospace;background:#ffffffbd;padding:1px 4px;border-radius:4px}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;color:#435367}.cmp b{color:var(--accent)}.cmp i{grid-column:2;color:var(--muted);margin-top:-3px}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .seg.tight span{padding:3px 6px}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage code,.stage pre{font:11px/1.45 ui-monospace,Consolas,monospace}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .stack{display:grid}.stage .stack>*{grid-area:1/1;min-width:0}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .grow{transform:scaleX(0);transform-origin:left}.stage .grow.on{transform:none;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .tb{display:block;height:7px;border-radius:4px;background:#eef1f4;overflow:hidden}.stage .tb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform 1s cubic-bezier(.45,0,.1,1),opacity .4s}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:6px}.stage .rw:last-child{margin-bottom:0}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+.stage .box{padding:9px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#fbfcfd}
+.stage .box .tag{margin-top:7px}
+/* phase list (01, 10) */
+.stage .ph{position:relative;display:flex;align-items:center;gap:9px;padding:3px 0}
+.stage .phs .ph:not(:last-child):after{content:"";position:absolute;left:8px;top:21px;height:10px;width:1.5px;background:#e3e8ec}
+.stage .dt{width:17px;height:17px;flex:none;border-radius:50%;border:1.5px solid #d5dce2;display:grid;place-items:center;position:relative;background:#fff}
+.stage .dt .ck{position:absolute;inset:-1.5px;width:auto;height:auto}
+.stage .pn{font-weight:600;padding:1px 7px;border-radius:6px;border:1px solid transparent;color:#566577;white-space:nowrap}
+.stage .ph .muted{margin-left:auto;white-space:nowrap}
+.stage .chip{display:inline-flex;align-items:center;padding:4px 8px;margin:0 4px 5px 0;border:1px solid #e3e8ec;border-radius:6px;background:#fff;font-size:11px;color:#566577}
+.stage .fld{height:26px;border-radius:6px;border:1px solid #d5dde3;display:flex;align-items:center;padding:0 8px;margin-bottom:6px;background:#fff;transition:border-color .3s}
+
+/* 02 build vs release */
+.s02 .rr{display:grid;grid-template-columns:1fr 62px;gap:8px;align-items:center;padding:4px 6px;margin-bottom:3px;border-radius:7px;border:1px solid transparent}
+.s02 .sl{height:24px;border:1px dashed #dfe4e8;border-radius:6px}
+.s02 .pkg{height:24px;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:11px;display:grid;place-items:center;box-shadow:0 6px 14px #25354a2e;z-index:2}
+/* 03 bug chain */
+.s03 .lk{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#fff}
+.s03 .lk .n{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#26384c;color:#fff;font-size:11px;font-weight:700}
+.s03 .lk>div{flex:1;min-width:0}.s03 .lk .tag{margin-top:5px}
+.s03 .arr{text-align:center;color:#a9b4bf;line-height:1;margin:3px 0}
+.s03 code b{color:#9c4d54;background:#fae9e9;border-radius:3px;padding:0 2px}
+/* 04 smoke / load / stress */
+.s04 .cap{position:relative;height:10px;border-radius:5px;background:#eef1f4;margin:8px 0 4px}
+.s04 .cap .grow{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--accent)}.s04 .cap .grow.red{background:#c9787f}
+.s04 .lim{position:absolute;left:50%;top:-5px;bottom:-5px;border-left:2px dashed #26384c}
+.s04 .sc{display:flex;justify-content:space-between}
+.s04 .kv{display:flex;align-items:center;gap:8px;margin-top:9px}.s04 .kv .tag{margin-left:auto}
+.s04 .tr{display:flex;align-items:center;gap:9px;padding:5px 2px;border-bottom:1px solid #eef1f4}.s04 .tr:last-child{border:0}
+/* 05 retest / sanity / regression */
+.s05 .grp{margin-bottom:6px}.s05 .grp .muted{margin-bottom:4px}
+.s05 .chip.fix{border-color:#e5c0c2}
+/* 06 positive / negative */
+.s06 .fld .roll{flex:1}.s06 .fld .roll>*{font-weight:600}.s06 .fld .ph0{color:#a3adb8;font-weight:400}
+.s06 .fld.hl.on{border-color:#c9787f;background:#fff;color:inherit}
+.s06 .lg{height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600;margin:2px 0 8px}
+.s06 .res{min-height:46px}
+/* 07 informal styles */
+.s07 .pg{position:relative;height:96px;border:1px solid #e3e8ec;border-radius:9px;background:#fbfcfd;overflow:hidden;padding:8px}
+.s07 .pg .blk{display:inline-block;height:18px;border-radius:5px;background:#e9eef1;margin:0 5px 6px 0}
+.s07 .tap{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:tap 2.4s infinite;animation-play-state:paused}
+@keyframes tap{0%{opacity:.9;transform:scale(.3)}35%{opacity:0;transform:scale(1.7)}100%{opacity:0}}
+.s07 .chr{padding:5px 8px;border-radius:6px;background:var(--bg);color:var(--accent);font-weight:600;margin-bottom:6px}
+.s07 .idea{padding:2px 0;color:#435367}.s07 .idea:before{content:"? ";color:var(--accent);font-weight:700}
+.s07 .jk{height:22px;overflow:hidden;border:1px solid #d5dde3;border-radius:6px;margin-bottom:5px;padding:0 8px;background:#fff}
+.s07 .jk div{font:11px/22px ui-monospace,Consolas,monospace;color:#9c4d54;animation:junk 1.6s steps(4) infinite;animation-play-state:paused}
+@keyframes junk{to{transform:translateY(-88px)}}
+.s07 .gb{display:flex;align-items:center;gap:10px}
+.s07 .gbtn{height:30px;padding:0 16px;border-radius:7px;background:var(--accent);color:#fff;font-weight:600;display:grid;place-items:center;animation:hit .4s infinite;animation-play-state:paused}
+@keyframes hit{50%{transform:scale(.92)}}
+.s07 .ctr{height:22px;overflow:hidden;font-weight:700;font-size:15px;color:var(--accent)}.s07 .ctr div{line-height:22px;animation:junk 2.4s steps(4) infinite;animation-play-state:paused}
+.stage.run.s07 .tap,.stage.run.s07 .jk div,.stage.run.s07 .gbtn,.stage.run.s07 .ctr div{animation-play-state:running}
+/* 08 system testing */
+.s08 .tr{display:flex;align-items:center;gap:9px;padding:6px 2px;border-bottom:1px solid #eef1f4}.s08 .tr:last-child{border:0}
+.s08 .tr .muted{margin-left:auto}
+.s08 .nf{display:grid;grid-template-columns:86px 1fr;gap:8px 10px;align-items:center}.s08 .nf .rs{grid-column:2;margin-top:-6px}
+/* 09 GUI */
+.s09 .frm{position:relative;padding-left:2px}
+.s09 .guide{position:absolute;left:-4px;top:-6px;bottom:-6px;border-left:1.5px dashed var(--accent)}
+.s09 .lg{height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600;transition:transform .12s}.s09 .lg.on{transform:scale(.97)}
+.s09 .err{height:20px;margin-top:5px;color:#9c4d54;font-size:11px}
+.s09 .cl{margin-top:8px;border-top:1px solid #eef1f4;padding-top:6px}.s09 .cl div{display:flex;align-items:center;gap:8px;padding:2px 0}
+/* 10 use case */
+.s10 .hd{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.s10 .alt{margin-left:26px;padding:4px 8px;border-radius:7px;background:#fae9e9;color:#9c4d54;font-size:11px;margin-bottom:3px}
+/* 11 test plan */
+.s11 .doc{border:1px solid #e3e8ec;border-radius:9px;padding:10px 12px;background:#fbfcfd}
+.s11 .sec{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #eef1f4}.s11 .sec:last-child{border:0}
+.s11 .sec>b{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+.s11 .sk{height:7px;border-radius:4px;background:#e3e8ec;width:80%}
+/* 12 scenario -> test case */
+.s12 .rw{padding:6px 9px;margin-bottom:5px}
+.s12 .kv{display:grid;grid-template-columns:72px 1fr;gap:3px 8px;font-size:11px}.s12 .kv>b{color:#8090a0;font-weight:600}
+.s12 .st{display:flex;align-items:center;gap:6px}.s12 .st .ck{width:13px;height:13px;font-size:8px}
+/* 13 graph coverage */
+.s13 svg{display:block;width:100%;height:auto}
+.s13 .e{fill:none;stroke:#dfe4e8;stroke-width:3;transition:stroke .5s}.s13 .e.on{stroke:var(--accent)}
+.s13 .miss{fill:none;stroke:#c9787f;stroke-width:3;stroke-dasharray:5 4;opacity:0;transition:opacity .4s}.s13 .miss.on{opacity:1}
+.s13 .nd{fill:#fff;stroke:#cfd6dd;stroke-width:2;transition:fill .4s,stroke .4s}.s13 .nd.on{fill:var(--accent);stroke:var(--accent)}
+.s13 .nt{font:700 12px Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;fill:#566577;text-anchor:middle;pointer-events:none;transition:fill .4s}.s13 .nt.on{fill:#fff}
+.s13 .el{font:500 10px ui-monospace,Consolas,monospace;fill:#8090a0;text-anchor:middle}
+.s13 .rw{padding:5px 9px;margin-bottom:4px}
+/* 14 logic coverage */
+.s14 .pred{padding:6px 9px;border-radius:7px;background:#f7f9fa;border:1px solid #e3e8ec;margin-bottom:9px}
+.s14 .lt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center;font-size:11px;align-content:start}
+.s14 .lt .h{color:#8090a0;font-size:10.5px}.s14 .lt code{padding:2px 0}
+.s14 .T,.s14 .F{border-radius:5px;font-weight:700;padding:2px 0}.s14 .T{background:#e8f4e9;color:#39744c}.s14 .F{background:#fae9e9;color:#9c4d54}
+/* 15 input space */
+.s15 .nl{position:relative;height:58px;margin:4px 6px 0}
+.s15 .pt{position:absolute;top:26px;height:12px}.s15 .pt.a{left:0;width:33.3%;background:#d6e4f3;border-radius:6px 0 0 6px}.s15 .pt.b{left:33.3%;width:33.4%;background:#a9c3e0}.s15 .pt.c{left:66.7%;width:33.3%;background:#7aa1cc;border-radius:0 6px 6px 0}
+.s15 .pl{position:absolute;top:42px;width:33.3%;text-align:center;font-size:10.5px;color:#566577}
+.s15 .pin{position:absolute;top:0;transform:translateX(-50%)}
+.s15 .pin>div{display:flex;flex-direction:column;align-items:center}.s15 .pin b{padding:1px 6px;border-radius:5px;background:var(--accent);color:#fff;font-size:10.5px}.s15 .pin i{width:2px;height:12px;background:var(--accent)}
+.s15 .bd{position:absolute;top:20px;height:24px;border-left:2px dashed #9c4d54;margin-left:-1px}
+.s15 .bv{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.s15 .bv span{font-size:11px;padding:3px 7px;border-radius:6px;border:1px solid #e5c0c2;background:#fff}.s15 .bv b{color:#9c4d54}
+/* 16 mutation */
+.s16 .code{font:11.5px/1.6 ui-monospace,Consolas,monospace;padding:8px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#f7f9fa;margin-bottom:9px}
+.s16 .cl{padding:0 6px;margin:0 -6px;border-radius:5px;border:1px solid transparent;white-space:pre}
+.s16 .cl.on{background:#fae9e9;border-color:#e5c0c2;color:#9c4d54}
+.s16 .rw{padding:6px 9px;margin-bottom:5px}.s16 .rw .tag{margin-left:auto}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>Software Testing Basics &amp; Concepts</h1><div class="sub">Lecture 02 · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ Software Testing</strong><span>Basics &amp; Concepts (cont.)</span></div>
+<section class="board">
+
+<details class="card blue" open><summary><div class="top"><span class="emoji">🔄</span><span class="num">01</span></div><div><h2>Software Testing Life Cycle</h2><div class="hint">STLC · Seven phases</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: testing moves through the seven STLC phases, from requirement analysis to test closure once the exit criteria are met">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Checkout feature · STLC</span></div>
+  <div class="body phs">
+    <div class="ph"><span class="dt"><i class="ck" data-on="1-7">✓</i></span><span class="pn hl" data-on="0">Requirement analysis</span><span class="muted">What to test</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="2-7">✓</i></span><span class="pn hl" data-on="1">Test planning</span><span class="muted">Scope · schedule</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="3-7">✓</i></span><span class="pn hl" data-on="2">Test case design</span><span class="muted">Cases · data</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="4-7">✓</i></span><span class="pn hl" data-on="3">Environment setup</span><span class="muted">Build · accounts</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="5-7">✓</i></span><span class="pn hl" data-on="4">Test execution</span><span class="muted">Run · log</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="6-7">✓</i></span><span class="pn hl" data-on="5">Test reporting</span><span class="muted">Defects · status</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="7">✓</i></span><span class="pn hl" data-on="6">Test closure</span><span class="muted">Wrap up</span></div>
+  </div>
+  <div class="foot">Exit criteria<span class="roll"><b data-on="0-5">Not met yet</b><b data-on="6-7">Met: close testing</b></span></div>
+</div>
+<h3>Definition</h3><p>A systematic process of testing activities carried out during the SDLC to ensure the quality of the product.</p><h3>Phases</h3><ol><li><b>Requirement analysis:</b> understand what needs to be tested</li><li><b>Test planning:</b> objectives, scope, resources, type of testing, schedule</li><li><b>Test case design:</b> detailed test cases and test data</li><li><b>Test environment setup:</b> build, hardware, software, test accounts, test data</li><li><b>Test execution:</b> run test cases and log results</li><li><b>Test reporting:</b> document and communicate results (defects, severity, priority, overall status)</li><li><b>Test closure:</b> wrap up once objectives are met (exit criteria reached)</li></ol></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🚀</span><span class="num">02</span></div><div><h2>Build vs Release</h2><div class="hint">Internal · Beta · Production</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: version 2.4 moves from an internal build to an internal release, a beta release, then production with a staged rollout from 5 percent to all users">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Shop app · v2.4</span></div>
+  <div class="body">
+    <div class="rr hl" data-on="0"><div><div class="rt">Build #142</div><div class="rs">QA team tests it</div></div><div class="sl" data-slot="b"></div></div>
+    <div class="rr hl" data-on="1"><div><div class="rt">Internal release</div><div class="rs">Company staff</div></div><div class="sl" data-slot="i"></div></div>
+    <div class="rr hl" data-on="2"><div><div class="rt">Beta release</div><div class="rs">Selected users</div></div><div class="sl" data-slot="be"></div></div>
+    <div class="rr hl" data-on="3-4"><div><div class="rt">Production release</div><div class="rs">Everyone</div></div><div class="sl" data-slot="p"></div></div>
+  </div>
+  <div class="foot">Rollout<span class="meter"><i data-on="3-4"></i><i data-on="4"></i><i data-on="4"></i><i data-on="4"></i><i data-on="4"></i></span><span class="roll"><b data-on="0-2">Not public yet</b><b data-on="3">Staged: 5% of users</b><b data-on="4">100% of users</b></span></div>
+  <span class="pkg mv" data-at="0:b 1:i 2:be 3:p">v2.4</span>
+</div>
+<h3>In short</h3><ul><li><b>Build:</b> internal / testing version</li><li><b>Release:</b> stable, final version, ready for a specific audience</li></ul><h3>Release types</h3><p><span class="pill">Internal release</span><span class="pill">Beta release</span><span class="pill">Production release</span></p><h3>Release distribution strategies</h3><ul><li>Gradual / staged rollout</li><li>A/B testing</li></ul></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🐞</span><span class="num">03</span></div><div><h2>The Bug Chain</h2><div class="hint">Error → Defect → Failure (ISTQB)</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: a developer misreads a rule (error), which puts a wrong operator in the code (defect), which makes the app refuse an 18-year-old user (failure)">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Sign-up · age check</span></div>
+  <div class="body">
+    <div class="lk fx" data-on="1-3"><span class="n">1</span><div><div class="rt">Error</div><div class="rs">Developer misreads “adults are 18+”</div><span class="tag">Human action</span></div></div>
+    <div class="arr fx" data-on="2-3">↓</div>
+    <div class="lk fx" data-on="2-3"><span class="n">2</span><div><div class="rt">Defect / Bug</div><code>if (age <b>&gt;</b> 18) allow();</code><br><span class="tag bad">Flaw in code</span></div></div>
+    <div class="arr fx" data-on="3">↓</div>
+    <div class="lk fx" data-on="3"><span class="n">3</span><div><div class="rt">Failure</div><div class="rs">An 18-year-old is refused sign-up</div><span class="tag bad">System behavior</span></div></div>
+  </div>
+</div>
+<h3>How bugs are born (ISTQB vocabulary)</h3><ol><li><b>Error:</b> a human action (mistake)</li><li><b>Defect / Bug:</b> the flaw it leaves in the code</li><li><b>Failure:</b> the wrong system behavior when that code runs</li></ol><p><span class="pill">Error</span> → <span class="pill">Defect / Bug</span> → <span class="pill">Failure</span></p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">💨</span><span class="num">04</span></div><div><h2>Smoke, Load &amp; Stress</h2><div class="hint">Stable build? · Peak load · Breaking point</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: a smoke test checks three basics, a load test runs 5,000 users within 3 seconds, a stress test pushes 20,000 users past the limit and the system recovers">
+  <div class="bar"><div class="seg"><span data-t="sm" data-on="0">Smoke</span><span data-t="ld" data-on="1">Load</span><span data-t="st" data-on="2">Stress</span></div><span class="wt"></span></div>
+  <div class="body stack">
+    <div class="fx" data-on="0"><div class="muted">New build · quick, broad check</div>
+      <div class="tr"><i class="ck" data-on="0" style="--d:.2s">✓</i>Open the site</div>
+      <div class="tr"><i class="ck" data-on="0" style="--d:.6s">✓</i>Log in</div>
+      <div class="tr"><i class="ck" data-on="0" style="--d:1s">✓</i>Add an item to cart</div>
+      <span class="tag good" style="margin-top:6px">Stable: ready for deeper testing</span></div>
+    <div class="fx" data-on="1"><div class="muted">Banking system · concurrent logins</div>
+      <div class="cap"><i class="grow" data-on="1" style="right:50%"></i><span class="lim"></span></div>
+      <div class="sc muted"><span>0</span><span>5,000 (design max)</span><span>20,000</span></div>
+      <div class="kv">Response time <b>2.1 s</b><span class="tag good">&lt; 3 s ✓</span></div></div>
+    <div class="fx" data-on="2"><div class="muted">Banking system · beyond the limit</div>
+      <div class="cap"><i class="grow red" data-on="2" style="right:0"></i><span class="lim"></span></div>
+      <div class="sc muted"><span>0</span><span>5,000 (design max)</span><span>20,000+</span></div>
+      <div class="kv">Breaks at <b>14,800</b><span class="tag good">Recovers · no data lost</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Is the build stable?</b><b data-on="1">Expected maximum usage</b><b data-on="2">Find the breaking point</b></span></div>
+</div>
+<h3>Smoke testing</h3><p>A quick, broad test to check if the build is stable. <b>Purpose:</b> decide if the build is ready for deeper testing.</p><ul><li>E-commerce: can I open the site, log in and add an item to cart?</li><li>Name comes from hardware: power on a new circuit; if it smokes, stop</li></ul><h3>Load testing</h3><p>Tests the system under expected maximum usage. <b>Purpose:</b> performance, response time and stability at peak load.</p><ul><li>Banking: 5,000 users log in at once; response within 3 s</li></ul><h3>Stress testing</h3><p>Pushes the system beyond normal limits. <b>Purpose:</b> identify the breaking point and check recovery.</p><ul><li>Banking: 20,000+ users when designed for 5,000; crashes safely, no data loss</li></ul></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🔁</span><span class="num">05</span></div><div><h2>Retesting, Sanity &amp; Regression</h2><div class="hint">After a fix: how wide do we test?</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: after a login bug fix, retesting repeats only the failed test, sanity adds quick checks around login, regression checks the rest of the app">
+  <div class="bar"><div class="seg"><span data-t="rt" data-on="0">Retest</span><span data-t="sa" data-on="1">Sanity</span><span data-t="rg" data-on="2">Regression</span></div><span class="wt"></span></div>
+  <div class="body">
+    <div class="grp"><div class="muted">Login area · bug fixed: special characters</div>
+      <span class="chip hl fix" data-on="0-1">Retry <code>Pa$$word123</code></span><span class="chip hl" data-on="1">Blank fields</span><span class="chip hl" data-on="1">Valid credentials</span><span class="chip hl" data-on="1">Redirect to dashboard</span></div>
+    <div class="grp"><div class="muted">Rest of the app</div>
+      <span class="chip hl" data-on="2">Profile update</span><span class="chip hl" data-on="2">Checkout</span><span class="chip hl" data-on="2">Logout</span><span class="chip hl" data-on="2">Search</span></div>
+  </div>
+  <div class="foot">Scope<span class="meter"><i class="on"></i><i data-on="1-2"></i><i data-on="1-2"></i><i data-on="2"></i><i data-on="2"></i></span><span class="roll"><b data-on="0">Is this bug gone?</b><b data-on="1">Does the area behave?</b><b data-on="2">Did anything else break?</b></span></div>
+</div>
+<h3>Retesting</h3><p>Runs the <b>same</b> test cases again after a bug is fixed. Purpose: confirm the specific bug is gone. Scope: very narrow, only the failed test(s).</p><ul><li>Bug: login fails with special characters. Fix applied → enter <code>Pa$$word123</code> again</li></ul><h3>Sanity testing</h3><p>A focused check that a new feature or fix behaves correctly: new logical tests around the fixed area. Scope: wider than retesting. Done by QA after receiving a new build.</p><ul><li>After the login fix: blank fields, valid credentials, redirect to dashboard</li><li>New search bar: type a keyword, results appear</li></ul><h3>Regression testing</h3><p>Checks that <b>other areas</b> still work after a change.</p><ul><li>After the login fix: test profile update, checkout and logout</li></ul></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">➕</span><span class="num">06</span></div><div><h2>Positive vs Negative</h2><div class="hint">Valid input · Invalid input</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: a correct password logs the user in (positive test), then a wrong password shows an error message (negative test)">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Login page</span><span class="tag"><span class="roll"><b data-on="0">Test</b><b data-on="1-2">Positive</b><b data-on="3-4">Negative</b></span></span></div>
+  <div class="body">
+    <div class="fld"><span class="roll"><span class="ph0" data-on="0">Username</span><b data-on="1-4">mona.ali</b></span></div>
+    <div class="fld hl" data-on="3-4"><span class="roll"><span class="ph0" data-on="0">Password</span><code data-on="1-2">Secret#24</code><code data-on="3-4">secret</code></span></div>
+    <div class="lg" data-t="go">Log in</div>
+    <div class="res stack">
+      <div class="fx box" data-on="2"><div class="rt">Welcome back, Mona</div><span class="tag good">Valid input → login succeeds</span></div>
+      <div class="fx box" data-on="4"><div class="rt" style="color:#9c4d54">Incorrect password</div><span class="tag good">Invalid input → error handled</span></div>
+    </div>
+  </div>
+</div>
+<div class="cols"><div><h3>Positive testing</h3><p>Use <b>valid</b> inputs, expect correct behavior.</p><ul><li>Correct username/password → login succeeds</li></ul></div><div><h3>Negative testing</h3><p>Use <b>invalid</b> inputs, expect error handling.</p><ul><li>Wrong password → error message appears</li></ul></div></div></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🐒</span><span class="num">07</span></div><div><h2>Exploratory, Ad-hoc, Monkey &amp; Gorilla</h2><div class="hint">Informal testing styles</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: four informal testing styles: random clicks with no plan, exploring a checkout charter, random garbage input, and hammering the login page repeatedly">
+  <div class="bar"><div class="seg tight"><span data-t="ad" data-on="0">Ad-hoc</span><span data-t="ex" data-on="1">Explore</span><span data-t="mk" data-on="2">Monkey</span><span data-t="go" data-on="3">Gorilla</span></div></div>
+  <div class="body stack">
+    <div class="fx" data-on="0"><div class="pg"><span class="blk" style="width:60%"></span><span class="blk" style="width:25%"></span><span class="blk" style="width:30%"></span><span class="blk" style="width:40%"></span><span class="blk" style="width:18%"></span><span class="blk" style="width:45%"></span><span class="blk" style="width:35%"></span>
+      <i class="tap" style="left:20%;top:30%"></i><i class="tap" style="left:76%;top:22%;animation-delay:.5s"></i><i class="tap" style="left:48%;top:66%;animation-delay:1s"></i><i class="tap" style="left:84%;top:74%;animation-delay:1.5s"></i><i class="tap" style="left:12%;top:80%;animation-delay:1.9s"></i></div>
+      <div class="muted" style="margin-top:6px">One human · no plan · no goal</div></div>
+    <div class="fx" data-on="1"><div class="chr">Charter: test the cart &amp; checkout</div>
+      <div class="idea">Delete cart items during checkout</div><div class="idea">Log out while paying</div><div class="idea">Change language mid-upload</div>
+      <span class="tag bad" style="margin-top:5px">Bug: cart emptied mid-payment</span></div>
+    <div class="fx" data-on="2"><div class="jk"><div>x9#@!~~ʘ%<br>DROP;;--''<br>ÿÿÿÿÿÿÿÿ<br>🙈🙈🙈🙈🙈</div></div><div class="jk"><div style="animation-delay:-.4s">-99999999<br>%%%%%%%%<br>&lt;&lt;&lt;&gt;&gt;&gt;<br>NaN NaN</div></div><div class="jk"><div style="animation-delay:-.8s">\0\0\0\0<br>q q q q q<br>💥💥💥💥<br>1e308*10</div></div>
+      <div class="muted">Random input, often automated · does it crash?</div></div>
+    <div class="fx" data-on="3"><div class="muted" style="margin-bottom:8px">One module · the same tests, over and over</div>
+      <div class="gb"><span class="gbtn">Log in</span><div class="ctr"><div>× 1<br>× 250<br>× 600<br>× 1,000</div></div></div>
+      <div class="muted" style="margin-top:8px">Different credential types each time</div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">“Let me just click things.”</b><b data-on="1">“What if I log out mid-payment?”</b><b data-on="2">“Pressing keys without thinking.”</b><b data-on="3">“Test login 1,000 times.”</b></span></div>
+</div>
+<h3>Exploratory testing</h3><p>The tester <b>learns, designs and executes</b> tests at the same time, to cover areas formal tests missed (usually after them). No predefined test cases; relies on skill and creativity.</p><ul><li>Delete cart items while checking out</li><li>Log out while transferring money</li><li>Resize the window and change language while uploading</li><li>Paste 1,000 characters with emojis into a username field</li></ul><h3>Ad-hoc vs Exploratory</h3><ul><li><b>Ad-hoc:</b> completely unstructured, random clicks, no plan, no purpose to learn</li><li><b>Exploratory:</b> has a charter/goal (“test payment flow”), still unscripted</li></ul><h3>Monkey vs Gorilla</h3><ul><li><b>Monkey:</b> random inputs without planning, often automated; checks stability (garbage text in every field)</li><li><b>Gorilla:</b> heavy, repetitive tests on <b>one module</b> (login page 100+ times); differs from stress testing in scope and focus</li></ul><h3>Who is testing?</h3><div class="cmp"><b>Ad-hoc</b><span>A single human poking around randomly</span><b>Exploratory</b><span>A curious human, thinking while testing</span><b>Monkey</b><span>A non-human pressing random keys</span><b>Gorilla</b><span>A brute-force non-human hammering one feature</span><b>Stress / Load</b><span>Many simulated users at once (Black Friday)</span></div></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🖥️</span><span class="num">08</span></div><div><h2>System Testing</h2><div class="hint">Functional · Non-functional</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: functional tests check features like login, checkout and transfers; non-functional tests measure performance, security, usability and compatibility">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Shop app</span><div class="seg"><span data-t="f" data-on="0">Functional</span><span data-t="nf" data-on="1">Non-func.</span></div></div>
+  <div class="body stack">
+    <div class="fx" data-on="0">
+      <div class="tr"><i class="ck" data-on="0" style="--d:.2s">✓</i>Log in<span class="muted">GUI</span></div>
+      <div class="tr"><i class="ck" data-on="0" style="--d:.6s">✓</i>Add to cart &amp; check out<span class="muted">Smoke</span></div>
+      <div class="tr"><i class="ck" data-on="0" style="--d:1s">✓</i>Transfer money<span class="muted">Regression</span></div>
+      <div class="tr"><i class="ck" data-on="0" style="--d:1.4s">✓</i>Apply a coupon<span class="muted">Sanity</span></div></div>
+    <div class="fx nf" data-on="1">
+      <b>Performance</b><span class="tb"><i class="grow" data-on="1" style="width:78%"></i></span><span class="rs">Checkout with 10k users</span>
+      <b>Security</b><span class="tb"><i class="grow" data-on="1" style="width:64%;transition-delay:.15s"></i></span><span class="rs">Can someone hack login?</span>
+      <b>Usability</b><span class="tb"><i class="grow" data-on="1" style="width:86%;transition-delay:.3s"></i></span><span class="rs">Easy for a new user?</span>
+      <b>Compatibility</b><span class="tb"><i class="grow" data-on="1" style="width:70%;transition-delay:.45s"></i></span><span class="rs">Browsers · OS · devices</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Does it do what it should?</b><b data-on="1">How well does it work?</b></span></div>
+</div>
+<h3>Functional testing</h3><p>Does the system do what it should? Based on requirements (features, business rules).</p><ul><li>Log in · add to cart and check out · transfer money</li><li>Includes <b>GUI</b>, <b>regression</b>, <b>smoke &amp; sanity</b> testing</li></ul><h3>Non-functional testing</h3><p>How well does the system work? Based on quality attributes.</p><ul><li><b>Performance</b> (load, stress, endurance, spike, scalability): checkout speed with 10k users; when does it crash; memory leaks after 72 h; 10k users upload 10 photos in 5 min; more accounts</li><li><b>Security:</b> can someone hack the login page?</li><li><b>Usability:</b> is it easy for a new user?</li><li><b>Compatibility:</b> different browsers, OS, devices</li></ul></div></details>
+
+<details class="card gray"><summary><div class="top"><span class="emoji">🖱️</span><span class="num">09</span></div><div><h2>GUI Testing</h2><div class="hint">Looks right · Works · Responds</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: a tester checks that the login fields are aligned, clicks the login button with empty fields, and an error message appears">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Login page · GUI checks</span></div>
+  <div class="body">
+    <div class="frm"><span class="guide fx" data-on="1-3"></span>
+      <div class="fld"><span class="muted">Username</span></div><div class="fld"><span class="muted">Password</span></div>
+      <div class="lg" data-t="btn" data-on="2">Log in</div></div>
+    <div class="err"><span class="fx" data-on="3" style="display:inline-block">⚠ Please fill in all fields</span></div>
+    <div class="cl">
+      <div><i class="ck" data-on="1-3">✓</i>Fields visible and aligned</div>
+      <div><i class="ck" data-on="2-3">✓</i>Login button is clickable</div>
+      <div><i class="ck" data-on="3">✓</i>Blank fields → error appears</div>
+    </div>
+  </div>
+</div>
+<h3>What GUI testing checks</h3><ul><li><b>Appears correctly</b> as required: layout, colors, fonts, alignment (not whether it is pleasant)</li><li><b>Works correctly:</b> buttons, menus, forms, links</li><li><b>Responds properly</b> to user actions: clicks, typing, navigation</li></ul><h3>Example: login page</h3><ul><li>Username and password fields are visible and aligned</li><li>The Login button is clickable</li><li>An error message appears if fields are blank</li></ul></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🏧</span><span class="num">10</span></div><div><h2>Use Cases</h2><div class="hint">Actor · Flows · Conditions</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" role="img" aria-label="Animation: an ATM withdrawal use case: the main flow runs step by step, a wrong PIN triggers the alternate flow and a retry, and the postcondition reduces the balance">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">ATM withdrawal</span></div>
+  <div class="body">
+    <div class="hd"><span class="tag">Actor: Customer</span><span class="tag">Pre: valid card + funds</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="2-7">✓</i></span><span class="pn hl" data-on="1">Insert card</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="4-7">✓</i></span><span class="pn hl" data-on="2-3">Enter PIN</span></div>
+    <div class="alt fx" data-on="2-7"><span class="roll"><b data-on="2">Alternate: wrong PIN → error</b><b data-on="3-7">Alternate: retry allowed ✓</b></span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="5-7">✓</i></span><span class="pn hl" data-on="4">Select “Withdraw cash”</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="6-7">✓</i></span><span class="pn hl" data-on="5">Enter amount</span><span class="muted fx" data-on="5-7">$200</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="7">✓</i></span><span class="pn hl" data-on="6">Collect cash</span></div>
+  </div>
+  <div class="foot">Post: balance<span class="roll"><b data-on="0-6">$500</b><b data-on="7">$300 · cash dispensed</b></span></div>
+</div>
+<h3>What is a use case?</h3><p>A scenario describing how the system behaves from the <b>user’s perspective</b>.</p><ul><li>Captures functional requirements</li><li>Shows the interaction between actor and system</li><li>Helps testers design realistic test cases</li></ul><h3>Components</h3><ul><li><b>Actor:</b> who interacts (Customer, Admin, ATM user)</li><li><b>Preconditions:</b> what must be true first (valid card)</li><li><b>Main flow:</b> normal steps (insert card → PIN → withdraw)</li><li><b>Alternate flow:</b> variations (wrong PIN)</li><li><b>Postconditions:</b> expected outcome (cash dispensed, balance updated)</li></ul></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🗂️</span><span class="num">11</span></div><div><h2>Test Plan</h2><div class="hint">The blueprint for testing</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: a test plan fills in what, how, when and who to test, and points to a separate test case document">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Test Plan · Login v2.docx</span></div>
+  <div class="body"><div class="doc">
+    <div class="sec"><b>What</b><span class="stack"><span class="sk fx" data-on="0"></span><span class="fx" data-on="1-5">Login, sign-up, reset password</span></span></div>
+    <div class="sec"><b>How</b><span class="stack"><span class="sk fx" data-on="0-1"></span><span class="fx" data-on="2-5">Manual + Selenium regression</span></span></div>
+    <div class="sec"><b>When</b><span class="stack"><span class="sk fx" data-on="0-2"></span><span class="fx" data-on="3-5">Sprint 4 · 2 weeks</span></span></div>
+    <div class="sec"><b>Who</b><span class="stack"><span class="sk fx" data-on="0-3"></span><span class="fx" data-on="4-5">2 QA engineers, 1 SDET</span></span></div>
+  </div></div>
+  <div class="foot"><span class="roll"><b data-on="0-4">Scope · strategy · schedule · resources</b><b data-on="5">Test cases → see Test Case Document ↗</b></span></div>
+</div>
+<h3>Definition</h3><p>A formal document, like a <b>blueprint</b>: what to test, how, when, and who will test.</p><h3>It outlines</h3><p><span class="pill">Scope</span><span class="pill">Strategy</span><span class="pill">Objectives</span><span class="pill">Resources</span><span class="pill">Schedule</span><span class="pill">Deliverables</span></p><p>Usually does <b>not</b> list all test cases, but may reference the Test Case Document.</p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">📝</span><span class="num">12</span></div><div><h2>Scenarios &amp; Test Cases</h2><div class="hint">What to test · How, step by step</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: a high-level test scenario opens into a detailed test case with precondition, steps and expected result, which is executed and passes">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">TestRail · Login suite</span><div class="seg"><span data-t="bk" data-on="0">Scenarios</span><span data-on="1-3">Case</span></div></div>
+  <div class="body stack">
+    <div class="fx" data-on="0"><div class="muted" style="margin-bottom:5px">High-level: what to test</div>
+      <div class="rw" data-t="sc1">Valid credentials log in</div><div class="rw">Invalid credentials are blocked</div><div class="rw">Required fields can’t be empty</div><div class="rw">Errors shown for invalid input</div></div>
+    <div class="fx kv" data-on="1-3">
+      <b>ID</b><span>TC-Login-01</span>
+      <b>Title</b><span class="rt">Verify login with valid credentials</span>
+      <b>Precondition</b><span>User has a registered account</span>
+      <b>Steps</b><span><span class="st"><i class="ck" data-on="2-3">✓</i>Open the login page</span><span class="st"><i class="ck" data-on="2-3" style="--d:.3s">✓</i>Enter a valid username</span><span class="st"><i class="ck" data-on="2-3" style="--d:.6s">✓</i>Enter a valid password</span><span class="st"><i class="ck" data-on="2-3" style="--d:.9s">✓</i>Click “Login”</span></span>
+      <b>Expected</b><span>Redirected to the dashboard</span>
+      <b>Status</b><span><span class="tag"><span class="roll"><b data-on="1">To Do</b><b data-on="2">Running…</b><b data-on="3">Pass ✓</b></span></span></span>
+    </div>
+  </div>
+</div>
+<h3>Test scenario</h3><p>A <b>high-level</b> description of what to test, in simple sentences.</p><ul><li>Verify a user can log in with valid credentials</li><li>Verify login is prevented with invalid credentials</li><li>Verify required fields cannot be empty</li><li>Verify error messages appear for invalid inputs</li></ul><h3>Test case</h3><p>A <b>detailed</b> step-by-step instruction: ID, title, precondition, steps, input, expected result, status (To Do / Pass / Fail).</p><h3>Where they live</h3><ul><li><b>Test Case Document:</b> a dedicated file (Excel, Word or a test management tool)</li><li><b>Test Suite:</b> related test cases grouped together (Jira, TestRail, Zephyr)</li><li><b>RTM</b> (Requirement Traceability Matrix): maps test cases to requirements</li></ul></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">🕸️</span><span class="num">13</span></div><div><h2>Coverage &amp; Graph Coverage</h2><div class="hint">“Have we tested enough?”</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" role="img" aria-label="Animation: one test covers every node of the if-statement graph, but edge coverage needs a second test to cover the false branch">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">if (x &gt; y) {…}</span><div class="seg"><span data-t="nd" data-on="0-1">Node</span><span data-t="ed" data-on="2-3">Edge</span></div></div>
+  <div class="body">
+    <svg viewBox="0 0 280 112" aria-hidden="true">
+      <path class="e" data-on="1-3" d="M40 70 L140 26"/><path class="e" data-on="1-3" d="M140 26 L240 70"/><path class="e" data-on="3" d="M40 70 Q140 112 240 70"/>
+      <path class="miss" data-on="2" d="M40 70 Q140 112 240 70"/>
+      <text class="el" x="72" y="38">x&gt;y</text><text class="el" x="140" y="106">x&lt;=y</text><text class="el" x="160" y="18" style="text-anchor:start">y=0; x=x+1</text>
+      <circle class="nd" data-on="1-3" cx="40" cy="70" r="13"/><circle class="nd" data-on="1-3" cx="140" cy="26" r="13"/><circle class="nd" data-on="1-3" cx="240" cy="70" r="13"/>
+      <text class="nt" data-on="1-3" x="40" y="74">1</text><text class="nt" data-on="1-3" x="140" y="30">2</text><text class="nt" data-on="1-3" x="240" y="74">3</text>
+    </svg>
+    <div class="rw fx" data-on="1-3"><code>x=3, y=2</code><span class="muted">path [1,2,3]</span></div>
+    <div class="rw fx" data-on="3"><code>x=2, y=3</code><span class="muted">path [1,3]</span></div>
+  </div>
+  <div class="foot">Nodes <b><span class="roll"><b data-on="0">0/3</b><b data-on="1-3">3/3</b></span></b> · Edges <b><span class="roll"><b data-on="0">0/3</b><b data-on="1-2">2/3</b><b data-on="3">3/3</b></span></b></div>
+</div>
+<h3>Coverage criteria</h3><p>Rules or measurements that decide <b>how thoroughly</b> software has been tested: “Have we tested enough?” Used during test design and execution to guide test writing, measure completeness and find untested parts.</p><p><span class="pill">Graph</span><span class="pill">Logic</span><span class="pill">Input space</span><span class="pill">Syntax / Mutation</span></p><h3>How to do graph coverage</h3><ol><li><b>Model:</b> code/design/flow → graph (nodes = actions, edges = transitions)</li><li><b>Select criteria:</b> all nodes, all edges, all paths…</li><li><b>Design tests</b> that execute the chosen parts</li></ol><h3>Types</h3><p><span class="pill">Node</span><span class="pill">Edge</span><span class="pill">Edge-pair</span><span class="pill">Path</span><span class="pill">Prime path</span></p><h3>Example: <code>if (x &gt; y) { y = 0; x = x + 1; }</code></h3><ul><li><b>Node:</b> TR {1,2,3} → path [1,2,3] → (x=3, y=2)</li><li><b>Edge:</b> TR {(1,2),(2,3),(1,3)} → [1,2,3] and [1,3] → (3,2) and (2,3)</li><li><b>Edge-pair / Path:</b> {(1,2,3),(1,3)} → same two tests</li></ul><h3>Family summary</h3><div class="cmp"><b>Graph</b><span>CFGs, state machines, models</span><i>White-box on code; black-box on requirement/design models</i><b>Logic</b><span>Boolean expressions, decisions</span><i>White-box</i><b>Input space</b><span>Input domains, parameters</span><i>Black-box</i><b>Syntax</b><span>Program syntax (mutation)</span><i>White-box, modifies code</i></div></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🔣</span><span class="num">14</span></div><div><h2>Logic Coverage</h2><div class="hint">Predicate · Clause · Combinatorial</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" role="img" aria-label="Animation: tests for x greater than 0 and y greater than 0: predicate coverage needs 2 tests, clause coverage 2 different tests, combinatorial coverage all 4 combinations">
+  <div class="bar"><div class="seg"><span data-t="p" data-on="0">Predicate</span><span data-t="c" data-on="1">Clause</span><span data-t="k" data-on="2">Combo</span></div><span class="wt"></span></div>
+  <div class="body">
+    <div class="pred"><code>if (x &gt; 0 and y &gt; 0): print("Both Positive")</code></div>
+    <div class="stack">
+      <div class="lt fx" data-on="0"><span class="h">x</span><span class="h">y</span><span class="h">x&gt;0</span><span class="h">y&gt;0</span><span class="h">whole</span>
+        <code>5</code><code>5</code><span class="T">T</span><span class="T">T</span><span class="T">T</span>
+        <code>-1</code><code>-1</code><span class="F">F</span><span class="F">F</span><span class="F">F</span></div>
+      <div class="lt fx" data-on="1"><span class="h">x</span><span class="h">y</span><span class="h">x&gt;0</span><span class="h">y&gt;0</span><span class="h">whole</span>
+        <code>5</code><code>-1</code><span class="T">T</span><span class="F">F</span><span class="F">F</span>
+        <code>-1</code><code>5</code><span class="F">F</span><span class="T">T</span><span class="F">F</span></div>
+      <div class="lt fx" data-on="2"><span class="h">x</span><span class="h">y</span><span class="h">x&gt;0</span><span class="h">y&gt;0</span><span class="h">whole</span>
+        <code>-1</code><code>-1</code><span class="F">F</span><span class="F">F</span><span class="F">F</span>
+        <code>-1</code><code>1</code><span class="F">F</span><span class="T">T</span><span class="F">F</span>
+        <code>1</code><code>-1</code><span class="T">T</span><span class="F">F</span><span class="F">F</span>
+        <code>1</code><code>1</code><span class="T">T</span><span class="T">T</span><span class="T">T</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Whole predicate: T and F</b><b data-on="1">Each clause: T and F</b><b data-on="2">Every combination: 2² = 4</b></span></div>
+</div>
+<h3>How to do logic coverage</h3><ol><li><b>Identify</b> Boolean expressions in decisions (if, while, conditions)</li><li><b>Select criteria:</b> predicate, clause, combinatorial, MC/DC</li><li><b>Design tests</b> so each condition evaluates to true and false as required</li></ol><h3>Types</h3><ul><li><b>Predicate (decision):</b> whole expression is True and False at least once</li><li><b>Clause (condition):</b> each sub-condition is True and False at least once</li><li><b>Combinatorial:</b> every True/False combination of clauses (2ⁿ tests)</li><li><b>MC/DC:</b> modified condition / decision coverage</li></ul><p>Note: the combinatorial slide lists <code>x=-1, y=1</code> twice; the last row should be <code>x=1, y=1</code> (T, T).</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">📏</span><span class="num">15</span></div><div><h2>Input Space Partitioning</h2><div class="hint">Equivalence classes · Boundaries</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s15" data-stage="s15" role="img" aria-label="Animation: the age input is split into child, adult and senior partitions; one test value is picked from each, then the boundary values 17, 18, 59 and 60 are tested">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">categorize_age(age)</span></div>
+  <div class="body">
+    <div class="nl">
+      <span class="pt a"></span><span class="pt b"></span><span class="pt c"></span>
+      <span class="pl" style="left:0">Child · &lt;18</span><span class="pl" style="left:33.3%">Adult · 18–59</span><span class="pl" style="left:66.7%">Senior · ≥60</span>
+      <span class="pin" style="left:16%"><div class="fx" data-on="1-2"><b>10</b><i></i></div></span>
+      <span class="pin" style="left:50%"><div class="fx" data-on="1-2"><b>30</b><i></i></div></span>
+      <span class="pin" style="left:84%"><div class="fx" data-on="1-2"><b>70</b><i></i></div></span>
+      <span class="bd fx" data-on="2" style="left:33.3%"></span><span class="bd fx" data-on="2" style="left:66.7%"></span>
+    </div>
+    <div class="bv fx" data-on="2"><span><b>17</b> Child</span><span><b>18</b> Adult</span><span><b>59</b> Adult</span><span><b>60</b> Senior</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Partition the input space</b><b data-on="1">One value per class</b><b data-on="2">Errors hide at the edges</b></span></div>
+</div>
+<h3>How to do it</h3><ol><li><b>Identify inputs:</b> parameters or data fields</li><li><b>Partition:</b> divide into equivalence classes (valid/invalid ranges, categories)</li><li><b>Design tests:</b> pick representatives and boundaries from each partition</li></ol><h3>Example: <code>categorize_age(age)</code></h3><ul><li><b>Equivalence partitions</b> (same behavior inside a group): &lt;18 → 10 · 18–59 → 30 · ≥60 → 70</li><li><b>Boundary value analysis</b> (most errors at the edges): 17, 18, 59, 60</li></ul></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🧬</span><span class="num">16</span></div><div><h2>Mutation Coverage</h2><div class="hint">Syntax-based · Kill the mutants</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s16" data-stage="s16" role="img" aria-label="Animation: a test passes on the original abs_val code; a mutant changes minus x to plus x; the same test now fails, so the mutant is killed">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">abs_val.py</span><span class="tag bad fx" data-on="2-4">Mutant 2</span></div>
+  <div class="body">
+    <div class="code"><div class="cl">def abs_val(x):</div><div class="cl">  if x &gt;= 0:</div><div class="cl">    return x</div><div class="cl">  else:</div><div class="cl" data-on="2-4">    return <span class="roll"><span data-on="0-1">-x</span><span data-on="2-4">+x</span></span></div></div>
+    <div class="rw fx" data-on="1-4"><code>x = -5</code><span class="muted">original → 5</span><span class="tag good">pass</span></div>
+    <div class="rw fx" data-on="3-4"><code>x = -5</code><span class="muted">mutant → -5</span><span class="tag bad">fail</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Run the suite on the original</b><b data-on="2">Make a small syntax change</b><b data-on="3">The test notices the change</b><b data-on="4">Mutant killed → strong suite</b></span></div>
+</div>
+<h3>Syntax-based coverage</h3><p>Tests robustness by <b>injecting faults</b> (mutation testing).</p><ol><li><b>Mutate:</b> make small changes (mutants), e.g. replace <code>&gt;</code> with <code>&lt;</code></li><li><b>Run tests</b> on the mutants</li><li><b>Check kills:</b> tests fail on a mutant → killed (good); if not → strengthen the tests</li></ol><h3>Example: <code>abs_val(x)</code></h3><ul><li><b>Mutant 1:</b> <code>&gt;=</code> → <code>&gt;</code>. Input 0 returns -0; detected only if 0 and -0 are treated as different</li><li><b>Mutant 2:</b> <code>-x</code> → <code>+x</code>. Input -5: original 5, mutant -5 → killed</li></ul></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Cards 01–12 cover testing types and documents; 13–16 introduce the coverage criteria families that Lecture 3 goes deeper into. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+
+// Stage engine (same as Lectures 1 and 5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'drag',target,n] · [ms,'rest'].
+const SCENES={
+  s01:{poster:7,loop:10600,beats:[[0,'step',0],[1100,'step',1],[2200,'step',2],[3300,'step',3],[4400,'step',4],[5500,'step',5],[6600,'step',6],[7700,'step',7]]},
+  s02:{poster:3,loop:9400,beats:[[0,'step',0],[1300,'step',1],[2600,'step',2],[3900,'step',3],[5400,'step',4]]},
+  s03:{poster:3,loop:8400,beats:[[0,'step',0],[700,'step',1],[2100,'step',2],[3600,'step',3]]},
+  s04:{poster:2,loop:11200,beats:[[2200,'move','ld'],[3000,'click','ld',1],[5300,'move','st'],[6100,'click','st',2],[6600,'rest'],[9400,'move','sm'],[10200,'click','sm',0],[10700,'rest']]},
+  s05:{poster:1,loop:10400,beats:[[1400,'move','sa'],[2200,'click','sa',1],[4400,'move','rg'],[5200,'click','rg',2],[5700,'rest'],[8600,'move','rt'],[9400,'click','rt',0],[9900,'rest']]},
+  s06:{poster:4,loop:11000,beats:[[0,'step',0],[900,'step',1],[1900,'move','go'],[2700,'click','go',2],[3200,'rest'],[5600,'step',3],[6600,'move','go'],[7400,'click','go',4],[7900,'rest']]},
+  s07:{poster:1,loop:14400,beats:[[1800,'move','ex'],[2600,'click','ex',1],[5200,'move','mk'],[6000,'click','mk',2],[8600,'move','go'],[9400,'click','go',3],[9900,'rest'],[12400,'move','ad'],[13200,'click','ad',0],[13700,'rest']]},
+  s08:{poster:1,loop:10000,beats:[[2800,'move','nf'],[3600,'click','nf',1],[4100,'rest'],[7600,'move','f'],[8400,'click','f',0],[8900,'rest']]},
+  s09:{poster:3,loop:8600,beats:[[0,'step',0],[900,'step',1],[2300,'move','btn'],[3100,'click','btn',2],[3800,'step',3],[4400,'rest']]},
+  s10:{poster:7,loop:11200,beats:[[0,'step',0],[700,'step',1],[1800,'step',2],[3300,'step',3],[4500,'step',4],[5600,'step',5],[6700,'step',6],[7800,'step',7]]},
+  s11:{poster:5,loop:8800,beats:[[0,'step',0],[800,'step',1],[1800,'step',2],[2800,'step',3],[3800,'step',4],[5000,'step',5]]},
+  s12:{poster:3,loop:10600,beats:[[0,'step',0],[1000,'move','sc1'],[1800,'click','sc1',1],[2300,'rest'],[3300,'step',2],[5200,'step',3],[8300,'move','bk'],[9100,'click','bk',0],[9600,'rest']]},
+  s13:{poster:3,loop:11000,beats:[[0,'step',0],[1000,'step',1],[3200,'move','ed'],[4000,'click','ed',2],[4500,'rest'],[5800,'step',3],[9200,'move','nd'],[10000,'click','nd',0],[10500,'rest']]},
+  s14:{poster:2,loop:11000,beats:[[2200,'move','c'],[3000,'click','c',1],[5300,'move','k'],[6100,'click','k',2],[6600,'rest'],[9400,'move','p'],[10200,'click','p',0],[10700,'rest']]},
+  s15:{poster:2,loop:8400,beats:[[0,'step',0],[1100,'step',1],[3600,'step',2]]},
+  s16:{poster:4,loop:9400,beats:[[0,'step',0],[900,'step',1],[2400,'step',2],[3900,'step',3],[5200,'step',4]]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)},
+    drag:b=>{cur.classList.add('down');set(b[3]);at(on(b[2]));setTimeout(()=>cur.classList.remove('down'),1000)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>
