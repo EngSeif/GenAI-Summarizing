@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Testing — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul,.content ol{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.content code{font:12px ui-monospace,Consolas,monospace;background:#ffffffbd;padding:1px 4px;border-radius:4px}.content pre{font:11.5px/1.5 ui-monospace,Consolas,monospace;background:#ffffffbd;border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre;overflow-x:auto;color:#435367}.wide{grid-column:span 2}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;color:#435367}.cmp b{color:var(--accent)}
+.pc2{font-size:12px;color:#435367;margin:5px 0}.pc2 b{color:#39744c}.pc2 i{font-style:normal;font-weight:700;color:#9c4d54}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}.wide{grid-column:span 1}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .seg.tight span{padding:3px 6px}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--edge)}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage code,.stage pre{font:11px/1.45 ui-monospace,Consolas,monospace}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .stack{display:grid}.stage .stack>*{grid-area:1/1;min-width:0}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .grow{transform:scaleX(0);transform-origin:left}.stage .grow.on{transform:none;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.stage .ck.x{background:#c9787f}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .tb{display:block;height:7px;border-radius:4px;background:#eef1f4;overflow:hidden}.stage .tb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform .8s cubic-bezier(.45,0,.1,1),opacity .4s}.stage .mv.off{opacity:0}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:5px}.stage .rw:last-child{margin-bottom:0}.stage .rw .tag,.stage .rw .push{margin-left:auto}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+.stage .box{padding:9px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#fbfcfd}
+.stage .alert{padding:6px 9px;border-radius:7px;background:#fae9e9;border:1px solid #e5c0c2;color:#9c4d54;margin:6px 0}
+.stage .ln{font:11px/1.6 ui-monospace,Consolas,monospace;white-space:pre;padding:0 8px;border-left:3px solid transparent;border-radius:0 5px 5px 0;transition:background .3s,border-color .3s,color .3s;overflow:hidden;text-overflow:ellipsis}
+.stage .ln.on{background:var(--bg);border-color:var(--accent);color:var(--accent)}
+.stage .ln b{color:#9c4d54;font-weight:600}
+.stage .src{border:1px solid #e3e8ec;border-radius:8px;padding:4px 0;background:#fbfcfd}
+.stage .tree{font:11px/1.7 ui-monospace,Consolas,monospace;color:#566577}
+.stage .tree .f{display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:5px;border:1px solid transparent}
+.stage .tree .f .ck,.stage .tree .f .tag{margin-left:auto}
+.stage .tree .f .ck{width:14px;height:14px;font-size:9px}
+.stage .ph{position:relative;display:flex;align-items:center;gap:9px;padding:3px 0}
+.stage .n{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#eef1f4;color:#566577;font-size:10px;font-weight:700}
+.stage .pn{font-weight:600;padding:1px 7px;border-radius:6px;border:1px solid transparent;color:#566577;white-space:nowrap}
+.stage .ph .muted{margin-left:auto;white-space:nowrap}
+
+/* 01 FSM */
+.s01 .fsm{display:grid;grid-template-columns:1fr 16px 1fr 16px 1fr;align-items:center;gap:4px}
+.s01 .st{border:1.5px solid #d5dde3;border-radius:9px;padding:6px 4px;text-align:center;font-size:11px;min-height:50px}.s01 .st b{display:block;font:700 12px ui-monospace,Consolas,monospace}
+.s01 .st.off{border-color:#c9787f;background:#fae9e9;color:#9c4d54}
+.s01 .ar{color:#a9b4bf;text-align:center}
+.s01 .acts{margin:8px 0}.s01 .acts .ln{font-size:10.5px}
+/* 03 myths */
+.s03 .mc{border:1px solid #e3e8ec;border-radius:10px;padding:10px 12px;background:#fbfcfd}
+.s03 .mc .stack{margin-top:6px}.s03 .my{font-size:13px;font-weight:600}.s03 .re{margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--bg);color:var(--accent)}
+/* 04 manual vs automated */
+.s04 .cr{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;padding:5px 2px;border-bottom:1px solid #eef1f4}.s04 .cr:last-child{border:0}
+.s04 .cr .roll{font-weight:600}
+/* 05 sorting bins */
+.s05 .q{height:26px;width:60%;margin:0 auto 10px;border:1px dashed #d5dde3;border-radius:7px}
+.s05 .bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s05 .bin{border-radius:9px;background:#f4f6f8;padding:6px}.s05 .bin>b{display:block;font-size:11px;padding:0 2px 5px}
+.s05 .sl{height:26px;margin-bottom:5px;border-radius:6px;border:1px dashed #e0e5ea}.s05 .sl:last-child{margin-bottom:0}
+.s05 .it{height:26px;display:flex;align-items:center;padding:0 8px;border-radius:6px;background:#fff;border:1px solid #e3e8ec;border-left:3px solid var(--accent);font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;box-shadow:0 4px 12px #25354a1f;z-index:2}
+.s05 .it.m{border-left-color:#c9a64a}
+/* 06 failure modes */
+.s06 .runs{display:flex;gap:5px;margin:8px 0}
+.s06 .pg{position:relative;height:62px;border:1px solid #e3e8ec;border-radius:8px;background:#fbfcfd;margin-top:6px;overflow:hidden}
+.s06 .pg .b1{position:absolute;left:12px;bottom:10px;height:24px;width:90px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;display:grid;place-items:center}
+.s06 .pg .ov{position:absolute;left:0;right:0;bottom:4px;height:36px;background:#26384ce6;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+/* 07 layers */
+.s07 .ly{margin:0 auto 5px;padding:6px 9px;border-radius:8px;border:1px solid #e3e8ec;background:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.s07 .ly>b{font-size:11.5px;margin-right:auto}
+.s07 .roles{display:flex;gap:5px;justify-content:center;margin-top:8px}
+/* 08 framework ladder */
+.s08 .ph{padding:3px 4px;border-radius:7px;border:1px solid transparent}
+/* 11 data-driven csv */
+.s11 .csv{font:10.5px/1.4 ui-monospace,Consolas,monospace}
+.s11 .r{display:grid;grid-template-columns:1fr 1fr 1.25fr 16px;gap:6px;align-items:center;padding:4px 6px;border-radius:6px;border:1px solid transparent}
+.s11 .r.h{color:#8090a0}.s11 .r .ck{width:14px;height:14px;font-size:9px}
+.s11 .scr{display:flex;align-items:center;gap:8px;margin-top:8px}
+/* 12 keyword table */
+.s12 .r{display:grid;grid-template-columns:1fr 1.1fr .8fr;gap:6px;align-items:center;padding:4px 6px;border-radius:6px;border:1px solid transparent;font-size:11px}
+.s12 .r.h{color:#8090a0;font-size:10.5px}.s12 .r b{font-weight:600}.s12 .r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s12 .foot code{font-size:10.5px}
+/* 13 BDD */
+.s13 .gk{border:1px solid #e3e8ec;border-radius:8px;padding:5px 0;background:#fbfcfd;margin-bottom:8px}
+.s13 .gk .ln{display:flex;gap:6px;align-items:center}.s13 .gk .ln .ck{margin-left:auto;width:14px;height:14px;font-size:9px}
+.s13 .gk em{font-style:normal;color:#685397;font-weight:700}
+.s13 .sd{padding:7px 9px;border-radius:8px;background:#26384c;color:#dce8f5;font:10.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.s13 .sd b{color:#f3c98b;font-weight:600}
+/* 14 hybrid */
+.s14 .lay{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;border:1px solid #e3e8ec;margin-bottom:5px}
+.s14 .lay>b{font-size:10.5px;color:#8090a0;text-transform:uppercase;letter-spacing:.4px}
+.s14 .res{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* 15 cost table */
+.s15 .cr{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center;padding:4px 2px}
+.s15 .cr>b{font-weight:600;font-size:11.5px}
+.s15 .tb{height:10px}.s15 .tb i.L{background:#5f9e74}.s15 .tb i.M{background:#d8b24a}.s15 .tb i.H{background:#c9787f}
+.s15 .lv{font-size:11px;font-weight:600}
+.stage.compact.s15 .cr{grid-template-columns:96px 1fr 54px}
+/* 16 metrics */
+.s16 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.s16 .tl{padding:7px 9px;border-radius:8px;border:1px solid #e3e8ec;background:#fff}
+.s16 .tl .v{font-size:16px;font-weight:700;color:var(--accent);line-height:1.2}
+.s16 .tl .rs{font-size:10.5px}
+.s16 .tl.wide2{grid-column:span 2}
+/* 17 ROI */
+.s17 .roi{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:14px;align-items:center}
+.s17 .kv{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef1f4}.s17 .kv b{font-weight:600}
+.s17 .big{font-size:24px;font-weight:700;color:var(--accent);line-height:1}
+.s17 svg{display:block;width:100%;height:auto}
+.s17 .axis{stroke:#cfd6dd;stroke-width:1}.s17 .gl{stroke:#eef1f4;stroke-width:1}
+.s17 .dr{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.s17 .dr.on{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease}
+.s17 .t{font:500 9.5px Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;fill:#8090a0}
+.s17 .fxs{opacity:0;transition:opacity .5s}.s17 .fxs.on{opacity:1}
+.stage.compact.s17 .roi{grid-template-columns:1fr}
+/* 18 tool & future */
+.s18 .cl div{display:flex;align-items:center;gap:8px;padding:2px 0}
+.s18 .loc{font:11px ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:7px;border:1px solid #e3e8ec;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.s18 .loc.off{background:#fae9e9;border-color:#e5c0c2;color:#9c4d54}
+.s18 .fut{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.stage [data-fade]{opacity:0;transition:opacity .4s}.stage [data-fade].on{opacity:1}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>Automated Testing</h1><div class="sub">Lecture 04 · Architecture &amp; design · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ Automated Testing</strong><span>Architecture &amp; Design</span></div>
+<section class="board">
+
+<details class="card blue" open><summary><div class="top"><span class="emoji">🤖</span><span class="num">01</span></div><div><h2>What is Automated Testing?</h2><div class="hint">Traditional view · Engineering view (FSM)</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: a test drives the application, modelled as a state machine, from q0 to the dashboard state; the oracle checks the final state and passes; on a rerun the initial state was not reset and the test fails">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">AUT as a finite state machine</span><span class="tag"><span class="roll"><b data-on="0">Run 1</b><b data-on="1-3">Run 1</b><b data-on="4">Run 2</b></span></span></div>
+  <div class="body">
+    <div class="fsm"><div class="st hl" data-on="0" data-off="4"><b>q0</b><span class="roll"><span data-on="0-3">Logged out</span><span data-on="4">Still logged in!</span></span></div><span class="ar">→</span><div class="st hl" data-on="1"><b>q1</b>Login page</div><span class="ar">→</span><div class="st hl" data-on="2-3"><b>q2</b>Dashboard</div></div>
+    <div class="acts src"><div class="ln" data-on="1">1  open("/login")</div><div class="ln" data-on="2">2  login("user123", "pass456")</div></div>
+    <div class="rw"><span class="rt">Oracle</span><span class="rs">expects q2</span><span class="push"><span class="roll"><span class="tag" data-on="0-2">waiting</span><span class="tag good" data-on="3">PASS</span><span class="tag bad" data-on="4">FAIL · q0 not reset</span></span></span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">S_start —action→ S_next</b><b data-on="1-2">The test sends input step by step</b><b data-on="3">The oracle checks the final state</b><b data-on="4">Challenge: a clean, known q0</b></span></div>
+</div>
+<h3>Traditional view</h3><p>Executing pre-scripted tests with specialized software that compares actual vs expected outcomes automatically, without human intervention.</p><h3>Engineering view</h3><ul><li>The application under test (AUT) is modelled as a <b>finite state machine</b>: S<sub>start</sub> —action→ S<sub>next</sub></li><li>The test sends input step by step</li><li>The <b>test oracle</b> checks the final state: PASS or FAIL?</li></ul><h3>Core challenges</h3><ul><li><b>State reset:</b> guaranteeing a deterministic initial state q0 across asynchronous network and browser boundaries</li><li><b>Side-effect isolation:</b> stopping changes to shared database state from coupling tests to each other</li></ul></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">⚡</span><span class="num">02</span></div><div><h2>Why Automate?</h2><div class="hint">Beyond speed and coverage</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: a CI pipeline runs a thousand checks in minutes, the same way every time, and produces a detailed report with traces for the two failures">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">CI pipeline · regression</span><span class="btn" data-t="run">Run</span></div>
+  <div class="body">
+    <div class="muted" style="margin-bottom:4px"><span class="roll"><span data-on="0">1,000 checks queued</span><span data-on="1">Running…</span><span data-on="2-3">1,000 checks in 3 min</span></span></div>
+    <span class="tb" style="height:9px"><i class="grow" data-on="1-3" style="transition-duration:2.2s"></i></span>
+    <div style="margin-top:9px">
+      <div class="rw fx" data-on="2-3"><i class="ck on">✓</i>998 passed<span class="muted push">same steps, every run</span></div>
+      <div class="rw fx hl" data-on="2-3"><i class="ck x on">✗</i>2 failed<span class="tag bad">trace + screenshot</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Consistency · speed · cost · reporting</b><b data-on="1">Speed: thousands of checks in CI/CD</b><b data-on="2">Consistency: no human slips</b><b data-on="3">Detailed reporting &amp; traceability</b></span></div>
+</div>
+<h3>Not only speed and coverage…</h3><ul><li><b>Consistency:</b> the same steps, the same way, every run</li><li><b>Speed:</b> thousands of checks instantly inside CI/CD pipelines</li><li><b>Cost-effective in the long run</b></li><li><b>Detailed reporting and traceability</b></li></ul></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🪤</span><span class="num">03</span></div><div><h2>Myths About Automation</h2><div class="hint">Four common misconceptions</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: myth cards flip to reveal the reality behind four myths about test automation">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt"><span class="roll"><b data-on="0-1">Myth 1 / 4</b><b data-on="2-3">Myth 2 / 4</b><b data-on="4-5">Myth 3 / 4</b><b data-on="6-7">Myth 4 / 4</b></span></span><span class="btn ghost" data-t="rev">Reveal</span><span class="btn ghost" data-t="nx">Next</span></div>
+  <div class="body"><div class="mc">
+    <span class="tag bad">Myth</span>
+    <div class="stack"><div class="my fx" data-on="0-1">“Automation eliminates manual testing.”</div><div class="my fx" data-on="2-3">“Automated tests don’t need maintenance.”</div><div class="my fx" data-on="4-5">“Automation is always faster and 100% reliable.”</div><div class="my fx" data-on="6-7">“Anyone can write automated tests.”</div></div>
+    <div class="stack"><div class="re fx" data-on="1">Exploratory, usability and judgment calls still need people.</div><div class="re fx" data-on="3">UI and API changes break scripts; upkeep never stops.</div><div class="re fx" data-on="5">Setup takes time, and flaky tests do happen.</div><div class="re fx" data-on="7">It is software engineering: design and coding skills.</div></div>
+  </div></div>
+</div>
+<h3>The myths</h3><ol><li>Automation eliminates manual testing</li><li>Tests don’t need maintenance</li><li>Automation is always faster &amp; 100% reliable</li><li>Anyone can write automated tests</li></ol><p>The slides list the myths; the “reality” lines in the animation summarise the rest of this lecture (cards 05, 06 and 09).</p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">⚖️</span><span class="num">04</span></div><div><h2>Manual vs Automated</h2><div class="hint">Five dimensions</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: switching from manual to automated testing changes human intervention, speed, reliability, required skills and scalability">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Compare</span><div class="seg"><span data-t="ma" data-on="0">Manual</span><span data-t="au" data-on="1">Automated</span></div></div>
+  <div class="body">
+    <div class="cr"><span class="muted">Human intervention</span><span class="roll"><b data-on="0">High: every step by hand</b><b data-on="1">Low: scripts run alone</b></span></div>
+    <div class="cr"><span class="muted">Time &amp; speed</span><span class="roll"><b data-on="0">Slow, one test at a time</b><b data-on="1">Fast, in parallel</b></span></div>
+    <div class="cr"><span class="muted">Reliability</span><span class="roll"><b data-on="0">Human error creeps in</b><b data-on="1">Consistent every run</b></span></div>
+    <div class="cr"><span class="muted">Resources</span><span class="roll"><b data-on="0">Testers, no coding</b><b data-on="1">Tools + programming</b></span></div>
+    <div class="cr"><span class="muted">Scalability</span><span class="roll"><b data-on="0">Limited by people</b><b data-on="1">Scales with machines</b></span></div>
+  </div>
+</div>
+<h3>Compared on</h3><p><span class="pill">Human intervention</span><span class="pill">Time &amp; execution speed</span><span class="pill">Reliability &amp; consistency</span><span class="pill">Resources &amp; programming</span><span class="pill">Scalability</span></p><p>The slide names the five dimensions; the values in the animation are the usual contrast (see also Lecture 1, card 02).</p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🗂️</span><span class="num">05</span></div><div><h2>When to Automate (and Not)</h2><div class="hint">Good candidates · Why not everything</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: six testing tasks are sorted one by one into Automate or Keep manual">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Sort the backlog</span></div>
+  <div class="body">
+    <div class="q" data-slot="q"></div>
+    <div class="bins">
+      <div class="bin"><b style="color:var(--accent)">Automate</b><div class="sl" data-slot="a1"></div><div class="sl" data-slot="a2"></div><div class="sl" data-slot="a3"></div></div>
+      <div class="bin"><b style="color:#8a702d">Keep manual</b><div class="sl" data-slot="m1"></div><div class="sl" data-slot="m2"></div><div class="sl" data-slot="m3"></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Runs every release → automate</b><b data-on="2-3">Needs human creativity → manual</b><b data-on="4-5">Load no human can create</b><b data-on="6-7">One-time job: not worth a script</b><b data-on="8-9">Many browsers → automate</b><b data-on="10-11">Human feel → manual</b></span></div>
+  <span class="it mv" data-at="0:q 1:a1">Regression suite</span>
+  <span class="it m mv" data-at="0:q 3:m1" data-off="0-1">Exploratory session</span>
+  <span class="it mv" data-at="0:q 5:a2" data-off="0-3">Load test, 5k users</span>
+  <span class="it m mv" data-at="0:q 7:m2" data-off="0-5">One-time data fix</span>
+  <span class="it mv" data-at="0:q 9:a3" data-off="0-7">Cross-browser login</span>
+  <span class="it m mv" data-at="0:q 11:m3" data-off="0-9">Usability review</span>
+</div>
+<div class="cols"><div><h3>When to automate</h3><ul><li>Regression testing</li><li>Performance and load testing</li><li>Data-driven testing</li><li>Stable features</li><li>Cross-browser / cross-platform tests</li><li>CI/CD pipelines</li></ul></div><div><h3>Why not automate everything?</h3><ul><li>Human judgment and creativity</li><li>High initial setup cost</li><li>Maintenance overhead</li><li>Risk of over-automation</li><li>Complex or one-time scenarios</li></ul></div></div></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">💔</span><span class="num">06</span></div><div><h2>Why Automation Fails</h2><div class="hint">Volatility · Flakiness · Verification limits</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: a renamed button breaks a locator; a test passes and fails at random on the same commit; a text check passes even though a banner hides the button">
+  <div class="bar"><div class="seg tight"><span data-t="vo" data-on="0">Volatility</span><span data-t="fl" data-on="1">Flaky</span><span data-t="li" data-on="2">Limits</span></div><span class="wt"></span></div>
+  <div class="body stack">
+    <div class="fx" data-on="0"><div class="src"><div class="ln">find_element(By.ID, <b>"login_button"</b>)</div></div><div class="muted" style="margin:6px 0 0">Release 2.4 renamed it to <code>signin_btn</code></div><div class="alert">NoSuchElementException</div></div>
+    <div class="fx" data-on="1"><div class="muted">Same commit a1b2c3 · 8 runs</div><div class="runs"><i class="ck" data-on="1" style="--d:.1s">✓</i><i class="ck" data-on="1" style="--d:.3s">✓</i><i class="ck x" data-on="1" style="--d:.5s">✗</i><i class="ck" data-on="1" style="--d:.7s">✓</i><i class="ck" data-on="1" style="--d:.9s">✓</i><i class="ck x" data-on="1" style="--d:1.1s">✗</i><i class="ck" data-on="1" style="--d:1.3s">✓</i><i class="ck x" data-on="1" style="--d:1.5s">✗</i></div><div class="muted">Async timing · network delay · shared test data</div></div>
+    <div class="fx" data-on="2"><div class="src"><div class="ln">assert "Checkout" in page_source  ✓</div></div><div class="pg"><span class="b1">Checkout</span><span class="ov">Cookie banner covers the button</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">UI/API changes → constant upkeep</b><b data-on="1">Random pass/fail on identical code</b><b data-on="2">Passes, but a user can’t click it</b></span></div>
+</div>
+<h3>Interface volatility</h3><p>Rapid changes in UI elements or API schemas sharply increase script maintenance.</p><h3>Flakiness &amp; race conditions</h3><p>Asynchronous timing, network delays and shared test data make tests randomly pass or fail on identical code.</p><h3>Verification limits</h3><p>Standard text and code checks only verify underlying HTML tags and strings, not what the user actually sees.</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🏗️</span><span class="num">07</span></div><div><h2>Layers, Tools &amp; Roles</h2><div class="hint">Unit · Integration · E2E</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: automation spans unit, integration, end-to-end and performance layers, each with its own tools, run by developers, QA engineers and DevOps">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Automation across layers</span></div>
+  <div class="body">
+    <div class="ly hl" data-on="3" style="width:62%"><b>Performance</b><span class="tag fx" data-on="3-4">JMeter</span></div>
+    <div class="ly hl" data-on="2" style="width:74%"><b>End-to-end</b><span class="tag fx" data-on="2-4">Selenium</span><span class="tag fx" data-on="2-4">Behave</span></div>
+    <div class="ly hl" data-on="1" style="width:87%"><b>Integration / API</b><span class="tag fx" data-on="1-4">Postman</span></div>
+    <div class="ly hl" data-on="0" style="width:100%"><b>Unit</b><span class="tag fx" data-on="0-4">Pytest</span></div>
+    <div class="roles fx" data-on="4"><span class="tag good">Developers</span><span class="tag good">QA engineers</span><span class="tag good">DevOps</span></div>
+  </div>
+</div>
+<ul><li><b>Multi-layer execution:</b> automation spans all system levels (unit, integration, E2E)</li><li><b>Diverse tooling:</b> each layer needs its own tools <span class="pill">Pytest</span><span class="pill">Postman</span><span class="pill">Selenium</span><span class="pill">Behave</span><span class="pill">JMeter</span></li><li>Executed by <b>developers, QA engineers and DevOps</b> alike</li></ul></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🧭</span><span class="num">08</span></div><div><h2>Test Automation Frameworks</h2><div class="hint">The blueprint · Six types</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: six framework types from linear to hybrid, each separating one more concern, with setup effort rising">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Simplest → most robust</span></div>
+  <div class="body">
+    <div class="ph hl" data-on="0"><span class="n">1</span><span class="rt">Linear</span><span class="muted">nothing separated</span></div>
+    <div class="ph hl" data-on="1"><span class="n">2</span><span class="rt">Modular (POM)</span><span class="muted">pages ↔ tests</span></div>
+    <div class="ph hl" data-on="2"><span class="n">3</span><span class="rt">Data-driven</span><span class="muted">data ↔ logic</span></div>
+    <div class="ph hl" data-on="3"><span class="n">4</span><span class="rt">Keyword-driven</span><span class="muted">steps ↔ code</span></div>
+    <div class="ph hl" data-on="4"><span class="n">5</span><span class="rt">BDD</span><span class="muted">behavior ↔ code</span></div>
+    <div class="ph hl" data-on="5"><span class="n">6</span><span class="rt">Hybrid</span><span class="muted">combines them</span></div>
+  </div>
+  <div class="foot">Setup effort<span class="meter"><i class="on"></i><i data-on="1-5"></i><i data-on="2-5"></i><i data-on="3-5"></i><i data-on="4-5"></i><i data-on="5"></i></span></div>
+</div>
+<h3>What is a test automation framework?</h3><ul><li>Defines how you <b>structure and organize</b> automated test code, project assets and processes</li><li>Think of it as a “programming style for test automation”</li><li>The architectural blueprint, coding standards and organizational structure of the project</li></ul><h3>Types</h3><p>Categorized by how they separate test logic, data and resources, from simplest (linear) to most robust (hybrid):</p><p><span class="pill">Linear</span><span class="pill">Modular (POM)</span><span class="pill">Data-driven</span><span class="pill">Keyword-driven</span><span class="pill">BDD</span><span class="pill">Hybrid</span></p></div></details>
+
+<details class="card gray"><summary><div class="top"><span class="emoji">⏺️</span><span class="num">09</span></div><div><h2>1 · Linear (Record &amp; Playback)</h2><div class="hint">Hard-coded, sequential scripts</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: a login is recorded step by step with hard-coded data; when the login button changes, every recorded script must be fixed">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">TC001_Buy_Item.py</span><span class="tag bad"><span class="roll"><b data-on="0-5">● REC</b><b data-on="6-7">UI changed</b></span></span></div>
+  <div class="body">
+    <div class="src">
+      <div class="ln" data-on="0">Open browser</div><div class="ln" data-on="1">Navigate to URL</div><div class="ln" data-on="2">Enter <b>"user123"</b> into Username</div><div class="ln" data-on="3">Enter <b>"pass456"</b> into Password</div><div class="ln" data-on="4">Click Login button</div><div class="ln" data-on="5">Verify "Welcome, user123"</div>
+    </div>
+    <div class="alert fx" data-on="6-7">Login button ID changed</div>
+    <div class="fx" data-on="7" style="display:flex;gap:5px;flex-wrap:wrap"><span class="tag bad">TC001 ✗</span><span class="tag bad">TC002 ✗</span><span class="tag bad">TC003 ✗</span><span class="tag bad">… fix every script</span></div>
+  </div>
+</div>
+<p>Scripts are written in a linear, sequential way, recording every step. Each script is standalone with <b>hard-coded data</b>; no modularity, reuse or separation of logic.</p><pre>Tests/
+├── TC001_Buy_Item.py
+└── TC002_Login_Fail.py
+run_tests.sh</pre><p class="pc2"><b>Pros:</b> very quick to create; minimal programming knowledge.</p><p class="pc2"><i>Cons:</i> very poor reusability and maintainability. If the login UI changes, every recorded test using login must be fixed. Not for large or long-term projects.</p></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🧱</span><span class="num">10</span></div><div><h2>2 · Modular (Page Object Model)</h2><div class="hint">Pages hold the how · Tests hold the what</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" role="img" aria-label="Animation: three tests call one shared LoginPage object; when the login button changes, only LoginPage.py is edited and all tests still pass">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Automation_Project/</span><span class="tag"><span class="roll"><b data-on="0-1">POM</b><b data-on="2">UI changed</b><b data-on="3">1 file edited</b></span></span></div>
+  <div class="body tree">
+    <div class="f">Pages/</div>
+    <div class="f hl" data-on="3">  LoginPage.py<span class="tag fx" data-on="3">edited</span></div>
+    <div class="f">  CartPage.py</div>
+    <div class="f">  BasePage.py</div>
+    <div class="f">Tests/</div>
+    <div class="f">  TC001_Buy_Item.py<span class="muted fx" data-on="1-2">→ login()</span><i class="ck" data-on="3">✓</i></div>
+    <div class="f">  TC002_Login_Fail.py<span class="muted fx" data-on="1-2">→ login()</span><i class="ck" data-on="3" style="--d:.2s">✓</i></div>
+    <div class="f">  TC003_Checkout.py<span class="muted fx" data-on="1-2">→ login()</span><i class="ck" data-on="3" style="--d:.4s">✓</i></div>
+    <div class="alert fx" data-on="2-3" style="font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif">Login button ID changed</div>
+  </div>
+</div>
+<p>The AUT is divided into logical, independent modules. Each <b>Page</b> class holds the elements and methods of one page; tests never touch web elements directly.</p><ul><li><b>Test scripts:</b> sequences of high-level calls</li><li><b>Function library / modules:</b> reusable functions, e.g. <code>login_app(user, pwd)</code></li></ul><pre>login_page.login("user123", "pass456")
+cart_page.add_specific_item("T-Shirt")
+cart_page.proceed_to_checkout("VISA")
+assert cart_page.get_confirmation_message() == "Order Confirmed"</pre><p class="pc2"><b>Pros:</b> high reusability; excellent maintainability: a login change updates only <code>login_app</code>.</p><p class="pc2"><i>Cons:</i> more upfront effort to plan modules and functions.</p></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">📑</span><span class="num">11</span></div><div><h2>3 · Data-Driven</h2><div class="hint">One script · Many data rows</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: one login script runs once for each row of a CSV file, and each result matches the expected value in that row">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Data/LoginData.csv</span><span class="tag"><span class="roll"><b data-on="0">ready</b><b data-on="1">run 1 / 4</b><b data-on="2">run 2 / 4</b><b data-on="3">run 3 / 4</b><b data-on="4">run 4 / 4</b><b data-on="5">4 scenarios</b></span></span></div>
+  <div class="body csv">
+    <div class="r h"><span>Username</span><span>Password</span><span>Expected</span><span></span></div>
+    <div class="r hl" data-on="1"><span>user123</span><span>pass456</span><span>Welcome</span><i class="ck" data-on="1-5">✓</i></div>
+    <div class="r hl" data-on="2"><span>user123</span><span>wrong1</span><span>Invalid</span><i class="ck" data-on="2-5">✓</i></div>
+    <div class="r hl" data-on="3"><span>""</span><span>""</span><span>Required</span><i class="ck" data-on="3-5">✓</i></div>
+    <div class="r hl" data-on="4"><span>admin'--</span><span>x</span><span>Invalid</span><i class="ck" data-on="4-5">✓</i></div>
+    <div class="scr"><span class="tag">TC001_Login_Test.py</span><span class="muted">one script · <span class="roll"><span data-on="0-4">reads each row</span><span data-on="5">0 code changes</span></span></span></div>
+  </div>
+</div>
+<p>Separates <b>test data</b> from <b>test logic</b>. The script holds navigation and checks; inputs come from an external source (Excel, CSV, XML, a database). Usually built on a modular or hybrid structure.</p><pre>test_data = get_data("LoginData.csv")
+for row in test_data:
+    login_page.login(row['Username'], row['Password'])
+    assert current_result == row['Expected']</pre><p>Example: one login script runs 100 times, one Excel row per run. Essential for robust negative testing.</p><p class="pc2"><b>Pros:</b> one script covers many scenarios; add data without touching code.</p><p class="pc2"><i>Cons:</i> effort to set up data connections; test design depends on the data source structure.</p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🔑</span><span class="num">12</span></div><div><h2>4 · Keyword-Driven</h2><div class="hint">Table-driven · Human-readable actions</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: the executor reads a spreadsheet of keywords row by row and calls the matching function from the keyword library">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">TS001_Purchase_Scenario.xlsx</span><span class="tag">Executor.py</span></div>
+  <div class="body">
+    <div class="r h"><span>Keyword</span><span>Target</span><span>Data</span></div>
+    <div class="r hl" data-on="0"><b>OpenBrowser</b><span>mystore.com</span><span>—</span></div>
+    <div class="r hl" data-on="1"><b>TypeInField</b><span>Username_Field</span><span>user123</span></div>
+    <div class="r hl" data-on="2"><b>TypeInField</b><span>Password_Field</span><span>pass456</span></div>
+    <div class="r hl" data-on="3"><b>ClickButton</b><span>Login_Button</span><span>—</span></div>
+    <div class="r hl" data-on="4"><b>ClickLink</b><span>TShirt_Product</span><span>—</span></div>
+    <div class="r hl" data-on="5"><b>VerifyText</b><span>Order_Summary</span><span>"T-Shirt"</span></div>
+  </div>
+  <div class="foot"><span class="roll"><code data-on="0">open_browser(url)</code><code data-on="1">type_text(Username_Field, …)</code><code data-on="2">type_text(Password_Field, …)</code><code data-on="3">click(Login_Button)</code><code data-on="4">click(TShirt_Product)</code><code data-on="5">verify_text(Order_Summary, …)</code><span data-on="6"><span class="tag good">Scenario passed</span></span></span></div>
+</div>
+<p>Also called <b>table-driven</b>. Actions become high-level keywords (“ClickButton”, “VerifyText”, “EnterData”); the test case is a data file listing keywords and their data.</p><ul><li><b>Test engine / Executor:</b> reads the keywords from the file</li><li><b>Keyword library:</b> the code behind each keyword, e.g. <code>ClickButton</code> → <code>driver.find_element(By.ID, el).click()</code></li><li><b>External test table:</b> step · keyword · target · data</li></ul><pre>TestCases/TS001_Purchase_Scenario.xlsx
+KeywordLibrary/ActionKeywords.py
+KeywordLibrary/LoginKeywords.py
+Engine/Executor.py</pre><p class="pc2"><b>Pros:</b> non-technical users can design and review tests; keywords are highly reusable.</p><p class="pc2"><i>Cons:</i> very high initial investment in the keyword library; needs strong technical testers to build and maintain it.</p></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🥒</span><span class="num">13</span></div><div><h2>5 · BDD (Behavior Driven)</h2><div class="hint">Gherkin · Given / When / Then</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" role="img" aria-label="Animation: each Gherkin line of a feature file is matched to its step definition, which calls the page objects, until the cart total check passes">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Features/Purchase.feature</span></div>
+  <div class="body">
+    <div class="gk">
+      <div class="ln" data-on="0"><span><em>Given</em> I am logged in</span><i class="ck" data-on="1-4">✓</i></div>
+      <div class="ln" data-on="1"><span><em>When</em> I add "Red Hat" to the cart</span><i class="ck" data-on="2-4">✓</i></div>
+      <div class="ln" data-on="2"><span><em>And</em> I proceed to checkout</span><i class="ck" data-on="3-4">✓</i></div>
+      <div class="ln" data-on="3"><span><em>Then</em> the cart total should be "29.99"</span><i class="ck" data-on="4">✓</i></div>
+    </div>
+    <div class="muted" style="margin-bottom:4px">StepDefinitions/ → Pages/ (POM)</div>
+    <div class="stack">
+      <div class="sd fx" data-on="0"><b>@step('Given I am logged in')</b>
+login_page.login(user, pwd)</div>
+      <div class="sd fx" data-on="1"><b>@step('When I add "{item}" to the cart')</b>
+cart_page.add_item_to_cart(item)</div>
+      <div class="sd fx" data-on="2"><b>@step('And I proceed to checkout')</b>
+cart_page.proceed_to_checkout()</div>
+      <div class="sd fx" data-on="3-4"><b>@step('Then the cart total should be "{price}"')</b>
+assert cart_page.get_cart_total() == float(price)</div>
+    </div>
+  </div>
+</div>
+<p>Uses <b>Gherkin</b> to write tests in a narrative Given-When-Then style. One source of truth for requirements and tests, readable by anyone; ensures the team builds the right product.</p><h3>Three layers</h3><ul><li><b>Feature files</b> (.feature): business-facing Gherkin</li><li><b>Step definitions:</b> link each Gherkin step to code</li><li><b>Automation code:</b> usually a modular / POM layer doing the UI or API actions</li></ul><p>Highly collaborative: bridges business stakeholders, developers and testers.</p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">🧬</span><span class="num">14</span></div><div><h2>6 · Hybrid</h2><div class="hint">The industry favorite</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" role="img" aria-label="Animation: a keyword, an external data file and page objects are combined, and the same keyword runs three logins from the data">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Keyword + Data + POM</span></div>
+  <div class="body">
+    <div class="lay hl" data-on="0"><b>Keyword</b><code>LoginWithCredentials</code></div>
+    <div class="lay hl" data-on="1"><b>Data</b><code>LoginData.csv · 3 rows</code></div>
+    <div class="lay hl" data-on="2"><b>Modular</b><code>LoginPage.login(u, p)</code></div>
+    <div class="res"><span class="tag good fx" data-on="3">user123 ✓</span><span class="tag good fx" data-on="3" style="transition-delay:.3s">mona.ali ✓</span><span class="tag good fx" data-on="3" style="transition-delay:.6s">locked_user ✓</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">What to do: a keyword</b><b data-on="1">With what: external data</b><b data-on="2">How: reusable page objects</b><b data-on="3">Best of all worlds</b></span></div>
+</div>
+<p>Combines the advantages of two or more frameworks for project-specific needs. Commonly: <b>keyword-driven logic + data-driven test data on a modular (POM) architecture</b>.</p><p>Example: a keyword “LoginWithCredentials” takes credentials from an external data file; the function that executes it is a modular component.</p><pre>Data/LoginData.csv, PurchaseInfo.xlsx
+Pages/LoginPage.py, CartPage.py
+Tests/TC001_MultiLogin.py
+Utilities/DataReaders.py</pre><p class="pc2"><b>Pros:</b> high reusability, excellent maintainability, flexibility, scalability.</p><p class="pc2"><i>Cons:</i> the highest design and setup complexity; needs experienced automation engineers.</p></div></details>
+
+<details class="card teal wide"><summary><div class="top"><span class="emoji">🛠️</span><span class="num">15</span></div><div><h2>Cost of Modification Across Frameworks</h2><div class="hint">What does a change cost in each framework?</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s15" data-stage="s15" data-compact="520" role="img" aria-label="Animation: for each type of change (locators, test sequence, test data) bars show the relative effort to update each of the six frameworks">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Relative effort to update</span><div class="seg tight"><span data-t="lo" data-on="0">Locators</span><span data-t="sq" data-on="1">Sequence</span><span data-t="da" data-on="2">Data</span></div></div>
+  <div class="body" data-cost></div>
+  <div class="foot"><span class="roll"><b data-on="0">A button ID, locator or layout changes</b><b data-on="1">The order of actions changes</b><b data-on="2">Input values or datasets change</b></span></div>
+</div>
+<div class="cols"><div><h3>Relative effort (slide 27)</h3><div class="cmp"><b>Linear</b><span>High · High · High</span><b>Modular (POM)</b><span>Low · Medium · Medium</span><b>Data-driven</b><span>Medium · Medium · Low</span><b>Keyword-driven</b><span>Medium · Low · Low</span><b>BDD</b><span>Low · Medium · Medium</span><b>Hybrid</b><span>Low · Low · Low</span></div><p style="font-size:12px">Order: interface/locators · test sequence · test data</p></div><div><h3>What each modification means</h3><ul><li><b>Interface / locators:</b> a button ID, field locator or page layout changes</li><li><b>Test sequence:</b> the order of actions changes, e.g. an extra step before checkout</li><li><b>Test data:</b> input values or test datasets change</li></ul></div></div></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">📈</span><span class="num">16</span></div><div><h2>Metrics &amp; Quality Indicators</h2><div class="hint">Did automation help? Is it effective?</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s16" data-stage="s16" role="img" aria-label="Animation: a dashboard fills with seven automation metrics: test coverage, automation coverage, defect density, automation progress, flaky test rate, defect leakage and mean time to detect">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Automation dashboard</span></div>
+  <div class="body tiles">
+    <div class="tl hl fx" data-on="0-7"><div class="rs">Test coverage</div><div class="v">95%</div><div class="rs">stories with a test</div></div>
+    <div class="tl hl fx" data-on="1-7"><div class="rs">Automation coverage</div><div class="v">60%</div><div class="rs">600 / 1,000 cases</div></div>
+    <div class="tl hl fx" data-on="2-7"><div class="rs">Defect density</div><div class="v">0.01</div><div class="rs">10 defects / 1,000 LOC</div></div>
+    <div class="tl hl fx" data-on="3-7"><div class="rs">Automation progress</div><div class="v">+10%</div><div class="rs">50 of 500 this week</div></div>
+    <div class="tl hl fx" data-on="4-7"><div class="rs">Flaky test rate</div><div class="v">5%</div><div class="rs">10 / 200 smoke tests</div></div>
+    <div class="tl hl fx" data-on="5-7"><div class="rs">Defect leakage</div><div class="v">5%</div><div class="rs">5 / 100 reached prod</div></div>
+    <div class="tl hl fx wide2" data-on="6-7"><div class="rs">Mean time to detect (MTTD)</div><div class="v">4.2 min</div><div class="rs">commit → failure alert</div></div>
+  </div>
+</div>
+<h3>Why measure?</h3><ul><li>Assess real financial and technical value instead of running tests blindly</li><li>Find bottlenecks, flakiness and maintenance overhead</li><li>Answer: Did I improve my product? Is it a waste of time? Is it effective?</li></ul><h3>Metrics</h3><ul><li><b>Test coverage:</b> how much of the requirements/code the suite exercises (95% of stories have a test)</li><li><b>Automation coverage:</b> % of test cases automated (600 / 1,000 = 60%)</li><li><b>Defect density:</b> defects ÷ size (10 in 1,000 LOC = 0.01/LOC)</li><li><b>Automation progress:</b> rate of automating planned cases (50 of 500 = +10%)</li><li><b>Flaky test rate:</b> inconsistent results on identical builds (10 / 200 = 5%)</li><li><b>Defect leakage:</b> defects that escape to production (5 / 100 = 5%)</li><li><b>MTTD:</b> commit → automated failure report (4.2 min)</li></ul></div></details>
+
+<details class="card sand wide"><summary><div class="top"><span class="emoji">💰</span><span class="num">17</span></div><div><h2>ROI &amp; Break-Even</h2><div class="hint">Is the automation worth it?</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s17" data-stage="s17" data-compact="560" role="img" aria-label="Animation: over 24 sprint runs, the line of manual effort saved overtakes the line of automation cost after about five runs; the yearly ROI is 2.43">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Regression suite · one run per sprint</span></div>
+  <div class="body roi">
+    <div>
+      <div class="kv"><span class="muted">Manual run</span><b>40 h</b></div>
+      <div class="kv"><span class="muted">Build automation</span><b>160 h</b></div>
+      <div class="kv"><span class="muted">Maintenance</span><b>5 h / run</b></div>
+      <div class="kv"><span class="muted">Runs per year</span><b>24</b></div>
+      <div class="kv fx" data-on="1-5"><span class="muted">Automation cost</span><b>280 h</b></div>
+      <div class="kv fx" data-on="2-5"><span class="muted">Manual effort saved</span><b>960 h</b></div>
+      <div class="fx" data-on="4-5" style="margin-top:8px"><span class="muted">ROI = (960 − 280) / 280</span><div class="big">≈ 2.43</div></div>
+    </div>
+    <svg viewBox="0 0 300 172" aria-hidden="true">
+      <line class="gl" x1="30" y1="80" x2="290" y2="80"/><line class="gl" x1="30" y1="10" x2="290" y2="10"/>
+      <line class="axis" x1="30" y1="150" x2="290" y2="150"/><line class="axis" x1="30" y1="150" x2="30" y2="8"/>
+      <text class="t" x="26" y="153" text-anchor="end">0</text><text class="t" x="26" y="83" text-anchor="end">500</text><text class="t" x="26" y="13" text-anchor="end">1000</text>
+      <text class="t" x="30" y="164" text-anchor="middle">0</text><text class="t" x="290" y="164" text-anchor="end">24 runs</text><text class="t" x="160" y="164" text-anchor="middle">12</text>
+      <path class="dr" data-on="1-5" pathLength="1" d="M30 127.6 L290 110.8" style="stroke:#c9787f"/>
+      <path class="dr" data-on="2-5" pathLength="1" d="M30 150 L290 15.6" style="stroke:var(--accent)"/>
+      <text class="t fxs" data-on="1-5" x="288" y="104" text-anchor="end" style="fill:#9c4d54">cost = 160 + 5N</text>
+      <text class="t fxs" data-on="2-5" x="226" y="34" text-anchor="end" style="fill:var(--accent)">saved = 40N</text>
+      <g class="fxs" data-on="3-5"><line x1="79.5" y1="124.4" x2="79.5" y2="150" stroke="#26384c" stroke-dasharray="3 3"/><circle cx="79.5" cy="124.4" r="4.5" fill="#26384c"/><text class="t" x="86" y="140" style="fill:#26384c;font-weight:600">break-even: N &gt; 4.6</text></g>
+    </svg>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Inputs for one year</b><b data-on="1">Cost: 160 h build + 5 h per run</b><b data-on="2">Each run saves 40 manual hours</b><b data-on="3">N &gt; 160 / (40 − 5) ≈ 4.6 runs</b><b data-on="4">Every hour invested saves 2.43 hours</b><b data-on="5">If maintenance ≥ 40 h/run: never breaks even</b></span></div>
+</div>
+<div class="cols"><div><h3>ROI</h3><p>A simple financial justification that translates technical work into business terms.</p><p><b>ROI = (Manual effort saved − Automation cost) / Automation cost</b></p><h3>Example</h3><ul><li>Manual run: 40 h · 24 runs/year → saved 960 h</li><li>Build 160 h + maintenance 5 h × 24 → cost 280 h</li><li>ROI = (960 − 280) / 280 ≈ <b>2.43</b>: each hour invested saved 2.43 hours</li></ul></div><div><h3>Break-even threshold</h3><p><b>N &gt; Automation cost / (Manual effort saved per run − Maintenance per run)</b></p><ul><li><b>High volatility limit:</b> if maintenance per run ≥ manual effort saved per run, break-even is impossible, whatever N is</li><li><b>High frequency (N &gt; 1000):</b> in continuous delivery the marginal cost per run approaches zero, maximizing ROI</li></ul></div></div></div></details>
+
+<details class="card gray"><summary><div class="top"><span class="emoji">🔮</span><span class="num">18</span></div><div><h2>Choosing Tools &amp; the Future</h2><div class="hint">Selection criteria · AI-powered testing</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s18" data-stage="s18" role="img" aria-label="Animation: a tool selection checklist ticks off seven criteria; then an AI-powered tool self-heals a broken locator so the test passes">
+  <div class="bar"><div class="seg"><span data-t="tool" data-on="0">Choose a tool</span><span data-t="ai" data-on="1-3">AI future</span></div><span class="wt"></span></div>
+  <div class="body stack">
+    <div class="fx cl" data-on="0">
+      <div><i class="ck" data-on="0" style="--d:.2s">✓</i>Testing needs</div><div><i class="ck" data-on="0" style="--d:.5s">✓</i>Technology compatibility</div><div><i class="ck" data-on="0" style="--d:.8s">✓</i>Team skills</div><div><i class="ck" data-on="0" style="--d:1.1s">✓</i>Maintenance &amp; scalability</div><div><i class="ck" data-on="0" style="--d:1.4s">✓</i>Budget &amp; licensing</div><div><i class="ck" data-on="0" style="--d:1.7s">✓</i>Reporting &amp; analytics</div><div><i class="ck" data-on="0" style="--d:2s">✓</i>Community &amp; support</div>
+    </div>
+    <div class="fx" data-on="1-3">
+      <div class="loc" data-off="1-2">#login_button<span class="push" style="margin-left:auto"><span class="roll"><span class="tag bad" data-on="1-2">not found</span><span class="tag good" data-on="3">replaced</span></span></span></div>
+      <div class="loc fx" data-on="2-3">AI match: text “Log in” + position → #signin_btn</div>
+      <div class="fx" data-on="3"><span class="tag good">Self-healed · test passes</span></div>
+      <div class="fut"><span class="tag">Self-healing</span><span class="tag">GenAI test creation</span><span class="tag">Model-based testing</span><span class="tag">Chaos engineering</span></div>
+    </div>
+  </div>
+</div>
+<h3>How to select an automation tool</h3><p>Depends on project goals, team skills and technologies:</p><ol><li>Define your testing needs</li><li>Check technology compatibility</li><li>Evaluate team skills</li><li>Consider maintenance &amp; scalability</li><li>Budget and licensing</li><li>Reporting and analytics</li><li>Community and support</li></ol><h3>The future of test automation</h3><p>From rule-based scripting to <b>AI-powered intelligent testing</b>: speed, accuracy, self-healing and smart decisions.</p><p><span class="pill">AI-driven &amp; self-healing testing</span><span class="pill">Generative AI test creation</span><span class="pill">Model-based testing (MBT)</span><span class="pill">Chaos engineering &amp; resilience testing</span></p></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Read the six framework cards (09–14) in order, using the same login-page change in each, then compare them in card 15. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+
+// Cost of modification (card 15): one bar per framework and change type, lit per tab.
+document.querySelectorAll('[data-cost]').forEach(box=>{
+  const W={L:28,M:58,H:92},N={L:'Low',M:'Medium',H:'High'};
+  [['Linear','HHH'],['Modular (POM)','LMM'],['Data-driven','MML'],['Keyword-driven','MLL'],['BDD','LMM'],['Hybrid','LLL']].forEach(([name,lv])=>{
+    const row=document.createElement('div');row.className='cr';
+    row.innerHTML='<b>'+name+'</b><span class="stack">'+[...lv].map((v,i)=>'<span class="tb fx" data-on="'+i+'"><i class="grow '+v+'" data-on="'+i+'" style="width:'+W[v]+'%"></i></span>').join('')+
+      '</span><span class="roll lv">'+[...lv].map((v,i)=>'<span data-on="'+i+'">'+N[v]+'</span>').join('')+'</span>';
+    box.appendChild(row);
+  });
+});
+
+// Stage engine (same as Lectures 1, 2, 3 and 5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'drag',target,n] · [ms,'rest'].
+const tabs=(ts,gap=2900)=>{const b=[];ts.forEach(([t,n],i)=>{const at=1600+i*gap;b.push([at,'move',t],[at+800,'click',t,n])});b.push([1600+ts.length*gap-gap+1300,'rest']);return b};
+const seq=(n,dt,t0=0)=>Array.from({length:n},(_,k)=>[t0+k*dt,'step',k]);
+const myths=[];for(let k=0;k<4;k++){const t=k*3000;myths.push([t+900,'move','rev'],[t+1600,'click','rev',2*k+1],[t+2400,'move','nx'],[t+3100,'click','nx',(2*k+2)%8])}myths.push([12600,'rest']);
+const SCENES={
+  s01:{poster:3,loop:9600,beats:[[0,'step',0],[1100,'step',1],[2300,'step',2],[3500,'step',3],[6200,'step',4]]},
+  s02:{poster:3,loop:9400,beats:[[0,'step',0],[800,'move','run'],[1600,'click','run',1],[2100,'rest'],[4100,'step',2],[5900,'step',3]]},
+  s03:{poster:1,loop:13400,beats:[[0,'step',0],...myths]},
+  s04:{poster:1,loop:9600,beats:[[2400,'move','au'],[3200,'click','au',1],[3700,'rest'],[7000,'move','ma'],[7800,'click','ma',0],[8300,'rest']]},
+  s05:{poster:11,loop:13600,beats:seq(12,850)},
+  s06:{poster:1,loop:11800,beats:[...tabs([['fl',1],['li',2]],3600),[9800,'move','vo'],[10600,'click','vo',0],[11100,'rest']]},
+  s07:{poster:4,loop:8800,beats:seq(5,1300)},
+  s08:{poster:5,loop:9000,beats:seq(6,1200)},
+  s09:{poster:7,loop:10000,beats:[...seq(6,700),[4900,'step',6],[6100,'step',7]]},
+  s10:{poster:3,loop:9000,beats:[[0,'step',0],[1200,'step',1],[3000,'step',2],[4500,'step',3]]},
+  s11:{poster:5,loop:9000,beats:[...seq(5,1000),[5200,'step',5]]},
+  s12:{poster:3,loop:9400,beats:[...seq(6,1000),[6200,'step',6]]},
+  s13:{poster:4,loop:8800,beats:seq(5,1300)},
+  s14:{poster:3,loop:8400,beats:seq(4,1300)},
+  s15:{poster:0,loop:11400,beats:[[0,'step',0],...tabs([['sq',1],['da',2]],3000),[8600,'move','lo'],[9400,'click','lo',0],[9900,'rest']]},
+  s16:{poster:7,loop:10000,beats:[...seq(7,800),[6000,'step',7]]},
+  s17:{poster:4,loop:12400,beats:[[0,'step',0],[1000,'step',1],[2700,'step',2],[4400,'step',3],[6000,'step',4],[8400,'step',5]]},
+  s18:{poster:3,loop:12800,beats:[[0,'step',0],[3200,'move','ai'],[4000,'click','ai',1],[4500,'rest'],[5900,'step',2],[7300,'step',3],[10600,'move','tool'],[11400,'click','tool',0],[11900,'rest']]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)},
+    drag:b=>{cur.classList.add('down');set(b[3]);at(on(b[2]));setTimeout(()=>cur.classList.remove('down'),1000)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>
