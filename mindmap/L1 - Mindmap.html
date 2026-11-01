@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Testing Concepts — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.wide{grid-column:span 2}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.pairs{display:grid;grid-template-columns:1fr auto 1fr;gap:4px 6px;align-items:center;font-size:12px;color:#435367}.pairs b{font-size:11px;color:var(--accent);letter-spacing:.4px;text-transform:uppercase}.pairs .pill{margin:0;text-align:center}.pairs i{font-style:normal;color:var(--muted)}
+.myth{margin:0 0 8px}.myth p{margin:2px 0}.myth .m{font-weight:600;color:#26384c}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}.wide{grid-column:span 1}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--edge)}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .foot .sp1{flex:1}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage .item{height:26px;border-radius:6px;background:#fff;border:1px solid #e3e8ec;display:flex;align-items:center;padding:0 8px}
+.stage .item b{display:block;height:6px;border-radius:3px;background:#dfe4e8}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .sw:not(.on){display:none}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .grow{transform:scaleX(0);transform-origin:left}.stage .grow.on{transform:none;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .wrap{transition:opacity .4s}.stage .wrap.off{opacity:0}
+.stage .col{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.45,0,.1,1),opacity .5s}.stage .col.on{max-height:60px;opacity:1}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1)}.stage .ck.on{opacity:1;transform:none}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform 1s cubic-bezier(.45,0,.1,1),opacity .4s}.stage .mv.off{opacity:0}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:6px}.stage .rw:last-child{margin-bottom:0}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+
+/* 01 test run */
+.s01 .st{width:18px;height:18px;flex:none;display:grid;place-items:center}
+.s01 .pd{width:8px;height:8px;border-radius:50%;background:#d5dce2}
+.s01 .spn{width:14px;height:14px;border-radius:50%;border:2px solid #d5dce2;border-top-color:var(--accent);animation:spin .8s linear infinite}
+.s01 .ok,.s01 .bd{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;font-style:normal;background:var(--accent)}.s01 .bd{background:#9c4d54}
+.s01 .rw .tag{margin-left:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 02 manual vs automated */
+.s02 .tr{display:flex;align-items:center;gap:10px;padding:6px 4px;border-bottom:1px solid #eef1f4}.s02 .tr:last-child{border:0}
+.s02 .cb{width:16px;height:16px;flex:none;border:1.5px solid #c5ced6;border-radius:4px;display:grid;place-items:center;position:relative}
+.s02 .cb .ck{position:absolute;inset:-1.5px;width:auto;height:auto;border-radius:4px;transition-delay:var(--d,0s)}
+.s02 .tr .muted{margin-left:auto}
+/* 03 boxes */
+.s03 .flow{display:flex;align-items:center;justify-content:center;gap:8px}
+.s03 .io{font-size:11px;color:#566577;padding:4px 8px;border:1px solid #e3e8ec;border-radius:6px;background:#f7f9fa;flex:none}
+.s03 .ar{color:#a9b4bf;flex:none}
+.s03 .box{position:relative;width:124px;height:92px;flex:none;border-radius:10px;overflow:hidden;border:1px solid #d5dde3}
+.s03 .ly{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px 10px;opacity:0;transition:opacity .5s}.s03 .ly.on{opacity:1}
+.s03 .ly.k{background:#26384c;color:#dce8f5;align-items:center;text-align:center}.s03 .ly.k b{font-size:22px;color:#fff;line-height:1}
+.s03 .ly.g{background:#eef1f4;align-items:center}.s03 .ly.g span{font-size:10.5px;padding:2px 10px;border-radius:5px;background:#fff;border:1px solid #d5dde3;color:#566577}
+.s03 .ly.w{background:#fff;font:10.5px/1.5 ui-monospace,Consolas,monospace;color:#435367;gap:0}.s03 .ly.w span{padding-left:6px;border-left:2px solid transparent}.s03 .ly.w span.br{border-color:var(--accent);color:var(--accent)}
+.s03 .cap{text-align:center;margin-top:10px}
+/* 04 levels */
+.s04 .lv{display:grid;grid-template-columns:76px 1fr 54px 16px;align-items:center;gap:8px;padding:6px 2px}
+.s04 .lv>b{font-weight:600}.s04 .pb{height:6px;border-radius:3px;background:#e9eef1;overflow:hidden}.s04 .pb i{display:block;height:100%;background:var(--accent)}
+/* 05 myths */
+.s05 .mc{border:1px solid #e3e8ec;border-radius:10px;padding:12px;background:#fbfcfd}
+.s05 .mc>.roll{justify-items:start}
+.s05 .mc .roll{display:grid;margin-top:8px;font-size:13px;font-weight:600;line-height:1.4}.s05 .mc .roll>*{white-space:normal}
+/* 06 SDLC */
+.s06 .ph{position:relative;display:flex;align-items:center;gap:10px;padding:3px 0}
+.s06 .ph:not(:last-child):after{content:"";position:absolute;left:8px;top:21px;height:12px;width:1.5px;background:#e3e8ec}
+.s06 .dt{width:17px;height:17px;flex:none;border-radius:50%;border:1.5px solid #d5dce2;display:grid;place-items:center;position:relative;background:#fff}
+.s06 .dt .ck{position:absolute;inset:-1.5px;width:auto;height:auto}
+.s06 .pn{font-weight:600;padding:2px 7px;border-radius:6px;border:1px solid transparent;color:#566577}
+.s06 .ph .muted{margin-left:auto}
+/* 07 waterfall */
+.s07 .wf{position:relative;width:122px;height:28px;margin-bottom:5px;border-radius:7px;background:#f4f6f8;overflow:hidden;display:flex;align-items:center;padding:0 8px;gap:6px}
+.s07 .wf .grow{position:absolute;inset:0;background:var(--bg);border-right:2px solid var(--edge)}
+.s07 .wf b{position:relative;font-weight:600;flex:1}.s07 .wf .ck{position:relative}
+.s07 .al{position:absolute;inset:0;border:1.5px solid #c9787f;border-radius:7px}
+.s07 .toast{position:absolute;right:10px;top:48px;width:104px;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid #e3e8ec;box-shadow:0 8px 20px #25354a24}
+.s07 .toast .tag{display:inline-block;margin-top:6px;white-space:normal}
+/* 08 iterative */
+.s08 .cy{display:flex;gap:4px;margin-bottom:10px}.s08 .cy span{flex:1;text-align:center;font-size:10.5px;padding:3px 0;border-radius:5px;background:#f4f6f8;color:#8090a0;animation:cyc 2.2s infinite both;animation-play-state:paused}
+.s08 .cy span:nth-child(2){animation-delay:.44s}.s08 .cy span:nth-child(3){animation-delay:.88s}.s08 .cy span:nth-child(4){animation-delay:1.32s}.s08 .cy span:nth-child(5){animation-delay:1.76s}
+.stage.run.s08 .cy span{animation-play-state:running}
+@keyframes cyc{0%,25%{background:var(--bg);color:var(--accent)}35%,100%{background:#f4f6f8;color:#8090a0}}
+.s08 .bd{display:flex;align-items:center;gap:5px;padding:7px 8px;margin-bottom:6px;border:1px solid #e3e8ec;border-radius:8px;background:#fff}
+.s08 .bd b{font-weight:600;margin-right:4px;flex:none}.s08 .ft{font-size:10.5px;padding:2px 6px;border-radius:5px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.s08 .list{min-height:118px}
+/* 09 spiral */
+.s09 svg{display:block;width:100%;height:auto}
+.s09 .ax{stroke:#e9eef1;stroke-width:1}.s09 .ghost{fill:none;stroke:#eceff2;stroke-width:2}
+.s09 .arc{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.s09 .arc.on{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s linear}
+.s09 .lbl{font:600 11px Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;fill:#a3adb8;transition:fill .3s}.s09 .lbl.on{fill:var(--accent)}
+/* 10 V-model */
+.s10 .vr{display:flex;align-items:center;gap:6px;padding:0 calc(var(--i)*14px);margin-bottom:6px}
+.s10 .vp{position:relative;font-size:11px;padding:4px 7px;border:1px solid #e3e8ec;border-radius:6px;background:#fff;white-space:nowrap;color:#566577;display:inline-flex;align-items:center;gap:5px}
+.s10 .vt{transition:border-color .3s,color .3s}.s10 .vt.on{border:1px dashed var(--accent);color:var(--accent)}
+.s10 .vt .ck{width:13px;height:13px;font-size:8px}
+.s10 .vl{flex:1;height:0;border-top:1.5px dashed var(--edge)}
+.s10 .vc{justify-content:center}
+/* 11 sprint board */
+.s11 .board3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.s11 .bc{border-radius:8px;background:#f4f6f8;padding:6px}.s11 .bc>b{display:block;font-weight:600;color:#566577;padding:0 2px 6px;font-size:11px}
+.s11 .sl{height:28px;margin-bottom:5px}.s11 .sl:last-child{margin-bottom:0}
+.s11 .kc{height:28px;display:flex;align-items:center;gap:6px;padding:0 7px;border-radius:6px;background:#fff;border:1px solid #e3e8ec;border-left:3px solid var(--accent);font-size:11px;font-weight:600;box-shadow:0 1px 2px #25354a14}
+.s11 .kc span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s11 .kc .ck{width:13px;height:13px;font-size:8px}
+/* 12 prototype */
+.s12 .pg{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:start}
+.s12 .scr{position:relative;height:172px;border-radius:16px;border:1px solid #d5dde3;background:#fbfcfd;padding:12px 10px;overflow:hidden}
+.s12 .scr .muted{font-size:10px}.s12 .bal{font-weight:700;font-size:15px;margin:2px 0 8px}
+.s12 .scr .item{height:22px;margin-bottom:5px}
+.s12 .pbtn{margin-top:8px;height:24px;width:62%;border-radius:7px;background:var(--accent);color:#fff;font-weight:600;font-size:11px;display:grid;place-items:center;transition:width .6s cubic-bezier(.45,0,.1,1),height .6s cubic-bezier(.45,0,.1,1)}.s12 .pbtn.on{width:100%;height:34px}
+.s12 .ptoast{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 8px;border-radius:8px;background:#26384c;color:#fff;font-size:10.5px;line-height:1.3}
+.s12 .nt{display:flex;gap:6px;align-items:flex-start;padding:8px;border-radius:8px;background:#faf3dc;border:1px solid #e1d5a9;margin-bottom:6px;font-size:11px;line-height:1.35}
+.s12 .nt span{flex:1}
+/* 13 V&V */
+.s13 .vv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s13 .pane{border:1px solid #e3e8ec;border-radius:10px;padding:10px;transition:opacity .4s}.s13 .pane.off{opacity:.42}
+.s13 .ph2{display:flex;align-items:center;gap:8px;margin-bottom:8px}.s13 .ph2 b{flex:1;font-weight:600}
+.s13 .ln{padding:5px 7px;border-radius:6px;border:1px solid transparent;margin-bottom:4px}.s13 .ln.lb b{display:block;height:6px;border-radius:3px;background:#e3e8ec}
+.s13 .cm{margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--bg);color:var(--accent);font-size:11px}
+.s13 .fld{height:24px;border-radius:6px;border:1px solid #e3e8ec;margin-bottom:5px;display:flex;align-items:center;padding:0 8px;color:#a3adb8;font-size:11px}
+.s13 .lb2{height:24px;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600;font-size:11px;margin-bottom:6px}
+.s13 .res{font-size:11px;padding:4px 0}.s13 .res.bad{color:#9c4d54}
+.stage.compact.s13 .vv{grid-template-columns:1fr}
+/* 14 shift-left */
+.s14 .lanes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px}
+.s14 .lane{border-radius:9px;background:#f4f6f8;padding:8px;min-height:150px}
+.s14 .lane .h{font-weight:600;color:#566577;padding:0 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .4s}.s14 .lane.on .h{color:var(--accent)}
+.s14 .slot{display:flex;flex-direction:column;gap:6px}
+.s14 .meter i.on{background:#c9787f}.s14[data-s="1"] .meter i.on{background:#5f9e74}
+.s14 .tc{background:#fff;border:1px solid var(--edge);border-radius:8px;padding:8px 9px;box-shadow:0 8px 20px #25354a24,0 1px 2px #25354a1a}
+.s14 .tc .t{font-weight:600;color:var(--accent);white-space:nowrap}
+.s14 .tc ul{list-style:none;margin:6px 0 0;padding:0;color:#435367;font-size:11px}.s14 .tc li{margin:3px 0}
+.s14 .tc li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#9cc6c6;margin-right:6px;vertical-align:1px}
+.stage.compact.s14 .lanes{grid-template-columns:1fr;gap:4px}
+.stage.compact.s14 .lane{min-height:0;display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;padding:6px 8px}
+.stage.compact.s14 .lane .h{padding:0}
+.stage.compact.s14 .slot{flex-direction:row}.stage.compact.s14 .item{height:24px;flex:1}.stage.compact.s14 .item:nth-child(n+2){display:none}
+.stage.compact.s14 .tc{padding:4px 9px;border-radius:7px;width:auto!important}.stage.compact.s14 .tc ul{display:none}
+.stage.compact.s14 .wt{display:none}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>Software Testing Concepts &amp; Basics</h1><div class="sub">Lecture 01 · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ Software Testing</strong><span>Concepts &amp; Basics</span></div>
+<section class="board">
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🎯</span><span class="num">01</span></div><div><h2>What is Software Testing?</h2><div class="hint">Definition · Three goals</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: a test run verifies requirements, validates the purpose, finds two defects, and the risk of failure drops">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Checkout · Test run</span><span class="btn" data-t="run"><span class="sw" data-on="0">Run tests</span><span class="sw" data-on="1-9">Run again</span></span></div>
+  <div class="body">
+    <div class="rw"><span class="st"><i class="sw pd" data-on="0"></i><i class="sw spn" data-on="1"></i><i class="sw ok" data-on="2-9">✓</i></span><div><div class="rt">Verify</div><div class="rs">Meets the specified requirements</div></div></div>
+    <div class="rw"><span class="st"><i class="sw pd" data-on="0-1"></i><i class="sw spn" data-on="2"></i><i class="sw ok" data-on="3-9">✓</i></span><div><div class="rt">Validate</div><div class="rs">Fulfills its intended purpose</div></div></div>
+    <div class="rw"><span class="st"><i class="sw pd" data-on="0-2"></i><i class="sw spn" data-on="3"></i><i class="sw bd" data-on="4-9">!</i></span><div><div class="rt">Find defects</div><div class="rs">Reduce the risk of failure</div></div><span class="tag bad fx" data-on="4-9">2 found</span></div>
+  </div>
+  <div class="foot">Risk of failure<span class="meter"><i class="on"></i><i data-on="0-3"></i><i data-on="0-3"></i><i data-on="0-3"></i><i data-on="0-3"></i></span><span class="roll"><b data-on="0-3">High</b><b data-on="4-9">Lower</b></span></div>
+</div>
+<h3>Definition</h3><p>A disciplined process executed <b>throughout the software development lifecycle</b>, not just at the end.</p><h3>Three goals</h3><ul><li><b>Verify:</b> the system meets specified requirements</li><li><b>Validate:</b> it fulfills its intended purpose</li><li><b>Identify defects:</b> reduce the risk of software failure</li></ul></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🖐️</span><span class="num">02</span></div><div><h2>Manual vs Automated</h2><div class="hint">Types of testing · Execution perspective</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: a tester ticks two tests by hand, then automation runs all five in seconds">
+  <div class="bar"><span class="wt">Regression suite</span><div class="seg"><span data-t="man" data-on="0-2">Manual</span><span data-t="auto" data-on="3">Automated</span></div></div>
+  <div class="body">
+    <div class="tr"><span class="cb" data-t="c1"><i class="ck" data-on="1-3">✓</i></span>Log in<span class="muted">TC-01</span></div>
+    <div class="tr"><span class="cb" data-t="c2"><i class="ck" data-on="2-3">✓</i></span>Search courses<span class="muted">TC-02</span></div>
+    <div class="tr"><span class="cb"><i class="ck" data-on="3" style="--d:.2s">✓</i></span>Add to cart<span class="muted">TC-03</span></div>
+    <div class="tr"><span class="cb"><i class="ck" data-on="3" style="--d:.4s">✓</i></span>Checkout<span class="muted">TC-04</span></div>
+    <div class="tr"><span class="cb"><i class="ck" data-on="3" style="--d:.6s">✓</i></span>Log out<span class="muted">TC-05</span></div>
+  </div>
+  <div class="foot">Run time<span class="roll"><b data-on="0-2">≈ 40 min, by hand</b><b data-on="3">≈ 30 sec, by script</b></span></div>
+</div>
+<h3>Manual testing</h3><ul><li>Tester executes test cases by hand</li><li>Slower: each test is run manually</li><li>Best for exploratory, usability and ad-hoc testing</li><li>No special tools; may manage cases in Jira</li><li>Human involvement: high</li></ul><h3>Automated testing</h3><ul><li>Scripts or tools run tests without human intervention</li><li>Faster, once automation is set up</li><li>Best for regression, performance and repetitive cases</li><li>Human involvement: low (script creation &amp; maintenance)</li></ul><p><span class="pill">Selenium</span><span class="pill">Cypress</span><span class="pill">JUnit</span><span class="pill">Playwright</span></p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">📦</span><span class="num">03</span></div><div><h2>Black, White &amp; Gray Box</h2><div class="hint">Types of testing · Knowledge perspective</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: the same login module seen as a black box, a gray box showing its architecture, and a white box showing its code">
+  <div class="bar"><span class="wt">Login module</span><div class="seg"><span data-t="b" data-on="0">Black</span><span data-t="g" data-on="1">Gray</span><span data-t="w" data-on="2">White</span></div></div>
+  <div class="body">
+    <div class="flow"><span class="io">Input</span><span class="ar">→</span>
+      <div class="box">
+        <div class="ly k" data-on="0"><b>?</b><span class="muted" style="color:#a9b7c7">Internals hidden</span></div>
+        <div class="ly g" data-on="1"><span>UI</span><span>API</span><span>Database</span></div>
+        <div class="ly w" data-on="2"><span class="br">if (valid(pwd))</span><span>&nbsp;&nbsp;login();</span><span class="br">else</span><span>&nbsp;&nbsp;showError();</span></div>
+      </div><span class="ar">→</span><span class="io">Output</span></div>
+    <div class="cap"><span class="roll"><b data-on="0">Test inputs vs expected outputs</b><b data-on="1">Partial knowledge of the design</b><b data-on="2">Test every path and branch</b></span></div>
+  </div>
+</div>
+<h3>Black box</h3><p>No knowledge of the internal code. Tests inputs against expected outputs from the requirements.</p><h3>White box</h3><p>Full knowledge of the code and structure. Tests paths, branches and statements.</p><h3>Gray box</h3><p>Partial knowledge (e.g. architecture, database). Designs tests with internal insight, runs them from the outside.</p></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🪜</span><span class="num">04</span></div><div><h2>Levels of Testing</h2><div class="hint">Unit → Integration → System → Acceptance</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: a pipeline runs unit, integration, system and acceptance testing in order, each with a wider scope">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">CI pipeline</span><span class="btn" data-t="run"><span class="sw" data-on="0">Run pipeline</span><span class="sw" data-on="1-9">Re-run</span></span></div>
+  <div class="body">
+    <div class="lv"><b>Unit</b><span class="pb"><i class="grow" data-on="1-9"></i></span><span class="muted">functions</span><i class="ck" data-on="2-9">✓</i></div>
+    <div class="lv"><b>Integration</b><span class="pb"><i class="grow" data-on="2-9"></i></span><span class="muted">modules</span><i class="ck" data-on="3-9">✓</i></div>
+    <div class="lv"><b>System</b><span class="pb"><i class="grow" data-on="3-9"></i></span><span class="muted">whole app</span><i class="ck" data-on="4-9">✓</i></div>
+    <div class="lv"><b>Acceptance</b><span class="pb"><i class="grow" data-on="4-9"></i></span><span class="muted">business</span><i class="ck" data-on="5-9">✓</i></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-4">Scope widens at each level</b><b data-on="5-9">Meets business needs: ready to release</b></span></div>
+</div>
+<h3>Unit testing</h3><p>Smallest scope: individual functions/methods in code. Mostly white box.</p><h3>Integration testing</h3><p>Checks how modules and components work together.</p><h3>System testing</h3><p>Validates the complete integrated system against requirements. Mostly black box.</p><h3>Acceptance testing (UAT)</h3><p>Ensures the system meets business needs.</p></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🚫</span><span class="num">05</span></div><div><h2>Testing Myths</h2><div class="hint">“Do these rules make sense?”</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: myth cards flip to reveal the reality behind each testing myth">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Myth or fact?</span><span class="muted"><span class="roll"><b data-on="0-1">1 / 3</b><b data-on="2-3">2 / 3</b><b data-on="4-5">3 / 3</b></span></span></div>
+  <div class="body">
+    <div class="mc">
+      <span class="roll"><span class="tag bad" data-on="0,2,4">Myth</span><span class="tag good" data-on="1,3,5">Reality</span></span>
+      <div class="roll">
+        <span data-on="0">“Anyone can do manual testing.”</span>
+        <span data-on="1">Testing needs test design skill, domain knowledge and critical thinking.</span>
+        <span data-on="2">“Testing makes the product 100% defect-free.”</span>
+        <span data-on="3">Testing reduces risk. It can’t prove there are zero defects.</span>
+        <span data-on="4">“QA waits until devs deliver a build.”</span>
+        <span data-on="5">QA starts early: requirements, test plans and test cases.</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="sp1"></span><span class="btn ghost" data-t="rev">Reveal</span><span class="btn" data-t="nx">Next</span></div>
+</div>
+<div class="myth"><p class="m">1 · Anyone can do manual testing</p><p>Good testing needs test design skill, domain knowledge and critical thinking.</p></div><div class="myth"><p class="m">2 · Testing is just verifying the UI</p><p>Testing also covers code, APIs, data, performance and more.</p></div><div class="myth"><p class="m">3 · Testing ensures a 100% defect-free product</p><p>Testing reduces risk; it cannot prove there are no defects.</p></div><div class="myth"><p class="m">4 · Automated is more powerful than manual</p><p>They complement each other. <b>Correct part:</b> don’t automate until the product is stable.</p></div><div class="myth"><p class="m">5 · QA sits idle until devs deliver a build</p><p>QA starts early: reviewing requirements and preparing test plans and cases.</p></div></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🔄</span><span class="num">06</span></div><div><h2>SDLC</h2><div class="hint">Software Development Life Cycle · 6 phases</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: a login feature moves through the six SDLC phases until it is released">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Login feature · SDLC</span><span class="tag fx" data-on="6">v1.0 released</span></div>
+  <div class="body">
+    <div class="ph"><span class="dt"><i class="ck" data-on="1-6">✓</i></span><span class="pn hl" data-on="0">Investigation</span><span class="muted">Is it feasible?</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="2-6">✓</i></span><span class="pn hl" data-on="1">Requirements</span><span class="muted">What must it do?</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="3-6">✓</i></span><span class="pn hl" data-on="2">Design</span><span class="muted">How will it work?</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="4-6">✓</i></span><span class="pn hl" data-on="3">Coding</span><span class="muted">Build it</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="5-6">✓</i></span><span class="pn hl" data-on="4">Testing</span><span class="muted">Does it work?</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="6">✓</i></span><span class="pn hl" data-on="5">Release &amp; maintenance</span><span class="muted">Ship it</span></div>
+  </div>
+</div>
+<h3>Phases every project follows</h3><p><span class="pill">System investigation</span> → <span class="pill">Requirement analysis</span> → <span class="pill">Design</span> → <span class="pill">Coding</span> → <span class="pill">Testing</span> → <span class="pill">Release &amp; maintenance</span></p><h3>Why different models?</h3><ul><li>Project size and cost</li><li>Complexity and risk</li><li>Resource availability</li></ul><p>Each model plans, develops and delivers differently.</p><h3>Common models</h3><p><span class="pill">Waterfall</span><span class="pill">Iterative</span><span class="pill">Spiral</span><span class="pill">V-Model</span><span class="pill">Agile</span><span class="pill">Prototype</span><span class="pill">Hybrid</span><span class="pill">Derived</span></p></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🌊</span><span class="num">07</span></div><div><h2>Waterfall Model</h2><div class="hint">Linear · Sequential · No overlap</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: waterfall phases complete one after another, then a late change request hits a closed requirements phase">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Waterfall · Login feature</span></div>
+  <div class="body">
+    <div class="wrap" data-off="7-8">
+      <div class="wf" style="margin-left:0"><i class="grow" data-on="1-7"></i><b>Requirements</b><i class="ck" data-on="2-7">✓</i><span class="al fx" data-on="6"></span></div>
+      <div class="wf" style="margin-left:18px"><i class="grow" data-on="2-7"></i><b>Design</b><i class="ck" data-on="3-7">✓</i></div>
+      <div class="wf" style="margin-left:36px"><i class="grow" data-on="3-7"></i><b>Coding</b><i class="ck" data-on="4-7">✓</i></div>
+      <div class="wf" style="margin-left:54px"><i class="grow" data-on="4-7"></i><b>Testing</b><i class="ck" data-on="5-7">✓</i></div>
+      <div class="wf" style="margin-left:72px;margin-bottom:0"><i class="grow" data-on="5-7"></i><b>Deployment</b><i class="ck" data-on="6-7">✓</i></div>
+    </div>
+    <div class="toast fx" data-on="6"><b>Change request</b><div class="muted">Client: add Google login</div><span class="tag bad">Requirements already closed</span></div>
+  </div>
+</div>
+<h3>How it works</h3><ul><li>Each phase starts only after the previous one is complete</li><li>No overlap between phases</li></ul><p><span class="pill">Requirements</span> → <span class="pill">Design</span> → <span class="pill">Coding</span> → <span class="pill">Testing</span> → <span class="pill">Deployment</span></p><h3>Best for</h3><p>Small projects with well-defined requirements that are unlikely to change.</p><h3>History</h3><ul><li>1970s–80s: large defense and aerospace projects</li><li>Safety, strict approvals, heavy documentation</li><li>Today: too rigid for big, fast-changing systems</li></ul></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">🔁</span><span class="num">08</span></div><div><h2>Iterative Model</h2><div class="hint">Repeated cycles · Increments · Builds</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: each iteration runs the full cycle and delivers a build that adds a feature">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">E-learning app · Builds</span></div>
+  <div class="body">
+    <div class="cy"><span>Req</span><span>Design</span><span>Code</span><span>Test</span><span>Release</span></div>
+    <div class="list wrap" data-off="4-5">
+      <div class="col" data-on="1-4"><div><div class="bd"><b>Build 1</b><span class="ft">Login</span></div></div></div>
+      <div class="col" data-on="2-4"><div><div class="bd"><b>Build 2</b><span class="ft">Login</span><span class="ft">Courses</span></div></div></div>
+      <div class="col" data-on="3-4"><div><div class="bd"><b>Build 3</b><span class="ft">Login</span><span class="ft">Courses</span><span class="ft">Payments</span></div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Iteration 1</b><b data-on="2">Iteration 2</b><b data-on="3-5">Iteration 3</b></span><span class="muted">feedback shapes the next build</span></div>
+</div>
+<h3>Idea</h3><p>Build the system through repeated cycles (iterations) in smaller portions (increments).</p><h3>In each iteration</h3><ul><li>Select the requirements for this iteration</li><li>Run Requirements → Design → Coding → Testing → Release</li><li>Collect feedback to improve the next one</li></ul><h3>Output</h3><p><span class="pill">Build 1</span> → <span class="pill">Build 2</span> → … → <span class="pill">Build n</span></p><p>Each build adds or refines features. A non-final build can be released if it is stable enough.</p></div></details>
+
+<details class="card gray"><summary><div class="top"><span class="emoji">🌀</span><span class="num">09</span></div><div><h2>Spiral Model</h2><div class="hint">Iterative loops · Risk reduction</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: the spiral passes through planning, risk analysis, engineering and evaluation twice, and risk drops each loop">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Banking app · Spiral</span></div>
+  <div class="body" style="padding:6px 10px 2px">
+    <div class="wrap" data-off="9-10"><svg viewBox="0 0 280 186" data-spiral>
+      <line class="ax" x1="140" y1="4" x2="140" y2="182"/><line class="ax" x1="10" y1="93" x2="270" y2="93"/>
+      <text class="lbl" x="6" y="16" data-on="1,5">Planning</text>
+      <text class="lbl" x="274" y="16" text-anchor="end" data-on="2,6">Risk analysis</text>
+      <text class="lbl" x="274" y="180" text-anchor="end" data-on="3,7">Engineering</text>
+      <text class="lbl" x="6" y="180" data-on="4,8">Evaluation</text>
+    </svg></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-4">Loop 1</b><b data-on="5-10">Loop 2</b></span><span class="sp1"></span>Risk<span class="meter"><i class="on"></i><i data-on="0-4"></i><i data-on="0-4"></i><i data-on="0-2"></i></span></div>
+</div>
+<h3>Idea</h3><p>Waterfall’s structure + iterative cycles focused on <b>risk reduction</b>.</p><h3>4 steps per loop</h3><ul><li><b>Planning:</b> define objectives and requirements</li><li><b>Risk analysis:</b> identify risks, build prototypes</li><li><b>Engineering:</b> design, develop and test</li><li><b>Evaluation:</b> review with the client, plan the next loop</li></ul><h3>Best for</h3><p>Large, complex, high-risk systems (banking apps, military software). Stakeholders join risk analysis and evaluation.</p><h3>In-class discussion</h3><p>Apply the spiral model to Facebook: prioritize the requirements and analyze the risk of each.</p></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">✔️</span><span class="num">10</span></div><div><h2>V-Model</h2><div class="hint">Verification &amp; Validation model</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" role="img" aria-label="Animation: each design phase prepares its matching test plan, coding happens at the bottom, then tests run back up the V">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">V-Model · Login feature</span></div>
+  <div class="body">
+    <div class="wrap" data-off="10-11">
+      <div class="vr" style="--i:0"><span class="vp hl" data-on="1-9">Requirements</span><i class="vl grow" data-on="1-9"></i><span class="vp vt" data-on="1-9">Acceptance<i class="ck" data-on="9">✓</i></span></div>
+      <div class="vr" style="--i:1"><span class="vp hl" data-on="2-9">System design</span><i class="vl grow" data-on="2-9"></i><span class="vp vt" data-on="2-9">System test<i class="ck" data-on="8-9">✓</i></span></div>
+      <div class="vr" style="--i:2"><span class="vp hl" data-on="3-9">Architecture</span><i class="vl grow" data-on="3-9"></i><span class="vp vt" data-on="3-9">Integration<i class="ck" data-on="7-9">✓</i></span></div>
+      <div class="vr" style="--i:3"><span class="vp hl" data-on="4-9">Module design</span><i class="vl grow" data-on="4-9"></i><span class="vp vt" data-on="4-9">Unit test<i class="ck" data-on="6-9">✓</i></span></div>
+      <div class="vr vc" style="--i:0;margin:0"><span class="vp hl" data-on="5-9">Coding</span></div>
+    </div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-4">Each phase writes its test plan early</b><b data-on="5">Coding at the bottom of the V</b><b data-on="6-11">Tests execute back up the V</b></span></div>
+</div>
+<h3>Idea</h3><ul><li>An extension of Waterfall, shaped like a “V”</li><li>Testing is planned in parallel with each development phase</li><li>Highly disciplined: finish a phase before the next</li><li>Best for short/medium, well-structured projects where quality is top priority</li></ul><h3>Each phase pairs with a test level</h3><div class="pairs"><b>SDLC · verify</b><i></i><b>STLC · validate</b><span class="pill">Requirement analysis</span><i>↔</i><span class="pill">Acceptance testing</span><span class="pill">System design</span><i>↔</i><span class="pill">System testing</span><span class="pill">Architecture design</span><i>↔</i><span class="pill">Integration testing</span><span class="pill">Module design</span><i>↔</i><span class="pill">Unit testing</span></div><h3>Testing activities</h3><p>Each design phase prepares its test plan and cases. Execution happens after coding, so the team is ready as soon as a deliverable exists.</p><p><b>Left side</b> = building the product right (QA, process). <b>Right side</b> = building the right product (QC, product).</p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🏃</span><span class="num">11</span></div><div><h2>Agile &amp; Scrum</h2><div class="hint">Sprints · Roles · Events · Artifacts</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: three user stories move across a sprint board from to do to done, and the increment ships to the customer">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Sprint 3 board</span><span class="tag fx" data-on="4">Increment shipped</span></div>
+  <div class="body">
+    <div class="board3">
+      <div class="bc"><b>To do</b><div class="sl" data-slot="t1"></div><div class="sl" data-slot="t2"></div><div class="sl" data-slot="t3"></div></div>
+      <div class="bc"><b>Doing</b><div class="sl" data-slot="p1"></div><div class="sl"></div><div class="sl"></div></div>
+      <div class="bc"><b>Done</b><div class="sl" data-slot="d1"></div><div class="sl" data-slot="d2"></div><div class="sl" data-slot="d3"></div></div>
+    </div>
+  </div>
+  <div class="foot">Sprint<span class="meter"><i data-on="1-4"></i><i data-on="2-4"></i><i data-on="3-4"></i><i data-on="4"></i></span><span class="roll"><b data-on="0-3">2 weeks</b><b data-on="4-6">get feedback</b></span></div>
+  <div class="kc mv" data-at="0:t1 1:p1 2:d1 6:t1" data-off="5-6"><span>Sign up</span><i class="ck" data-on="2-4">✓</i></div>
+  <div class="kc mv" data-at="0:t2 2:p1 3:d2 6:t2" data-off="5-6"><span>Log in</span><i class="ck" data-on="3-4">✓</i></div>
+  <div class="kc mv" data-at="0:t3 3:p1 4:d3 6:t3" data-off="5-6"><span>Profile</span><i class="ck" data-on="4">✓</i></div>
+</div>
+<h3>Agile</h3><ul><li>Continuous delivery of working software</li><li>Welcomes changes, even late in development</li><li>Iterative + incremental releases</li><li>Time-boxed sprints: usually 2 weeks (1–4)</li></ul><p><span class="pill">Plan</span> → <span class="pill">Design</span> → <span class="pill">Develop</span> → <span class="pill">Test</span> → <span class="pill">Release</span> → <span class="pill">Feedback</span>, every sprint</p><h3>Scrum framework</h3><ul><li><b>Roles:</b> Product Owner, Scrum Master, Development Team</li><li><b>Events:</b> Sprint, Planning, Daily Stand-up, Review, Retrospective</li><li><b>Artifacts:</b> Product Backlog, Sprint Backlog, Increment</li><li><b>Principles:</b> Transparency, Inspection, Adaptation</li></ul><h3>Is Agile dead?</h3><p>Waterfall → strict Scrum → <b>Agile + DevOps</b>: backlogs and sprints, CI/CD pipelines testing and deploying daily, AI-assisted QA.</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🧩</span><span class="num">12</span></div><div><h2>Prototype &amp; Hybrid</h2><div class="hint">Mock-ups first · Mix &amp; match models</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: users try a clickable banking prototype, leave feedback, and version 2 applies it">
+  <div class="bar"><span class="wt">Banking app · Prototype</span><div class="seg"><span data-t="v1" data-on="0-3">v1</span><span data-t="v2" data-on="4">v2</span></div></div>
+  <div class="body">
+    <div class="pg">
+      <div class="scr">
+        <div class="muted">Balance</div>
+        <div class="bal"><span class="roll"><b data-on="0-3">••••••</b><b data-on="4">$2,450</b></span></div>
+        <div class="item"><b style="width:60%"></b></div><div class="item"><b style="width:44%"></b></div>
+        <div class="pbtn" data-t="tr" data-on="4">Transfer</div>
+        <div class="ptoast fx" data-on="1-3">Prototype: no real money is moved</div>
+      </div>
+      <div>
+        <div class="muted" style="margin-bottom:6px">User feedback</div>
+        <div class="nt fx" data-on="2-4"><span>“This button should be bigger”</span><i class="ck" data-on="4">✓</i></div>
+        <div class="nt fx" data-on="3-4"><span>“We need a quick balance check”</span><i class="ck" data-on="4">✓</i></div>
+      </div>
+    </div>
+  </div>
+</div>
+<h3>Prototype model</h3><ul><li>A rough, early version: a mock-up, not the final product</li><li>Helps users and developers visualize, test ideas and give feedback</li></ul><p><b>Example:</b> a mobile banking app with clickable screens that don’t move real money. Users say “this button should be bigger”, and developers build the real app from that feedback.</p><h3>Hybrid model</h3><ul><li>Combines two or more SDLC models</li><li>Keeps their strengths, reduces their weaknesses</li></ul><p><b>Example:</b> an e-learning platform. Waterfall for the well-defined requirements (login, courses, payment) + Agile sprints for development, with feedback from students and teachers.</p></div></details>
+
+<details class="card purple wide"><summary><div class="top"><span class="emoji">⚖️</span><span class="num">13</span></div><div><h2>Verification vs Validation</h2><div class="hint">Building the product right vs building the right product</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" data-compact="560" role="img" aria-label="Animation: a requirement passes review (verification), the running app passes its test, but users needed something else (not valid)">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Login feature · Review</span><div class="seg"><span data-t="ver" data-on="0-1">Verification</span><span data-t="val" data-on="2-4">Validation</span></div></div>
+  <div class="body">
+    <div class="vv">
+      <div class="pane" data-off="2-4">
+        <div class="ph2"><b>SRS document</b><span class="tag">Static</span></div>
+        <div class="ln hl" data-t="req" data-on="1-4"><b>REQ-1</b> User logs in with email and password</div>
+        <div class="ln lb"><b style="width:70%"></b></div><div class="ln lb"><b style="width:52%"></b></div>
+        <div class="cm fx" data-on="1-4">Review: matches the design ✓</div>
+      </div>
+      <div class="pane" data-off="0-1">
+        <div class="ph2"><b>Running app</b><span class="tag">Dynamic</span></div>
+        <div class="fld">Email</div><div class="fld">Password</div><div class="lb2">Log in</div>
+        <div class="res fx" data-on="3-4">✓ Logs in with email and password</div>
+        <div class="res bad fx" data-on="4">✗ Users expected “Sign in with Google”</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Are we building the product right?</b><b data-on="2-3">Are we building the right product?</b><b data-on="4">Verified but not valid: missing stakeholder input</b></span></div>
+</div>
+<div class="cols"><div><h3>Verification</h3><ul><li>Checks documents (BRD, SRS), design and code</li><li>“Are we building the product right?”</li><li>Did we build the feature to the requirement?</li><li>Static testing: inspection, review, walkthrough</li><li>Comes first; finds bugs early</li></ul></div><div><h3>Validation</h3><ul><li>Tests the actual product</li><li>“Are we building the right product?”</li><li>Does the feature solve the user’s need?</li><li>Dynamic testing: unit, integration, system, acceptance</li><li>Comes later; finds bugs verification can’t catch</li></ul></div></div><h3>Verified but not valid: why?</h3><p><span class="pill">Misunderstood user need</span><span class="pill">Incomplete or missing requirement</span><span class="pill">Ambiguous wording</span><span class="pill">Outdated requirement</span><span class="pill">Missing stakeholder input</span></p></div></details>
+
+<details class="card teal wide" open><summary><div class="top"><span class="emoji">⏪</span><span class="num">14</span></div><div><h2>Shift-Left Testing</h2><div class="hint">Not an SDLC model · Test earlier on the timeline</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" data-compact="600" role="img" aria-label="Animation: login test cases move from the Testing phase to the Requirements phase, and the cost to fix a bug drops from high to low">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Login page · Project timeline</span><div class="seg"><span data-t="trad" data-on="0">Traditional</span><span data-t="left" data-on="1">Shift-left</span></div></div>
+  <div class="lanes">
+    <div class="lane" data-on="1"><div class="h">Requirements</div><div class="slot" data-slot="left"><div class="item"><b style="width:52%"></b></div><div class="item"><b style="width:68%"></b></div><div class="item"><b style="width:40%"></b></div></div></div>
+    <div class="lane"><div class="h">Design</div><div class="slot"><div class="item"><b style="width:58%"></b></div><div class="item"><b style="width:44%"></b></div><div class="item"><b style="width:66%"></b></div></div></div>
+    <div class="lane"><div class="h">Coding</div><div class="slot"><div class="item"><b style="width:70%"></b></div><div class="item"><b style="width:50%"></b></div><div class="item"><b style="width:60%"></b></div></div></div>
+    <div class="lane" data-on="0"><div class="h">Testing</div><div class="slot" data-slot="trad"><div class="item"><b style="width:48%"></b></div><div class="item"><b style="width:64%"></b></div><div class="item"><b style="width:55%"></b></div></div></div>
+    <div class="lane"><div class="h">Release</div><div class="slot"><div class="item"><b style="width:56%"></b></div><div class="item"><b style="width:42%"></b></div><div class="item"><b style="width:62%"></b></div></div></div>
+  </div>
+  <div class="foot">Cost to fix a bug<span class="meter"><i class="on"></i><i data-on="0"></i><i data-on="0"></i><i data-on="0"></i><i data-on="0"></i></span><span class="roll"><b data-on="0">High</b><b data-on="1">Low</b></span></div>
+  <div class="tc mv" data-at="0:trad 1:left" data-pad="4"><div class="t">Login test cases</div><ul><li>Valid login</li><li>Wrong password</li><li>Empty fields</li></ul></div>
+</div>
+<div class="cols"><div><h3>Traditional way</h3><p>Testing happens at the end, after coding is finished. Example: build the whole login page, then test it.</p></div><div><h3>Shift-left way</h3><p>Move testing earlier: during requirements, design and coding. While the login page is designed, testers review requirements, write test cases and run unit tests during coding.</p></div></div><h3>Why do it?</h3><p><span class="pill">Find bugs earlier: cheaper &amp; easier to fix</span><span class="pill">Avoid surprises at the end</span><span class="pill">Improve quality from the start</span></p></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Work through the SDLC models in order (07 → 12), then read Verification vs Validation and Shift-Left. They explain <i>when</i> testing happens in each model. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+
+// Spiral (card 09): eight quarter-turn arcs, revealed one per step.
+document.querySelectorAll('svg[data-spiral]').forEach(svg=>{
+  const cx=140,cy=93,r=t=>8+6.3*t,pt=t=>{const a=Math.PI+t;return (cx+r(t)*Math.cos(a)).toFixed(1)+' '+(cy+r(t)*Math.sin(a)).toFixed(1)};
+  const arc=(t0,t1)=>{let d='M'+pt(t0);for(let t=t0+.05;t<=t1+1e-6;t+=.05)d+=' L'+pt(Math.min(t,t1));return d};
+  const ns='http://www.w3.org/2000/svg',mk=(cls,d,on)=>{const p=document.createElementNS(ns,'path');p.setAttribute('class',cls);p.setAttribute('d',d);if(on){p.setAttribute('pathLength','1');p.dataset.on=on}svg.insertBefore(p,svg.querySelector('text'))};
+  mk('ghost',arc(0,4*Math.PI));
+  for(let k=0;k<8;k++)mk('arc',arc(k*Math.PI/2,(k+1)*Math.PI/2),(k+1)+'-9');
+});
+
+// Stage engine. A scene is declarative: [data-on="1,3-5"] gets .on at those steps, [data-off] gets .off,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'rest'].
+const SCENES={
+  s01:{poster:4,loop:8200,beats:[[900,'move','run'],[1800,'click','run',1],[3000,'step',2],[4200,'step',3],[5400,'step',4],[5900,'rest']]},
+  s02:{poster:3,loop:11000,beats:[[800,'move','c1'],[1500,'click','c1',1],[2400,'move','c2'],[3100,'click','c2',2],[4000,'move','auto'],[4800,'click','auto',3],[5300,'rest'],[8600,'move','man'],[9400,'click','man',0],[9900,'rest']]},
+  s03:{poster:2,loop:9800,beats:[[1000,'move','g'],[1800,'click','g',1],[3800,'move','w'],[4600,'click','w',2],[5100,'rest'],[7600,'move','b'],[8400,'click','b',0],[8900,'rest']]},
+  s04:{poster:5,loop:9600,beats:[[900,'move','run'],[1800,'click','run',1],[2900,'step',2],[4000,'step',3],[5100,'step',4],[6200,'step',5],[6600,'rest']]},
+  s05:{poster:1,loop:13300,beats:[[1000,'move','rev'],[1700,'click','rev',1],[3600,'move','nx'],[4300,'click','nx',2],[5000,'move','rev'],[5700,'click','rev',3],[7600,'move','nx'],[8300,'click','nx',4],[9000,'move','rev'],[9700,'click','rev',5],[11600,'move','nx'],[12300,'click','nx',0],[12800,'rest']]},
+  s06:{poster:3,loop:10000,beats:[[0,'step',0],[1300,'step',1],[2600,'step',2],[3900,'step',3],[5200,'step',4],[6500,'step',5],[7800,'step',6]]},
+  s07:{poster:6,loop:10000,beats:[[0,'step',0],[600,'step',1],[1600,'step',2],[2600,'step',3],[3600,'step',4],[4600,'step',5],[6000,'step',6],[9200,'step',7],[9700,'step',8]]},
+  s08:{poster:3,loop:8800,beats:[[0,'step',0],[600,'step',1],[2800,'step',2],[5000,'step',3],[8000,'step',4],[8500,'step',5]]},
+  s09:{poster:8,loop:11400,beats:[[0,'step',0],[400,'step',1],[1500,'step',2],[2600,'step',3],[3700,'step',4],[4800,'step',5],[5900,'step',6],[7000,'step',7],[8100,'step',8],[10600,'step',9],[11100,'step',10]]},
+  s10:{poster:9,loop:11800,beats:[[0,'step',0],[500,'step',1],[1400,'step',2],[2300,'step',3],[3200,'step',4],[4400,'step',5],[5600,'step',6],[6500,'step',7],[7400,'step',8],[8300,'step',9],[11000,'step',10],[11500,'step',11]]},
+  s11:{poster:4,loop:9300,beats:[[0,'step',0],[900,'step',1],[2300,'step',2],[3700,'step',3],[5100,'step',4],[8000,'step',5],[8500,'step',6]]},
+  s12:{poster:4,loop:12400,beats:[[900,'move','tr'],[1700,'click','tr',1],[2300,'rest'],[3200,'step',2],[4400,'step',3],[6000,'move','v2'],[6800,'click','v2',4],[7300,'rest'],[10300,'move','v1'],[11100,'click','v1',0],[11600,'rest']]},
+  s13:{poster:4,loop:12600,beats:[[900,'move','req'],[1700,'click','req',1],[3600,'move','val'],[4400,'click','val',2],[4900,'rest'],[5600,'step',3],[7200,'step',4],[10600,'move','ver'],[11400,'click','ver',0],[11900,'rest']]},
+  s14:{poster:1,loop:10400,beats:[[1200,'move','left'],[2200,'click','left',1],[3500,'rest'],[6300,'move','trad'],[7300,'click','trad',0],[8600,'rest']]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>

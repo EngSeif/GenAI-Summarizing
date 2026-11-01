@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GenAI for Software Testing — Mind Map</title>
+    <style>
+        :root {
+            --ink: #26384c;
+            --muted: #657386;
+            --paper: #faf8f1;
+            --line: #ddd8cc;
+            --shadow: 0 4px 16px #25354a12
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 15px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif
+        }
+
+        header {
+            max-width: 1440px;
+            margin: auto;
+            padding: 28px 28px 12px;
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px
+        }
+
+        h1 {
+            font-size: clamp(24px, 3vw, 36px);
+            margin: 0 0 4px;
+            letter-spacing: -.7px
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: 1.3px;
+            text-transform: uppercase
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid #cbd3dc;
+            background: white;
+            border-radius: 9px;
+            padding: 8px 12px;
+            color: #344b64
+        }
+
+        button:hover {
+            background: #f1f5f9
+        }
+
+        main {
+            max-width: 1440px;
+            margin: auto;
+            padding: 14px 28px 32px
+        }
+
+        .hub {
+            width: min(520px, 100%);
+            margin: 8px auto 22px;
+            background: #263d59;
+            color: white;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: var(--shadow)
+        }
+
+        .hub strong {
+            font-size: 23px;
+            display: block
+        }
+
+        .hub span {
+            color: #dce8f5;
+            font-size: 13px
+        }
+
+        .hub:after {
+            content: "";
+            display: block;
+            width: 2px;
+            height: 23px;
+            background: #a9b7c7;
+            position: relative;
+            top: 18px;
+            left: 50%;
+            margin-bottom: -23px
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            align-items: start
+        }
+
+        .card {
+            border: 1px solid var(--edge);
+            border-radius: 15px;
+            background: var(--bg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            min-width: 0
+        }
+
+        .card summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 15px 16px;
+            min-height: 132px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .card summary::-webkit-details-marker {
+            display: none
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .num {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .7px;
+            border: 1px solid var(--edge);
+            padding: 4px 8px;
+            border-radius: 99px;
+            background: #ffffff99
+        }
+
+        .emoji {
+            font-size: 23px
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin: 0 0 3px
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .toggle {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 700
+        }
+
+        .content {
+            border-top: 1px solid var(--edge);
+            background: #ffffff8c;
+            padding: 13px 15px 15px
+        }
+
+        .content h3 {
+            font-size: 13px;
+            margin: 11px 0 5px;
+            color: var(--accent)
+        }
+
+        .content h3:first-child {
+            margin-top: 0
+        }
+
+        .content ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #435367;
+            font-size: 13px
+        }
+
+        .content li {
+            margin: 3px 0
+        }
+
+        .content p {
+            font-size: 13px;
+            margin: 5px 0;
+            color: #435367
+        }
+
+        .pill {
+            display: inline-block;
+            background: #ffffffbd;
+            border: 1px solid var(--edge);
+            border-radius: 7px;
+            padding: 5px 8px;
+            margin: 3px 3px 0 0;
+            font-size: 12px;
+            color: #435367
+        }
+
+        .wide {
+            grid-column: span 2
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 20px 2px 0
+        }
+
+        .blue {
+            --bg: #eaf2fb;
+            --edge: #bfd2e8;
+            --accent: #315f91
+        }
+
+        .orange {
+            --bg: #fff0e2;
+            --edge: #e9c7a5;
+            --accent: #98582f
+        }
+
+        .green {
+            --bg: #e8f4e9;
+            --edge: #bfddc4;
+            --accent: #39744c
+        }
+
+        .red {
+            --bg: #fae9e9;
+            --edge: #e5c0c2;
+            --accent: #9c4d54
+        }
+
+        .purple {
+            --bg: #eee9f7;
+            --edge: #d0c3e4;
+            --accent: #685397
+        }
+
+        .teal {
+            --bg: #e6f2f2;
+            --edge: #b8d8d8;
+            --accent: #357578
+        }
+
+        .yellow {
+            --bg: #faf3dc;
+            --edge: #e1d5a9;
+            --accent: #8a702d
+        }
+
+        .sand {
+            --bg: #f0ece5;
+            --edge: #d6cbbb;
+            --accent: #786448
+        }
+
+        .gray {
+            --bg: #eceff2;
+            --edge: #cbd1d8;
+            --accent: #44566c
+        }
+
+        @media(max-width:1050px) {
+            .board {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:760px) {
+            header {
+                padding: 20px 16px 8px;
+                align-items: start;
+                flex-direction: column
+            }
+
+            main {
+                padding: 12px 16px 24px
+            }
+
+            .board {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px
+            }
+
+            .card summary {
+                padding: 12px;
+                min-height: 125px
+            }
+
+            .content {
+                padding: 11px
+            }
+
+            .card h2 {
+                font-size: 16px
+            }
+        }
+
+        @media(max-width:430px) {
+            .board {
+                grid-template-columns: 1fr
+            }
+
+            .wide {
+                grid-column: span 1
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            header .actions {
+                display: none
+            }
+
+            .board {
+                grid-template-columns: repeat(3, 1fr)
+            }
+
+            details .content {
+                display: block !important
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none
+            }
+
+            .hub:after {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>GenAI for Software Testing</h1>
+            <div class="sub">Lecture 05 · expandable study mind map</div>
+        </div>
+        <div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse
+                all</button><button onclick="window.print()">Print / Save as PDF</button></div>
+    </header>
+    <main>
+        <div class="hub"><strong>✳ Generative AI</strong><span>For Software Testing</span></div>
+        <section class="board">
+            <details class="card blue">
+                <summary>
+                    <div class="top"><span class="emoji">🧠</span><span class="num">01</span></div>
+                    <div>
+                        <h2>LLM Fundamentals</h2>
+                        <div class="hint">What is an LLM? · Types of models</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>What is an LLM?</h3>
+                    <ul>
+                        <li>Large training data</li>
+                        <li>Billions of parameters</li>
+                        <li>Transformer architecture</li>
+                        <li>Generative AI: creates new content</li>
+                    </ul>
+                    <h3>Base LLM</h3>
+                    <ul>
+                        <li>Predicts the next token</li>
+                        <li>Continues learned text patterns</li>
+                    </ul>
+                    <h3>Instruction-Tuned LLM</h3>
+                    <ul>
+                        <li>Trained to follow instructions</li>
+                        <li>Fine-tuning on task-response pairs</li>
+                        <li>RLHF: human feedback</li>
+                        <li>Helpful, Honest, Harmless alignment</li>
+                    </ul>
+                    <h3>Prompt</h3>
+                    <p>Natural-language input sent to the model; primary way to communicate with it.</p>
+                </div>
+            </details>
+            <details class="card orange" open>
+                <summary>
+                    <div class="top"><span class="emoji">💬</span><span class="num">02</span></div>
+                    <div>
+                        <h2>Prompt Engineering</h2>
+                        <div class="hint">Principles · Tactics · Refinement</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>Principle 1 · Clear &amp; specific instructions</h3>
+                    <p><b>Tactic 1 · Delimiters</b></p>
+                    <ul>
+                        <li>Separate instructions, data and code</li>
+                        <li>Use markers, tags and code fences</li>
+                        <li>Reduce confusion; can help defend against prompt injection</li>
+                    </ul>
+                    <p><b>Tactic 2 · Structured output</b></p>
+                    <ul>
+                        <li>Specify JSON, tables or code snippets</li>
+                        <li>Make results consistent and testable</li>
+                    </ul>
+                    <p><b>Tactic 3 · Cover assumptions</b></p>
+                    <ul>
+                        <li>Define unclear and special cases</li>
+                        <li>Specify conditions and handling rules</li>
+                    </ul>
+                    <p><b>Tactic 4 · Few-shot prompting</b></p>
+                    <ul>
+                        <li>Provide examples of expected input/output</li>
+                        <li>Show the model the pattern to follow</li>
+                    </ul>
+                    <h3>Principle 2 · Give the model time to think</h3>
+                    <p><b>Tactic 1 · Specify steps</b></p>
+                    <ul>
+                        <li>Break complex tasks into ordered steps</li>
+                        <li>Handle smaller tasks one by one</li>
+                    </ul>
+                    <p><b>Tactic 2 · Self-review</b></p>
+                    <ul>
+                        <li>Generate a solution</li>
+                        <li>Review coverage and identify missing cases</li>
+                        <li>Improve the final answer</li>
+                    </ul>
+                    <h3>Iterative Prompting · Prompt refinement</h3>
+                    <p><span class="pill">Write</span> → <span class="pill">Run</span> → <span
+                            class="pill">Review</span> → <span class="pill">Improve</span> → Repeat</p>
+                </div>
+            </details>
+            <details class="card green">
+                <summary>
+                    <div class="top"><span class="emoji">✨</span><span class="num">03</span></div>
+                    <div>
+                        <h2>LLM Capabilities</h2>
+                        <div class="hint">Four things LLMs can do</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>Summarization</h3>
+                    <ul>
+                        <li>Bug reports</li>
+                        <li>Test execution results</li>
+                        <li>User feedback</li>
+                        <li>Exploratory testing notes</li>
+                    </ul>
+                    <h3>Inferring</h3>
+                    <ul>
+                        <li>Bug classification</li>
+                        <li>Severity inference</li>
+                        <li>Missing test scenarios</li>
+                    </ul>
+                    <h3>Translating &amp; Transforming</h3>
+                    <ul>
+                        <li>Java → Python</li>
+                        <li>XML → JSON</li>
+                        <li>Reformat bug reports</li>
+                        <li>Manual tests → automation scripts</li>
+                    </ul>
+                    <h3>Expanding</h3>
+                    <ul>
+                        <li>Generate test data</li>
+                        <li>Add edge cases</li>
+                        <li>Extend test suites</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="card red">
+                <summary>
+                    <div class="top"><span class="emoji">⚠️</span><span class="num">04</span></div>
+                    <div>
+                        <h2>LLM Limitations</h2>
+                        <div class="hint">Hallucinations · Reliability</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>Hallucinations</h3>
+                    <p>Plausible-sounding but factually incorrect or unsupported information.</p>
+                    <h3>Possible causes in the slides</h3>
+                    <ul>
+                        <li>Training-data quality</li>
+                        <li>Overfitting</li>
+                        <li>Tendency to answer even without enough information</li>
+                    </ul>
+                    <h3>Reducing hallucination</h3>
+                    <ul>
+                        <li>Find relevant information first</li>
+                        <li>Answer only if the information exists</li>
+                        <li>Otherwise say “not specified”</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="card purple">
+                <summary>
+                    <div class="top"><span class="emoji">🌡️</span><span class="num">05</span></div>
+                    <div>
+                        <h2>Model Temperature</h2>
+                        <div class="hint">Controls randomness</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>Low temperature</h3>
+                    <ul>
+                        <li>More predictable</li>
+                        <li>More consistent responses</li>
+                    </ul>
+                    <h3>High temperature</h3>
+                    <ul>
+                        <li>More randomness</li>
+                        <li>More variation and exploration</li>
+                    </ul>
+                    <h3>Configuration</h3>
+                    <ul>
+                        <li>Temperature parameter</li>
+                        <li>Can be set through APIs and Ollama</li>
+                        <li>Compare runs while keeping the prompt the same</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="card teal">
+                <summary>
+                    <div class="top"><span class="emoji">🗨️</span><span class="num">06</span></div>
+                    <div>
+                        <h2>Chat Structure</h2>
+                        <div class="hint">Roles · Messages · Context</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>Single-turn</h3>
+                    <p>One user message and one model response; requests are independent unless context is supplied.</p>
+                    <h3>Message structure</h3>
+                    <ul>
+                        <li><b>Role:</b> who sent it</li>
+                        <li><b>Content:</b> message text</li>
+                        <li><b>System:</b> assistant behavior</li>
+                        <li><b>User:</b> request</li>
+                        <li><b>Assistant:</b> response or tool call</li>
+                        <li><b>Tool:</b> result returned by a tool</li>
+                    </ul>
+                    <h3>Multi-turn</h3>
+                    <ul>
+                        <li>Previous messages are maintained</li>
+                        <li>History provides context for follow-up questions</li>
+                    </ul>
+                    <h3>Simple chatbot</h3>
+                    <p>System instructions + user/assistant messages + conversation history.</p>
+                </div>
+            </details>
+            <details class="card yellow">
+                <summary>
+                    <div class="top"><span class="emoji">⚖️</span><span class="num">07</span></div>
+                    <div>
+                        <h2>Comparing LLMs</h2>
+                        <div class="hint">Selection · Evaluation</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>Model attributes</h3>
+                    <ul>
+                        <li>Parameter count</li>
+                        <li>Training data</li>
+                        <li>Extensibility and integration</li>
+                        <li>Quality of responses</li>
+                    </ul>
+                    <h3>Objective metrics</h3>
+                    <ul>
+                        <li>Accuracy</li>
+                        <li>Precision</li>
+                        <li>Recall</li>
+                        <li>Exact Match</li>
+                    </ul>
+                    <h3>Subjective · LLM-as-a-Judge</h3>
+                    <ul>
+                        <li>Correctness</li>
+                        <li>Relevance</li>
+                        <li>Completeness</li>
+                    </ul>
+                    <h3>Human evaluation</h3>
+                    <p>Human reviewers assess responses, especially when context or expertise matters.</p>
+                </div>
+            </details>
+            <details class="card sand">
+                <summary>
+                    <div class="top"><span class="emoji">🧭</span><span class="num">08</span></div>
+                    <div>
+                        <h2>Getting the Most Out of LLMs</h2>
+                        <div class="hint">Mindset · Technique · Context</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <h3>Mindset</h3>
+                    <ul>
+                        <li>Understand the purpose and value of testing</li>
+                        <li>Know capabilities and limitations</li>
+                        <li>Use LLMs in focused, purposeful ways</li>
+                    </ul>
+                    <h3>Technique</h3>
+                    <ul>
+                        <li>Write clear, precise instructions</li>
+                        <li>Explore LLM APIs</li>
+                        <li>Explore AI agents</li>
+                    </ul>
+                    <h3>Context</h3>
+                    <ul>
+                        <li>Background details</li>
+                        <li>Goals and requirements</li>
+                        <li>Examples</li>
+                        <li>Garbage in, garbage out</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="card gray wide">
+                <summary>
+                    <div class="top"><span class="emoji">🤝</span><span class="num">09</span></div>
+                    <div>
+                        <h2>Human + AI Collaboration</h2>
+                        <div class="hint">AI enhances human abilities; it does not replace human judgment.</div>
+                    </div><span class="toggle">＋ Expand</span>
+                </summary>
+                <div class="content">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+                        <div>
+                            <h3>Human abilities</h3>
+                            <ul>
+                                <li>Problem solving</li>
+                                <li>Analysis</li>
+                                <li>Skepticism</li>
+                                <li>Direction and judgment</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3>AI capabilities</h3>
+                            <ul>
+                                <li>Generation</li>
+                                <li>Transformation</li>
+                                <li>Translation</li>
+                                <li>Speed and scale</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3>Main idea</h3>
+                    <p>Human provides direction and evaluates results. AI extends what the human can accomplish. Avoid
+                        both blind dependence on AI and relying only on individual capacity.</p>
+                </div>
+            </details>
+        </section>
+        <p class="note">Study tip: open the Prompt Engineering card first. Its two principles and their tactics are the
+            most detailed hierarchy in this lecture. Use “Print / Save as PDF” to export a printable version.</p>
+    </main>
+    <script>
+        function setAll(open) { document.querySelectorAll('details').forEach(d => d.open = open) }
+        document.querySelectorAll('details').forEach(d => { const s = d.querySelector('summary'), t = s.querySelector('.toggle'); const sync = () => t.textContent = d.open ? '− Collapse' : '＋ Expand'; sync(); d.addEventListener('toggle', sync) })
+    </script>
+</body>
+
+</html>
