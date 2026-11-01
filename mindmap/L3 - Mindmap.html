@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage Criteria — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul,.content ol{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.content code{font:12px ui-monospace,Consolas,monospace;background:#ffffffbd;padding:1px 4px;border-radius:4px}.wide{grid-column:span 2}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px;color:#435367}.cmp b{color:var(--accent)}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}.wide{grid-column:span 1}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .seg.tight span{padding:3px 6px}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage code,.stage pre{font:11px/1.45 ui-monospace,Consolas,monospace}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .stack{display:grid}.stage .stack>*{grid-area:1/1;min-width:0}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform .8s cubic-bezier(.45,0,.1,1),opacity .4s}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:5px}.stage .rw:last-child{margin-bottom:0}.stage .rw .tag{margin-left:auto}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+/* path chips and path rows */
+.stage .pc{display:inline-block;font:10.5px/1.5 ui-monospace,Consolas,monospace;padding:0 5px;margin:0 3px 3px 0;border-radius:5px;border:1px solid #e3e8ec;background:#fff;color:#435367;transition:opacity .4s,background .3s,border-color .3s,color .3s}
+.stage .pc.off{opacity:.28;text-decoration:line-through}
+.stage .pc i{font-style:normal;font-weight:700;color:#9c4d54}
+.stage .pr{display:flex;gap:8px;align-items:baseline;padding:2px 0}.stage .pr b{flex:none;width:18px;color:#8090a0;font-size:10.5px}
+.stage .hd2{display:flex;align-items:center;gap:8px;margin-bottom:5px}.stage .hd2 .tag{margin-left:auto}
+/* graphs drawn from a spec (see GRAPHS in the script) */
+.stage svg.gr{display:block;width:100%;height:auto;overflow:visible}
+.gr .e{fill:none;stroke:#d5dce2;stroke-width:2.2;transition:stroke .4s}.gr .e.on{stroke:var(--accent)}
+.gr .ah{fill:#d5dce2;transition:fill .4s}.gr .ah.on{fill:var(--accent)}
+.gr .miss{fill:none;stroke:#c9787f;stroke-width:2.4;stroke-dasharray:5 4;opacity:0;transition:opacity .4s}.gr .miss.on{opacity:1;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.gr .nd{fill:#fff;stroke:#c5ced6;stroke-width:1.8;transition:fill .4s,stroke .4s}.gr .nd.on{fill:var(--accent);stroke:var(--accent)}
+.gr .nt{font:700 11px Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;fill:#566577;text-anchor:middle;dominant-baseline:central;transition:fill .4s}.gr .nt.on{fill:#fff}
+.gr .fin{fill:none;stroke:#c5ced6;stroke-width:1.4;transition:stroke .4s,opacity .4s}.gr .fin.on{stroke:var(--accent)}
+.gr .ini{fill:none;stroke:#8090a0;stroke-width:1.6;transition:opacity .4s}.gr .ini-h{fill:#8090a0;transition:opacity .4s}
+.gr .k.fin:not(.on),.gr .k.ini:not(.on),.gr .k.ini-h:not(.on){opacity:0}
+.gr .el{font:500 9.5px ui-monospace,Consolas,monospace;fill:#8090a0;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.gr .nl{font:500 10px ui-monospace,Consolas,monospace;fill:#435367;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.stage .ph{position:relative;display:flex;align-items:center;gap:9px;padding:3px 0}
+.stage .phs .ph:not(:last-child):after{content:"";position:absolute;left:8px;top:21px;height:10px;width:1.5px;background:#e3e8ec}
+.stage .dt{width:17px;height:17px;flex:none;border-radius:50%;border:1.5px solid #d5dce2;display:grid;place-items:center;position:relative;background:#fff}
+.stage .dt .ck{position:absolute;inset:-1.5px;width:auto;height:auto}
+.stage .pn{font-weight:600;padding:1px 7px;border-radius:6px;border:1px solid transparent;color:#566577;white-space:nowrap}
+.stage .ph .muted{margin-left:auto;white-space:nowrap}
+
+/* 06 prime path table */
+.s06 .lr{display:grid;grid-template-columns:40px 1fr;gap:6px;align-items:start;margin-bottom:3px}.s06 .lr>b{font-size:10.5px;color:#8090a0;padding-top:1px}
+.s06 .pc{font-size:10px;padding:0 4px;margin:0 2px 2px 0}
+/* 10 CFG constructs */
+.s10 .cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:center}
+.s10 pre{margin:0;padding:8px 10px;border-radius:9px;background:#f7f9fa;border:1px solid #e3e8ec;color:#435367;white-space:pre}
+.stage.compact.s10 .cf{grid-template-columns:1fr}
+/* 12 data-flow token */
+.s12 .tok{height:16px;border-radius:8px;background:var(--accent);color:#fff;font:700 10px/16px ui-monospace,Consolas,monospace;text-align:center;box-shadow:0 4px 10px #25354a33;z-index:2}
+.s12 .du{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.s12 .du span{padding:2px 7px;border-radius:6px;border:1px solid #e3e8ec;font-size:11px}
+/* 14 Stats DU */
+.s14 .big{font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.s14 .brk{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 9px}
+.s14 .flt{margin-top:6px;padding:6px 9px;border-radius:7px;background:#fae9e9;border:1px solid #e5c0c2;color:#9c4d54}
+/* 15 coverage report */
+.s15 .ln{font:11px/1.6 ui-monospace,Consolas,monospace;white-space:pre;padding:0 8px;border-left:3px solid #e3e8ec;transition:background .3s,border-color .3s}
+.s15 .ln.on{border-color:#5f9e74;background:#e8f4e9}.s15 .ln.off{border-color:#c9787f;background:#fae9e9}
+.s15 .src{border:1px solid #e3e8ec;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.s15 .map{display:flex;gap:5px;flex-wrap:wrap}
+/* 16 partitions */
+.s16 .dom{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
+.s16 .blk{padding:8px 4px;border-radius:7px;border:1.5px solid var(--edge);background:var(--bg);text-align:center;font-weight:600;color:var(--accent);transition:background .3s,border-color .3s,color .3s}
+.s16 .blk.off{background:#fae9e9;border-color:#c9787f;color:#9c4d54}
+.s16 .whole{padding:16px 4px;border-radius:7px;border:1.5px dashed #c5ced6;text-align:center;color:#8090a0;margin-top:6px}
+.s16 .file{display:block;width:fit-content;margin:8px auto 0;font:600 11px ui-monospace,Consolas,monospace;padding:2px 9px;border-radius:6px;background:#26384c;color:#fff}
+.s16 .tf{display:grid;grid-template-columns:1fr 60px 60px;gap:5px;align-items:center;margin-bottom:5px}.s16 .tf .blk{padding:4px}
+/* 18 combinations */
+.s18 .cmb{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.s18 .cc{font:10.5px/1 ui-monospace,Consolas,monospace;text-align:center;padding:6px 0;border-radius:5px;border:1px solid #eef1f4;background:#fbfcfd;color:#b4bdc7;white-space:nowrap}
+.stage.s18 .cc.on{font-weight:700;background:var(--accent);border-color:var(--accent);color:#fff}.stage.s18[data-s="3"] .cc.base{outline:2px solid var(--accent);outline-offset:1px}
+.stage [data-fade].on{opacity:1!important}
+.stage.compact.s18 .cmb{grid-template-columns:repeat(6,minmax(0,1fr))}
+.s18 .ax{display:flex;justify-content:space-between;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>Coverage Criteria</h1><div class="sub">Lecture 03 · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ Coverage Criteria</strong><span>Graph coverage · Input space partitioning</span></div>
+<section class="board">
+
+<details class="card blue" open><summary><div class="top"><span class="emoji">🕸️</span><span class="num">01</span></div><div><h2>Graphs: Why &amp; What</h2><div class="hint">N · N0 · Nf · E</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: a graph is built from its four sets: nodes, the initial node, the final node and edges; removing the initial node makes it invalid">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">G = (N, N0, Nf, E)</span><span class="tag bad" data-on="5" style="opacity:0;transition:opacity .4s" data-fade>Not valid</span></div>
+  <div class="body"><svg class="gr" data-graph="g01"></svg></div>
+  <div class="foot"><span class="roll"><b data-on="0">A graph is four sets</b><b data-on="1">N = {1, 2, 3, 4} · not empty</b><b data-on="2">N0 = {1} · initial node</b><b data-on="3">Nf = {4} · final node</b><b data-on="4">E = {(1,2),(1,3),(2,4),(3,4)}</b><b data-on="5">N0 = { } → not a valid graph</b></span></div>
+</div>
+<h3>Why start with graph coverage?</h3><ul><li>The simplest, most fundamental coverage criterion</li><li>Easy to visualize: abstract ideas become concrete</li><li>Detects untested paths early</li></ul><h3>Graphs come from</h3><p><span class="pill">Control flow graphs</span><span class="pill">Design structure</span><span class="pill">FSMs</span><span class="pill">Use cases</span></p><p>Tests are meant to “cover” the graph in some way.</p><h3>Definition</h3><ul><li><b>N:</b> set of nodes (not empty)</li><li><b>N0:</b> initial nodes (not empty)</li><li><b>Nf:</b> final nodes (not empty)</li><li><b>E:</b> edges (ni, nj): i is the predecessor, j the successor</li></ul><p>A graph with N0 = { } is <b>not a valid graph</b>; graphs may also have several initial and final nodes, e.g. N0 = {1, 2, 3}, Nf = {8, 9, 10}.</p></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🛤️</span><span class="num">02</span></div><div><h2>Paths &amp; Test Paths</h2><div class="hint">Length · Reach · SESE</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: the four test paths of the double-diamond graph light up one after another, each from the initial node to the final node">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Double-diamond · SESE</span><span class="tag"><span class="roll"><b data-on="0">4 test paths</b><b data-on="1">Path 1 / 4</b><b data-on="2">Path 2 / 4</b><b data-on="3">Path 3 / 4</b><b data-on="4">Path 4 / 4</b></span></span></div>
+  <div class="body"><svg class="gr" data-graph="g02"></svg></div>
+  <div class="foot"><span class="roll"><b data-on="0">Initial node → final node</b><b data-on="1"><code>[1, 2, 4, 5, 7]</code></b><b data-on="2"><code>[1, 2, 4, 6, 7]</code></b><b data-on="3"><code>[1, 3, 4, 5, 7]</code></b><b data-on="4"><code>[1, 3, 4, 6, 7]</code></b></span></div>
+</div>
+<h3>Paths</h3><ul><li><b>Path:</b> a sequence of nodes [n1, …, nM] where each pair is an edge</li><li><b>Length:</b> number of edges (a single node is a path of length 0)</li><li><b>Subpath:</b> a subsequence of nodes in p</li><li><b>Reach(n):</b> the subgraph reachable from n</li></ul><h3>Test paths</h3><ul><li>Start at an initial node, end at a final node</li><li>Represent the execution of test cases</li><li>Some test paths can be executed by many tests; some by none</li><li><b>path(t):</b> the test path executed by test t; <b>path(T)</b> for a test set. Each test executes exactly one test path</li></ul><h3>SESE graphs</h3><p>Single-entry, single-exit: N0 and Nf each have exactly one node. The double-diamond has four test paths.</p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">📐</span><span class="num">03</span></div><div><h2>Node, Edge &amp; Edge-Pair</h2><div class="hint">TR for paths of length up to 0, 1, 2</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: node coverage needs each node, edge coverage each edge, edge-pair coverage each pair of edges; for the if-statement graph this takes one, then two test paths">
+  <div class="bar"><div class="seg"><span data-t="nc" data-on="0">Node</span><span data-t="ec" data-on="1">Edge</span><span data-t="ep" data-on="2">Edge-pair</span></div><span class="wt"></span></div>
+  <div class="body"><svg class="gr" data-graph="g03"></svg>
+    <div class="stack" style="margin-top:6px">
+      <div class="fx" data-on="0"><div class="pr"><b>TR</b><code>{ 1, 2, 3 }</code></div><div class="pr"><b>TP</b><code>[1, 2, 3]</code></div></div>
+      <div class="fx" data-on="1"><div class="pr"><b>TR</b><code>{ (1,2), (1,3), (2,3) }</code></div><div class="pr"><b>TP</b><code>[1, 2, 3] · [1, 3]</code></div></div>
+      <div class="fx" data-on="2"><div class="pr"><b>TR</b><code>{ [1,2,3], [1,3] }</code></div><div class="pr"><b>TP</b><code>[1, 2, 3] · [1, 3]</code></div></div>
+    </div></div>
+  <div class="foot"><span class="roll"><b data-on="0">Paths of length up to 0</b><b data-on="1">Length up to 1: needs 2 tests</b><b data-on="2">Length up to 2</b></span></div>
+</div>
+<h3>Testing with graphs</h3><ul><li>Model the software as a graph; require tests to <b>visit</b> or <b>tour</b> sets of nodes, edges or subpaths</li><li><b>Visit:</b> p visits node n / edge e if it is in p</li><li><b>Tour:</b> p tours subpath q if q is a subpath of p</li><li><b>Test requirements (TR):</b> properties of test paths</li><li><b>Test criterion:</b> rules that define TRs</li><li><b>Satisfaction:</b> T satisfies C iff every TR is met by some path in path(T)</li></ul><h3>Criteria</h3><ul><li><b>Node (NC):</b> TR = each reachable node</li><li><b>Edge (EC):</b> each reachable path of length up to 1 (stronger than NC; differs only with an if-else-like shape)</li><li><b>Edge-pair (EPC):</b> each reachable path of length up to 2</li><li><b>Complete path (CPC):</b> all paths</li><li><b>Specified path (SPC):</b> a set S of paths given as a parameter</li></ul><p>“Up to” covers small graphs: a one-node graph has no edges, yet EC must still subsume NC.</p></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🧩</span><span class="num">04</span></div><div><h2>Structural Coverage Example</h2><div class="hint">NC · EC · EPC · CPC on one graph</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: on a graph with a loop between nodes 5 and 6, node and edge coverage need two test paths, edge-pair needs four, complete path coverage needs infinitely many">
+  <div class="bar"><div class="seg"><span data-t="nc" data-on="0">NC</span><span data-t="ec" data-on="1">EC</span><span data-t="ep" data-on="2">EPC</span><span data-t="cp" data-on="3">CPC</span></div><span class="wt"></span><span class="tag"><span class="roll"><b data-on="0">7 TRs</b><b data-on="1">9 TRs</b><b data-on="2">11 TRs</b><b data-on="3">all paths</b></span></span></div>
+  <div class="body"><svg class="gr" data-graph="g04"></svg>
+    <div class="stack" style="margin-top:6px">
+      <div class="fx" data-on="0"><div class="pr"><b>1</b><code>[1,2,3,4,7]</code></div><div class="pr"><b>2</b><code>[1,2,3,5,6,5,7]</code></div></div>
+      <div class="fx" data-on="1"><div class="pr"><b>1</b><code>[1,2,3,4,7]</code></div><div class="pr"><b>2</b><code>[1,3,5,6,5,7]</code></div></div>
+      <div class="fx" data-on="2"><div class="pr"><b>1</b><code>[1,2,3,4,7]</code></div><div class="pr"><b>2</b><code>[1,2,3,5,7]</code></div><div class="pr"><b>3</b><code>[1,3,4,7]</code></div><div class="pr"><b>4</b><code>[1,3,5,6,5,6,5,7]</code></div></div>
+      <div class="fx" data-on="3"><div class="pr"><b>1</b><code>[1,2,3,5,6,5,7]</code></div><div class="pr"><b>2</b><code>[1,2,3,5,6,5,6,5,7]</code></div><div class="pr"><b>3</b><code>[1,2,3,5,6,5,6,5,6,5,7]</code></div><div class="pr"><b>∞</b><code>… the loop never ends</code></div></div>
+    </div></div>
+  <div class="foot">Test paths needed<span class="roll"><b data-on="0">2</b><b data-on="1">2</b><b data-on="2">4</b><b data-on="3">∞</b></span></div>
+</div>
+<h3>Node coverage</h3><p>TR = {1, 2, 3, 4, 5, 6, 7} · [1,2,3,4,7], [1,2,3,5,6,5,7]</p><h3>Edge coverage</h3><p>TR = {(1,2), (1,3), (2,3), (3,4), (3,5), (4,7), (5,6), (5,7), (6,5)} · [1,2,3,4,7], [1,3,5,6,5,7]</p><h3>Edge-pair coverage</h3><p>TR = {[1,2,3], [1,3,4], [1,3,5], [2,3,4], [2,3,5], [3,4,7], [3,5,6], [3,5,7], [5,6,5], [6,5,6], [6,5,7]} · [1,2,3,4,7], [1,2,3,5,7], [1,3,4,7], [1,3,5,6,5,6,5,7]</p><h3>Complete path coverage</h3><p>[1,2,3,4,7], [1,2,3,5,7], [1,2,3,5,6,5,7], [1,2,3,5,6,5,6,5,7], … infinitely many.</p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">💎</span><span class="num">05</span></div><div><h2>Simple &amp; Prime Paths</h2><div class="hint">No internal loops · Maximal</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: 23 simple paths of a looping graph are listed, every path that is a subpath of another is crossed out, and 8 prime paths remain">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Loop graph · 1 → 4 → 1</span><span class="tag"><span class="roll"><b data-on="0">23 simple</b><b data-on="1-3">8 prime</b></span></span></div>
+  <div class="body"><svg class="gr" data-graph="g05" style="max-width:220px;margin:0 auto 8px"></svg>
+    <div>
+      <span class="pc hl" data-on="1-2">[1,2,4,1]</span><span class="pc hl" data-on="1">[1,3,4,1]</span><span class="pc hl" data-on="1">[2,4,1,2]</span><span class="pc hl" data-on="1,3">[2,4,1,3]</span><span class="pc hl" data-on="1">[3,4,1,2]</span><span class="pc hl" data-on="1">[3,4,1,3]</span><span class="pc hl" data-on="1">[4,1,2,4]</span><span class="pc hl" data-on="1">[4,1,3,4]</span><span class="pc" data-off="1-3">[1,2,4]</span><span class="pc" data-off="1-3">[1,3,4]</span><span class="pc" data-off="1-3">[2,4,1]</span><span class="pc" data-off="1-3">[3,4,1]</span><span class="pc" data-off="1-3">[4,1,2]</span><span class="pc" data-off="1-3">[4,1,3]</span><span class="pc" data-off="1-3">[1,2]</span><span class="pc" data-off="1-3">[1,3]</span><span class="pc" data-off="1-3">[2,4]</span><span class="pc" data-off="1-3">[3,4]</span><span class="pc" data-off="1-3">[4,1]</span><span class="pc" data-off="1-3">[1]</span><span class="pc" data-off="1-3">[2]</span><span class="pc" data-off="1-3">[3]</span><span class="pc" data-off="1-3">[4]</span>
+    </div></div>
+  <div class="foot"><span class="roll"><b data-on="0">Simple: no node repeats inside</b><b data-on="1">Prime: not a subpath of another</b><b data-on="2"><code>[1,2,4,1]</code> · a loop is simple</b><b data-on="3"><code>[2,4,1,3]</code> · maximal</b></span></div>
+</div>
+<h3>Simple path</h3><p>No node appears more than once, except the first and last may be the same. No internal loops; a loop itself is a simple path.</p><h3>Prime path</h3><p>A simple path that is <b>not a proper subpath</b> of any other simple path.</p><h3>Example</h3><p><b>Prime paths:</b> [2,4,1,2], [2,4,1,3], [1,3,4,1], [1,2,4,1], [3,4,1,2], [4,1,3,4], [4,1,2,4], [3,4,1,3]</p><h3>Prime Path Coverage (PPC)</h3><ul><li>TR contains each prime path in G</li><li>Simple, elegant and finite; loops are both executed and skipped</li><li>Tours all paths of length 0, 1, … so it subsumes NC and EC</li><li>PPC does <b>not</b> subsume EPC: a self-loop needs [n, n, m], which is not prime</li></ul></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🔎</span><span class="num">06</span></div><div><h2>Finding Prime Paths</h2><div class="hint">Extend · Mark ! and * · Cross out</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: simple paths of the card 04 graph are extended one length at a time, marked with ! for dead ends and * for cycles, then subpaths are crossed out leaving nine prime paths">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Graph from card 04</span><span class="tag"><span class="roll"><b data-on="0-4">extending…</b><b data-on="5">9 prime</b></span></span></div>
+  <div class="body">
+    <div class="lr fx" data-on="0-5"><b>Len 0</b><div><span class="pc" data-off="5">[1]</span><span class="pc" data-off="5">[2]</span><span class="pc" data-off="5">[3]</span><span class="pc" data-off="5">[4]</span><span class="pc" data-off="5">[5]</span><span class="pc" data-off="5">[6]</span><span class="pc" data-off="5">[7]<i>!</i></span></div></div>
+    <div class="lr fx" data-on="1-5"><b>Len 1</b><div><span class="pc" data-off="5">[1,2]</span><span class="pc" data-off="5">[1,3]</span><span class="pc" data-off="5">[2,3]</span><span class="pc" data-off="5">[3,4]</span><span class="pc" data-off="5">[3,5]</span><span class="pc" data-off="5">[4,7]<i>!</i></span><span class="pc" data-off="5">[5,7]<i>!</i></span><span class="pc" data-off="5">[5,6]</span><span class="pc" data-off="5">[6,5]</span></div></div>
+    <div class="lr fx" data-on="2-5"><b>Len 2</b><div><span class="pc" data-off="5">[1,2,3]</span><span class="pc" data-off="5">[1,3,4]</span><span class="pc" data-off="5">[1,3,5]</span><span class="pc" data-off="5">[2,3,4]</span><span class="pc" data-off="5">[2,3,5]</span><span class="pc" data-off="5">[3,4,7]<i>!</i></span><span class="pc" data-off="5">[3,5,7]<i>!</i></span><span class="pc" data-off="5">[3,5,6]<i>!</i></span><span class="pc hl" data-on="5">[5,6,5]<i>*</i></span><span class="pc hl" data-on="5">[6,5,7]<i>!</i></span><span class="pc hl" data-on="5">[6,5,6]<i>*</i></span></div></div>
+    <div class="lr fx" data-on="3-5"><b>Len 3</b><div><span class="pc" data-off="5">[1,2,3,4]</span><span class="pc" data-off="5">[1,2,3,5]</span><span class="pc hl" data-on="5">[1,3,4,7]<i>!</i></span><span class="pc hl" data-on="5">[1,3,5,7]<i>!</i></span><span class="pc hl" data-on="5">[1,3,5,6]<i>!</i></span><span class="pc" data-off="5">[2,3,4,7]<i>!</i></span><span class="pc" data-off="5">[2,3,5,6]<i>!</i></span><span class="pc" data-off="5">[2,3,5,7]<i>!</i></span></div></div>
+    <div class="lr fx" data-on="4-5"><b>Len 4</b><div><span class="pc hl" data-on="5">[1,2,3,4,7]<i>!</i></span><span class="pc hl" data-on="5">[1,2,3,5,7]<i>!</i></span><span class="pc hl" data-on="5">[1,2,3,5,6]<i>!</i></span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Start with single nodes, extend</b><b data-on="2-4"><code>!</code> dead end · <code>*</code> simple cycle</b><b data-on="5">38 simple paths → 9 prime</b></span></div>
+</div>
+<h3>Steps</h3><ol><li>Start with single-node paths</li><li>Extend each path along outgoing edges; continue until it cannot grow</li><li>Stop when the path revisits a node (possible cycle) or reaches a dead end, marked <b>!</b></li><li>A path that starts and ends at the same node without repeats inside is a simple cycle, marked <b>*</b></li><li>Keep only marked paths; cross out any that is a subpath of another (go from longest to shortest)</li><li>The rest are the prime paths = TR for PPC</li></ol><h3>Turning TRs into test paths</h3><ul><li>Extend left to start at an initial node, right to end at a final node</li><li>One test path can cover several TRs</li></ul><h3>This example</h3><p>38 simple paths, only 9 prime: [1,2,3,4,7], [1,2,3,5,7], [1,2,3,5,6], [1,3,4,7], [1,3,5,7], [1,3,5,6], [6,5,7], [6,5,6], [5,6,5].</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">➰</span><span class="num">07</span></div><div><h2>Loops: CPC vs PPC</h2><div class="hint">Infinite paths · A finite fix</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: complete path coverage keeps adding paths that go around the loop one more time, forever; prime path coverage stops at nine prime paths">
+  <div class="bar"><div class="seg"><span data-t="cp" data-on="0-4">Complete paths</span><span data-t="pp" data-on="5">Prime paths</span></div><span class="wt"></span><span class="tag"><span class="roll"><b data-on="0">1 path</b><b data-on="1">2 paths</b><b data-on="2">3 paths</b><b data-on="3">4 paths</b><b data-on="4">∞ paths</b><b data-on="5">9 TRs</b></span></span></div>
+  <div class="body"><svg class="gr" data-graph="g07"></svg>
+    <div class="stack" style="margin-top:6px">
+      <div><div class="pr fx" data-on="0-4"><code>[1,2,3,5,7]</code></div><div class="pr fx" data-on="1-4"><code>[1,2,3,5,6,5,7]</code></div><div class="pr fx" data-on="2-4"><code>[1,2,3,5,6,5,6,5,7]</code></div><div class="pr fx" data-on="3-4"><code>[1,2,3,5,6,5,6,5,6,5,7]</code></div><div class="pr fx" data-on="4"><span class="tag bad">Never ends: CPC is infeasible</span></div></div>
+      <div class="fx" data-on="5"><div class="muted" style="margin-bottom:4px">Loop skipped, run once, and run again</div><span class="pc">[1,2,3,4,7]</span><span class="pc">[1,2,3,5,7]</span><span class="pc">[1,2,3,5,6]</span><span class="pc">[1,3,4,7]</span><span class="pc">[1,3,5,7]</span><span class="pc">[1,3,5,6]</span><span class="pc">[6,5,7]</span><span class="pc">[6,5,6]</span><span class="pc">[5,6,5]</span><br><span class="tag good" style="margin-top:4px">Finite and covers the loop</span></div>
+    </div></div>
+</div>
+<h3>Loops in graphs</h3><ul><li>A loop means an <b>infinite</b> number of paths</li><li>So CPC is not feasible</li><li>SPC is not satisfactory: results are subjective and vary with the tester</li></ul><h3>Prime path coverage solves it</h3><p>A finite set of TRs that still requires loops to be skipped, executed once and executed more than once.</p></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">↪️</span><span class="num">08</span></div><div><h2>Sidetrips &amp; Detours</h2><div class="hint">Touring prime paths that have no loops</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: subpath 1-2-3-4 is toured directly, then with a sidetrip that leaves node 2 and returns to it, then with a detour that leaves node 2 and rejoins at node 3, skipping an edge">
+  <div class="bar"><div class="seg"><span data-t="tr" data-on="0">Tour</span><span data-t="sd" data-on="1">Sidetrip</span><span data-t="dt" data-on="2">Detour</span></div><span class="wt"></span><span class="muted">q = [1,2,3,4]</span></div>
+  <div class="body"><svg class="gr" data-graph="g08"></svg>
+    <div class="pr" style="margin-top:4px"><b>p</b><span class="roll"><code data-on="0">[1, 2, 3, 4]</code><code data-on="1">[1, 2, 5, 2, 3, 4]</code><code data-on="2">[1, 2, 5, 3, 4]</code></span></div></div>
+  <div class="foot"><span class="roll"><b data-on="0">q is a subpath of p</b><b data-on="1">Every edge of q, in order</b><b data-on="2">Every node of q, in order</b></span></div>
+</div>
+<h3>Touring</h3><ul><li>Prime paths have no internal loops, but test paths might</li><li><b>Tour:</b> p tours q if q is a subpath of p</li><li><b>Tour with sidetrips:</b> every <b>edge</b> of q is in p in the same order; the sidetrip returns to the same node</li><li><b>Tour with detours:</b> every <b>node</b> of q is in p in the same order; the detour rejoins at a successor of the node it left</li></ul><p>Allowing sidetrips and detours <b>weakens</b> the coverage.</p></div></details>
+
+<details class="card gray"><summary><div class="top"><span class="emoji">🚫</span><span class="num">09</span></div><div><h2>Infeasible Test Requirements</h2><div class="hint">Dead code · Contradictions · Best effort</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: tests satisfy three requirements without sidetrips, a fourth once sidetrips are allowed, and the last is infeasible because it needs x greater than 0 and less than 0">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Best-effort touring</span><span class="tag"><span class="roll"><b data-on="0-1">No sidetrips</b><b data-on="2-3">Sidetrips allowed</b></span></span></div>
+  <div class="body">
+    <div class="rw"><code>TR-A</code><span class="rs">[1, 2, 3, 5]</span><i class="ck" data-on="1-3" style="margin-left:auto">✓</i></div>
+    <div class="rw"><code>TR-B</code><span class="rs">[1, 3, 5]</span><i class="ck" data-on="1-3" style="margin-left:auto;--d:.2s">✓</i></div>
+    <div class="rw"><code>TR-C</code><span class="rs">[3, 4, 3]</span><i class="ck" data-on="1-3" style="margin-left:auto;--d:.4s">✓</i></div>
+    <div class="rw"><code>TR-D</code><span class="rs">[2, 3, 5] via a sidetrip</span><i class="ck" data-on="2-3" style="margin-left:auto">✓</i></div>
+    <div class="rw"><code>TR-E</code><span class="rs">needs x &gt; 0 &amp;&amp; x &lt; 0</span><span class="tag bad" data-on="3" style="opacity:0;transition:opacity .4s" data-fade>Infeasible</span></div>
+  </div>
+  <div class="foot">Satisfied<span class="meter"><i data-on="1-3"></i><i data-on="1-3"></i><i data-on="1-3"></i><i data-on="2-3"></i><i></i></span><span class="roll"><b data-on="0">0 / 5</b><b data-on="1">3 / 5</b><b data-on="2">4 / 5</b><b data-on="3">4 / 5 · 1 infeasible</b></span></div>
+</div>
+<h3>Infeasible TRs cannot be satisfied</h3><ul><li>Unreachable statements (dead code)</li><li>Subpaths that need a contradiction (X &gt; 0 and X &lt; 0)</li></ul><h3>Facts</h3><ul><li>Most criteria have some infeasible TRs</li><li>Deciding whether all TRs are feasible is usually undecidable</li><li>Without sidetrips, structural criteria have more infeasible TRs</li><li>Always allowing sidetrips weakens the criteria</li></ul><h3>Best-effort touring</h3><ol><li>Satisfy as many TRs as possible without sidetrips</li><li>Allow sidetrips to try the unsatisfied ones</li></ol></div></details>
+
+<details class="card blue wide"><summary><div class="top"><span class="emoji">🧱</span><span class="num">10</span></div><div><h2>Control Flow Graphs</h2><div class="hint">Nodes = basic blocks · Edges = transfers of control</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" data-compact="560" role="img" aria-label="Animation: if, while, for and switch statements are each translated into a control flow graph, and one execution lights up its path">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Code → CFG</span><div class="seg"><span data-t="if" data-on="0-1">if</span><span data-t="wh" data-on="2-3">while</span><span data-t="fo" data-on="4-5">for</span><span data-t="sw" data-on="6-7">switch</span></div></div>
+  <div class="body stack">
+    <div class="cf fx" data-on="0-1"><pre>if (x &lt; y) {
+  y = 0;
+  x = x + 1;
+} else {
+  x = y;
+}</pre><svg class="gr" data-graph="gIf"></svg></div>
+    <div class="cf fx" data-on="2-3"><pre>x = 0;
+while (x &lt; y) {
+  y = f(x, y);
+  x = x + 1;
+}</pre><svg class="gr" data-graph="gWh"></svg></div>
+    <div class="cf fx" data-on="4-5"><pre>for (x = 0; x &lt; y; x++) {
+  y = f(x, y);
+}
+// x = 0 and x++ become
+// their own nodes</pre><svg class="gr" data-graph="gFor"></svg></div>
+    <div class="cf fx" data-on="6-7"><pre>read(c);
+switch (c) {
+  case 'N': y = 25; break;
+  case 'Y': y = 50; break;
+  default:  y = 0;  break;
+}
+print(y);</pre><svg class="gr" data-graph="gSw"></svg></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Two branches join at node 4</b><b data-on="1">x &lt; y: path [1, 2, 4]</b><b data-on="2">A loop needs an extra decision node</b><b data-on="3">Loop body, back to the test, exit</b><b data-on="4">Init and increment are separate nodes</b><b data-on="5">[1, 2, 3, 4, 2, 5]</b><b data-on="6">One edge per case</b><b data-on="7">c == 'Y': path [1, 3, 5]</b></span></div>
+</div>
+<div class="cols"><div><h3>What a CFG models</h3><ul><li>All executions of a method, via its control structures</li><li><b>Nodes:</b> statements or basic blocks</li><li><b>Edges:</b> transfers of control</li><li><b>Basic block:</b> statements with no branches: if the first runs, all run</li><li>May be annotated with branch predicates, defs and uses</li></ul></div><div><h3>Translation rules</h3><ul><li><b>if / if-else:</b> branches rejoin at a join node</li><li><b>if-return:</b> no edge from the return node onward; return nodes must be distinct</li><li><b>Loops</b> need extra (dummy) nodes that are not statements</li><li><b>for:</b> init and increment become their own nodes</li><li><b>do-while, break, continue:</b> edges jump to the loop exit or the loop test</li><li><b>switch:</b> one edge per case, all reach the next statement</li></ul></div></div></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">📊</span><span class="num">11</span></div><div><h2>Stats: EC, EPC &amp; PPC</h2><div class="hint">One CFG, three criteria</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: one test path through the computeStats graph covers every edge; edge-pair coverage needs three test paths and prime path coverage needs five">
+  <div class="bar"><div class="seg"><span data-t="ec" data-on="0-10">EC</span><span data-t="ep" data-on="11">EPC</span><span data-t="pp" data-on="12">PPC</span></div><span class="wt"></span><span class="muted">computeStats()</span></div>
+  <div class="body"><svg class="gr" data-graph="g11"></svg>
+    <div class="stack" style="margin-top:6px">
+      <div class="fx" data-on="0-10"><div class="hd2"><b>9 edge TRs</b><span class="tag good" data-on="10" style="opacity:0;transition:opacity .4s" data-fade>1 path covers all</span></div><div class="pr"><b>i</b><code>[1,2,3,4,3,5,6,7,6,8]</code></div></div>
+      <div class="fx" data-on="11"><div class="hd2"><b>12 edge-pair TRs</b><span class="tag">3 test paths</span></div><div class="pr"><b>i</b><code>[1,2,3,4,3,5,6,7,6,8]</code></div><div class="pr"><b>ii</b><code>[1,2,3,5,6,8]</code></div><div class="pr"><b>iii</b><code>[1,2,3,4,3,4,3,5,6,7,6,7,6,8]</code></div></div>
+      <div class="fx" data-on="12"><div class="hd2"><b>10 prime-path TRs</b><span class="tag">5 test paths</span></div><div class="pr"><b>i</b><code>[1,2,3,4,3,5,6,7,6,8]</code></div><div class="pr"><b>ii</b><code>[1,2,3,4,3,4,3,5,6,7,6,7,6,8]</code></div><div class="pr"><b>iii</b><code>[1,2,3,4,3,5,6,8]</code></div><div class="pr"><b>iv</b><code>[1,2,3,5,6,7,6,8]</code></div><div class="pr"><b>v</b><code>[1,2,3,5,6,8]</code></div></div>
+    </div></div>
+</div>
+<h3>The graph</h3><p><code>computeStats(int[] numbers)</code> has two <code>for</code> loops: one sums, one computes the variance. Nodes 3–4 and 6–7 are the loops.</p><h3>Edge coverage</h3><p>TR: [1,2] [2,3] [3,4] [3,5] [4,3] [5,6] [6,7] [6,8] [7,6] · one test path: [1,2,3,4,3,5,6,7,6,8]</p><h3>Edge-pair coverage</h3><p>12 TRs ([1,2,3] … [7,6,7]) · test paths i, ii, iii. Path i covers C and H only with sidetrips.</p><h3>Prime path coverage</h3><p>TR: [3,4,3] [4,3,4] [7,6,7] [7,6,8] [6,7,6] [1,2,3,4] [4,3,5,6,7] [4,3,5,6,8] [1,2,3,5,6,7] [1,2,3,5,6,8] · five test paths; some TRs are toured only with sidetrips.</p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🧪</span><span class="num">12</span></div><div><h2>Data Flow: Defs &amp; Uses</h2><div class="hint">DU pairs · Def-clear paths</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: the value of X defined at node 1 travels along def-clear paths to its uses at node 5 and node 6, forming two DU pairs">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Variable X</span><span class="tag"><span class="roll"><b data-on="0-2,4-6">def → use?</b><b data-on="3">DU pair (1, 5)</b><b data-on="7">DU pair (1, 6)</b></span></span></div>
+  <div class="body"><svg class="gr" data-graph="g12"></svg>
+    <div class="du"><span>def(1) = {X}</span><span class="hl" data-on="3">use(5) = {X}</span><span class="hl" data-on="7">use(6) = {X}</span><span>def(5) = def(6) = {Z}</span></div></div>
+  <div class="foot"><span class="roll"><b data-on="0">def: a value is stored</b><b data-on="1-2,5-6">No redefinition on the way</b><b data-on="3">use: the value is read</b><b data-on="4">Another def-clear path</b><b data-on="7">The def reaches both uses</b></span></div>
+  <span class="tok mv" data-at="0:n1 1:n2 2:n4 3:n5 4:n1 5:n3 6:n4 7:n6">X</span>
+</div>
+<h3>Goal</h3><p>Make sure values are computed and used correctly.</p><ul><li><b>Def:</b> a location where a variable’s value is stored into memory</li><li><b>Use:</b> a location where the value is accessed</li><li><b>def(n) / use(n):</b> variables defined / used at node or edge n</li><li><b>DU pair:</b> (li, lj) where v is defined at li and used at lj</li><li><b>Def-clear:</b> v gets no new value on the path from li to lj</li><li><b>Reach:</b> a def-clear path exists, so the def reaches the use</li><li><b>DU path:</b> a simple, def-clear subpath from a def of v to a use of v; du(ni, nj, v), du(ni, v)</li></ul><p>Not every DU pair matters: if X is redefined (e.g. <code>X = 20</code>) before reaching the use, that path is not def-clear.</p><h3>Defs and uses in source</h3><ul><li><b>Def:</b> left side of an assignment; a parameter the call changes; a formal parameter; a program input</li><li><b>Use:</b> right side of an assignment; a condition; an actual parameter; an output or return value</li><li>Def and use on the same node form a DU pair only if the def comes after the use and the node is in a loop</li></ul></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🎯</span><span class="num">13</span></div><div><h2>Data Flow Criteria</h2><div class="hint">All-defs · All-uses · All-du-paths</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" role="img" aria-label="Animation: for variable X, all-defs needs one path, all-uses needs two paths, and all-du-paths needs all four paths between the def and the uses">
+  <div class="bar"><div class="seg tight"><span data-t="ad" data-on="0">All-defs</span><span data-t="au" data-on="1">All-uses</span><span data-t="dp" data-on="2">All-du-paths</span></div><span class="wt"></span></div>
+  <div class="body"><svg class="gr" data-graph="g13"></svg>
+    <div class="stack" style="margin-top:6px">
+      <div class="fx" data-on="0"><div class="pr"><code>[1, 2, 4, 5]</code></div></div>
+      <div class="fx" data-on="1"><div class="pr"><code>[1, 2, 4, 5]</code></div><div class="pr"><code>[1, 2, 4, 6]</code></div></div>
+      <div class="fx" data-on="2"><div class="pr"><code>[1, 2, 4, 5] · [1, 3, 4, 5]</code></div><div class="pr"><code>[1, 2, 4, 6] · [1, 3, 4, 6]</code></div></div>
+    </div></div>
+  <div class="foot"><span class="roll"><b data-on="0">Every def reaches a use</b><b data-on="1">Every def reaches all its uses</b><b data-on="2">Every path from def to use</b></span><span class="tag" style="margin-left:auto"><span class="roll"><b data-on="0">1 path</b><b data-on="1">2 paths</b><b data-on="2">4 paths</b></span></span></div>
+</div>
+<h3>Touring DU paths</h3><p>p <b>du-tours</b> d for v if p tours d and the subpath taken is def-clear for v. Sidetrips can be used as before.</p><h3>Three criteria</h3><ul><li><b>All-defs (ADC):</b> for each du(n, v), TR has at least one path. <i>Every def reaches a use.</i></li><li><b>All-uses (AUC):</b> for each du(ni, nj, v), at least one path. <i>Every def reaches all possible uses.</i></li><li><b>All-du-paths (ADUPC):</b> for each du(ni, nj, v), every path. <i>All paths between defs and uses.</i></li></ul><h3>Example for X (def at 1, uses at 5 and 6)</h3><p>ADC: [1,2,4,5] · AUC: [1,2,4,5], [1,2,4,6] · ADUPC: [1,2,4,5], [1,3,4,5], [1,2,4,6], [1,3,4,6]</p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">💥</span><span class="num">14</span></div><div><h2>Stats: DU Paths Find a Fault</h2><div class="hint">38 DU paths · 12 unique · 1 bug</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" role="img" aria-label="Animation: computeStats has 38 DU paths but only 12 unique; two tests cover the loop paths, and the test needed to skip the loops, an empty array, crashes the method">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">computeStats · data flow</span></div>
+  <div class="body">
+    <div class="hd2"><span class="big"><span class="roll"><b data-on="0">38</b><b data-on="1-4">12</b></span></span><span class="muted"><span class="roll"><b data-on="0">DU paths</b><b data-on="1-4">unique DU paths</b></span></span></div>
+    <div class="brk fx" data-on="1-4"><span class="tag">4 skip a loop</span><span class="tag">6 need ≥ 1 iteration</span><span class="tag">2 need ≥ 2</span></div>
+    <div class="rw fx" data-on="2-4"><code>numbers = (44)</code><span class="tag good">+5 paths</span></div>
+    <div class="rw fx" data-on="3-4"><code>numbers = (2, 10, 15)</code><span class="tag good">+2 paths</span></div>
+    <div class="rw fx" data-on="4"><code>numbers = ( )</code><span class="tag bad">crash</span></div>
+    <div class="flt fx" data-on="4"><code>med = numbers[length / 2];</code><br>IndexOutOfBounds: a fault was found</div>
+  </div>
+</div>
+<h3>DU paths for Stats</h3><p>Build defs and uses tables per node and edge, list DU pairs per variable, then DU paths. <b>38</b> DU paths, only <b>12 unique</b>:</p><ul><li>4 expect a loop not to be entered</li><li>6 require at least one iteration</li><li>2 require at least two iterations</li></ul><h3>Tests</h3><ul><li><code>numbers = (44)</code> → [1,2,3,4,3,5,6,7,6,8] covers 5 one-iteration paths</li><li><code>numbers = (2, 10, 15)</code> covers [4,3,4] and [7,6,7]</li><li>Skipping the loops needs an array of length 0 … and the method fails with an index-out-of-bounds exception at <code>med = numbers[length / 2]</code>. <b>A fault was found.</b></li></ul></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🛠️</span><span class="num">15</span></div><div><h2>Graph Coverage in Practice</h2><div class="hint">coverage.py · JaCoCo · gcov</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s15" data-stage="s15" role="img" aria-label="Animation: a coverage report marks covered lines green and missed lines red; as tests are added, statement and branch coverage climb to 100 percent">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">coverage report · login.py</span><span class="btn" data-t="run">Run tests</span></div>
+  <div class="body">
+    <div class="src">
+      <div class="ln" data-on="1-3">def login(u, p):</div>
+      <div class="ln" data-on="1-3">  if not u or not p:</div>
+      <div class="ln" data-on="2-3" data-off="1">    return "error"</div>
+      <div class="ln" data-on="1-3">  if check(u, p):</div>
+      <div class="ln" data-on="1-3">    return "ok"</div>
+      <div class="ln" data-on="3" data-off="1-2">  return "denied"</div>
+    </div>
+    <div class="map"><span class="tag">Node → statement</span><span class="tag">Edge → branch</span><span class="tag"><span class="roll"><b data-on="0">0 tests</b><b data-on="1">+ valid login</b><b data-on="2">+ empty fields</b><b data-on="3">+ wrong password</b></span></span></div>
+  </div>
+  <div class="foot">Stmts <b><span class="roll"><b data-on="0">—</b><b data-on="1">67%</b><b data-on="2">83%</b><b data-on="3">100%</b></span></b> · Branches <b><span class="roll"><b data-on="0">—</b><b data-on="1">50%</b><b data-on="2">75%</b><b data-on="3">100%</b></span></b></div>
+</div>
+<h3>Theory → practice</h3><div class="cmp"><b>Node coverage</b><span>Statement coverage: each line executes</span><b>Edge coverage</b><span>Branch coverage: each if/else and loop path runs</span><b>Path coverage</b><span>Path coverage: all execution paths (rare in practice)</span><b>Data-flow coverage</b><span>Def-use coverage: track definitions and uses</span></div><h3>Modern reality</h3><p>Tools like <span class="pill">coverage.py</span><span class="pill">JaCoCo</span><span class="pill">gcov</span> rely on the same ideas, expressed in simpler, practical terms.</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🧮</span><span class="num">16</span></div><div><h2>Input Domains &amp; Partitions</h2><div class="hint">Disjoint · Complete</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s16" data-stage="s16" role="img" aria-label="Animation: the input domain of file order is split into ascending, descending and arbitrary blocks; a one-element file falls into all three, so the partition is redone with one property per characteristic">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Characteristic: order of file F</span></div>
+  <div class="body stack">
+    <div class="fx" data-on="0"><div class="muted">Domain D: every possible file</div><div class="whole">Infinite inputs<br>→ choose a finite set</div></div>
+    <div class="fx" data-on="1-2"><div class="muted">Blocks b1, b2, b3</div><div class="dom"><span class="blk" data-off="2">Ascending</span><span class="blk" data-off="2">Descending</span><span class="blk" data-off="2">Arbitrary</span></div><span class="file fx" data-on="2">F = [7]</span></div>
+    <div class="fx" data-on="3"><div class="muted">One property per characteristic</div>
+      <div class="tf" style="margin-top:6px"><span>Sorted ascending?</span><span class="blk">true</span><span class="blk">false</span></div>
+      <div class="tf"><span>Sorted descending?</span><span class="blk">true</span><span class="blk">false</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Partition into regions</b><b data-on="1">Blocks must not overlap</b><b data-on="2">Length 1: in all three blocks!</b><b data-on="3">Disjoint and complete</b></span></div>
+</div>
+<h3>Input domains</h3><ul><li>The input domain may be infinite; testing picks finite sets</li><li>Inputs: method parameters, data from files, global variables, user-level inputs</li><li>So: <b>partition into regions</b>, pick one value from each</li></ul><h3>Partitioning a domain D</h3><ul><li>A partition q defines blocks b1, b2, … bQ</li><li><b>Pairwise disjoint:</b> bi ∩ bj = Φ (no overlap)</li><li><b>Complete:</b> together the blocks cover D</li><li>If not, the partitions need more careful thought; review them like any design</li></ul><h3>Using partitions</h3><ol><li>Find characteristics in the inputs</li><li>Partition each characteristic</li><li>Choose values from each block: equivalence partitions (EP) or boundary value analysis (BVA)</li></ol><h3>Why ISP?</h3><ul><li>Applies at unit, integration and system level</li><li>Easy to apply without automation; easy to get more or fewer tests</li><li>No implementation knowledge needed, just the input space</li><li>Simple, effective and widely used in practice</li></ul></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🪜</span><span class="num">17</span></div><div><h2>Modeling the Input Domain</h2><div class="hint">Five steps · evaluateHealth(a, b, c)</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s17" data-stage="s17" role="img" aria-label="Animation: the five steps of input domain modeling are applied to evaluateHealth with three parameters, each partitioned into negative, zero and positive">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">evaluateHealth(a, b, c)</span></div>
+  <div class="body phs">
+    <div class="ph"><span class="dt"><i class="ck" data-on="1-5">✓</i></span><span class="pn hl" data-on="0">Testable function</span><span class="muted fx" data-on="0-5">evaluateHealth</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="2-5">✓</i></span><span class="pn hl" data-on="1">Parameters</span><span class="muted fx" data-on="1-5">a, b, c</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="3-5">✓</i></span><span class="pn hl" data-on="2">Model the domain</span><span class="muted fx" data-on="2-5">&lt;0 · =0 · &gt;0</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="4-5">✓</i></span><span class="pn hl" data-on="3">Choose combinations</span><span class="muted fx" data-on="3-5">a criterion</span></div>
+    <div class="ph"><span class="dt"><i class="ck" data-on="5">✓</i></span><span class="pn hl" data-on="4">Refine to inputs</span><span class="muted fx" data-on="4-5">(-1, 0, 1)</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Heart rate, blood pressure, O₂ Δ</b><b data-on="1">3 integer inputs</b><b data-on="2">3 blocks each: -1 · 0 · 1</b><b data-on="3">See card 18 for criteria</b><b data-on="4-5">Blocks become test values</b></span></div>
+</div>
+<h3>Five steps</h3><ol><li>Identify testable functions</li><li>Find all the parameters</li><li>Model the input domain (characteristics and blocks)</li><li>Apply a test criterion to choose combinations of values</li><li>Refine combinations of blocks into test inputs</li></ol><h3>Example: <code>evaluateHealth(a, b, c)</code></h3><p>Computes a status score from 3 metrics (e.g. heart rate Δ, blood pressure Δ, oxygen level Δ). Each integer parameter has 3 partitions:</p><ul><li><b>Negative (&lt; 0):</b> -1, below normal</li><li><b>Zero (= 0):</b> 0, normal / baseline</li><li><b>Positive (&gt; 0):</b> 1, above normal</li></ul><h3>Choosing partitions is easy to get wrong</h3><p>Each characteristic should address just one property (see card 16).</p></div></details>
+
+<details class="card gray wide"><summary><div class="top"><span class="emoji">🔢</span><span class="num">18</span></div><div><h2>ISP Combination Criteria</h2><div class="hint">All combinations · Each choice · Pair-wise · Base choice</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s18" data-stage="s18" data-compact="560" role="img" aria-label="Animation: of the 27 possible combinations of a, b and c, all combinations uses 27 tests, each choice 3, pair-wise 9 and base choice 7">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">evaluateHealth · (a, b, c) ∈ {-1, 0, 1}³</span><div class="seg tight"><span data-t="ac" data-on="0">All</span><span data-t="ec" data-on="1">Each</span><span data-t="pw" data-on="2">Pair-wise</span><span data-t="bc" data-on="3">Base</span></div></div>
+  <div class="body"><div class="cmb" data-combos></div></div>
+  <div class="foot"><span class="roll"><b data-on="0">All combinations: 3 × 3 × 3 = 27 tests</b><b data-on="1">Each choice: largest block count = 3 tests</b><b data-on="2">Pair-wise: ≥ 3 × 3 = 9 tests</b><b data-on="3">Base choice: 1 + 3 × (3 − 1) = 7 tests</b></span></div>
+</div>
+<div class="cols"><div><h3>All Combinations (ACoC)</h3><p>Every combination of blocks from all characteristics. Tests = ∏ (Bi). Here 27: often too many.</p><h3>Each Choice (EC)</h3><p>One value from each block of each characteristic in at least one test. Tests = max (Bi). Cheap but maybe ineffective.</p><h3>Pair-Wise (PW)</h3><p>Each block value combined with every block of every <b>other</b> characteristic. Tests ≥ product of the two largest. Here: (-1,-1,0) (-1,0,1) (-1,1,-1) (0,-1,1) (0,0,-1) (0,1,0) (1,-1,-1) (1,0,0) (1,1,1).</p></div><div><h3>t-Wise (TW)</h3><p>Combine values for each group of t characteristics. Tests ≥ (max Bi)<sup>t</sup>. Q-wise = all combinations. Expensive; benefits unclear.</p><h3>Base Choice (BC)</h3><p>Pick a base block per characteristic (domain knowledge) → a base test; then vary one characteristic at a time through its other blocks. Tests = 1 + ∑ (Bi − 1). Base (0,0,0), then (0,0,1) (0,0,-1) (0,1,0) (0,-1,0) (-1,0,0) (1,0,0).</p><h3>Base choice notes</h3><ul><li>The base test must be feasible (base choices compatible)</li><li>Base choices can be the most likely, simplest, smallest, or first in some order</li><li>A crucial design decision: document why it was chosen</li></ul></div></div></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Cards 01–15 build graph coverage from definitions to data flow; 16–18 cover input space partitioning. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+
+// Graphs: n = node positions, e = directed edges "a-b" (optional "~bend"), on = steps each part is lit
+// (keys: n<id> node, a-b edge, m<a-b> red dashed overlay, i<id> initial arrow, f<id> final ring).
+const DF={w:290,h:136,n:{1:[36,72],2:[100,38],3:[100,106],4:[164,72],5:[228,38],6:[228,106],7:[272,72]},e:['1-2','1-3','2-4','3-4','4-5','4-6','5-7','6-7'],init:['1'],fin:['7'],nl:{1:['X = 42',0,25],5:['Z = X-8',0,25],6:['Z = X*2',0,25]}};
+const G4={w:290,h:126,n:{1:[36,62],2:[82,104],3:[128,62],4:[188,22],5:[188,104],6:[258,104],7:[258,22]},e:['1-2','1-3','2-3','3-4','3-5','4-7','5-6','6-5','5-7'],init:['1'],fin:['7']};
+const GRAPHS={
+  g01:{w:280,h:110,n:{1:[60,55],2:[145,20],3:[145,90],4:[230,55]},e:['1-2','1-3','2-4','3-4'],init:['1'],fin:['4'],
+    on:{n1:'1-5',n2:'1-5',n3:'1-5',n4:'1-5',i1:'2-4',f4:'3-5','1-2':'4-5','1-3':'4-5','2-4':'4-5','3-4':'4-5'}},
+  g02:{w:280,h:120,n:{1:[40,60],2:[90,24],3:[90,96],4:[145,60],5:[198,24],6:[198,96],7:[250,60]},e:['1-2','1-3','2-4','3-4','4-5','4-6','5-7','6-7'],init:['1'],fin:['7'],
+    on:{n1:'1-4',n2:'1-2',n3:'3-4',n4:'1-4',n5:'1,3',n6:'2,4',n7:'1-4','1-2':'1-2','1-3':'3-4','2-4':'1-2','3-4':'3-4','4-5':'1,3','4-6':'2,4','5-7':'1,3','6-7':'2,4'}},
+  g03:{w:280,h:104,n:{1:[50,40],2:[140,16],3:[230,40]},e:['1-2','2-3','1-3~34'],init:['1'],fin:['3'],
+    on:{n1:'0-2',n2:'0-2',n3:'0-2','1-2':'1-2','2-3':'1-2','1-3':'1-2'}},
+  g04:{...G4,on:{n1:'0-3',n2:'0-3',n3:'0-3',n4:'0-3',n5:'0-3',n6:'0-3',n7:'0-3','1-2':'1-3','1-3':'1-3','2-3':'1-3','3-4':'1-3','3-5':'1-3','4-7':'1-3','5-6':'1-3','6-5':'1-3','5-7':'1-3','m5-6':'2-3','m6-5':'2-3'}},
+  g05:{w:250,h:120,n:{1:[40,60],2:[125,20],3:[125,100],4:[210,60]},e:['1-2','1-3','2-4','3-4','4-1'],
+    on:{n1:'2-3',n2:'2-3',n3:'3',n4:'2-3','1-2':'2','2-4':'2-3','4-1':'2-3','1-3':'3'}},
+  g07:{...G4,on:{n1:'0-5',n2:'0-5',n3:'0-5',n5:'0-5',n7:'0-5',n4:'5',n6:'1-5','1-2':'0-5','2-3':'0-5','3-5':'0-5','5-7':'0-5','5-6':'1-5','6-5':'1-5','1-3':'5','3-4':'5','4-7':'5','m5-6':'1-4','m6-5':'1-4'}},
+  g08:{w:280,h:100,n:{1:[40,72],2:[105,72],3:[180,72],4:[248,72],5:[142,22]},e:['1-2','2-3','3-4','2-5','5-2','5-3'],init:['1'],fin:['4'],
+    on:{n1:'0-2',n2:'0-2',n3:'0-2',n4:'0-2',n5:'1-2','1-2':'0-2','2-3':'0-1','3-4':'0-2','2-5':'1-2','5-2':'1','5-3':'2','m2-3':'2'}},
+  gIf:{w:260,h:120,n:{1:[40,60],2:[130,26],3:[130,94],4:[220,60]},e:['1-2','1-3','2-4','3-4'],el:{'1-2':['x<y',-14,-8],'1-3':['x>=y',-16,14]},nl:{2:['y=0; x=x+1',0,-17],3:['x=y',0,25]},
+    on:{n1:'1',n2:'1',n4:'1','1-2':'1','2-4':'1'}},
+  gWh:{w:260,h:124,n:{1:[34,62],2:[110,62],3:[200,26],4:[200,100]},e:['1-2','2-3','3-2','2-4'],el:{'2-3':['x<y',-18,-6],'2-4':['x>=y',-18,12]},nl:{1:['x = 0',0,25],3:['y=f(x,y); x++',0,-17]},
+    on:{n1:'3',n2:'3',n3:'3',n4:'3','1-2':'3','2-3':'3','3-2':'3','2-4':'3'}},
+  gFor:{w:260,h:124,n:{1:[34,62],2:[100,62],3:[170,24],4:[236,62],5:[170,102]},e:['1-2','2-3','3-4','4-2','2-5'],el:{'2-3':['x<y',-16,-4],'2-5':['x>=y',-18,10]},nl:{1:['x = 0',0,-17],3:['y=f(x,y)',0,-16],4:['x++',0,24]},
+    on:{n1:'5',n2:'5',n3:'5',n4:'5',n5:'5','1-2':'5','2-3':'5','3-4':'5','4-2':'5','2-5':'5'}},
+  gSw:{w:260,h:126,n:{1:[38,64],2:[140,24],3:[140,64],4:[140,104],5:[230,64]},e:['1-2','1-3','1-4','2-5','3-5','4-5'],el:{'1-2':["'N'",-10,-8],'1-3':["'Y'",-6,-6],'1-4':['default',-14,12]},nl:{1:['read(c)',0,25],2:['y=25',0,-16],3:['y=50',0,-16],4:['y=0',0,24],5:['print',0,25]},
+    on:{n1:'7',n3:'7',n5:'7','1-3':'7','3-5':'7'}},
+  g11:{w:280,h:96,n:{1:[36,66],2:[78,66],3:[122,66],4:[122,22],5:[166,66],6:[210,66],7:[210,22],8:[258,66]},e:['1-2','2-3','3-4','4-3','3-5','5-6','6-7','7-6','6-8'],init:['1'],fin:['8'],
+    on:{n1:'1-12',n2:'1-12',n3:'2-12',n4:'3-12',n5:'5-12',n6:'6-12',n7:'7-12',n8:'9-12','1-2':'1-12','2-3':'2-12','3-4':'3-12','4-3':'4-12','3-5':'5-12','5-6':'6-12','6-7':'7-12','7-6':'8-12','6-8':'9-12'}},
+  g12:{...DF,slots:true,on:{n1:'0-7',n5:'3',n6:'7','1-2':'1-3','2-4':'2-3','4-5':'3','1-3':'5-7','3-4':'6-7','4-6':'7'}},
+  g13:{...DF,on:{n1:'0-2',n5:'0-2',n6:'1-2','1-2':'0-2','2-4':'0-2','4-5':'0-2','4-6':'1-2','1-3':'2','3-4':'2'}}
+};
+document.querySelectorAll('svg[data-graph]').forEach(svg=>{
+  const g=GRAPHS[svg.dataset.graph],ns='http://www.w3.org/2000/svg',R=11,on=g.on||{},f=v=>v.toFixed(1);
+  svg.setAttribute('viewBox','0 0 '+g.w+' '+g.h);svg.setAttribute('aria-hidden','true');
+  const add=(tag,a,key,txt)=>{const el=document.createElementNS(ns,tag);for(const k in a)el.setAttribute(k,a[k]);
+    if(key!=null){el.classList.add('k');if(on[key]!=null)el.dataset.on=on[key]}if(txt!=null)el.textContent=txt;svg.appendChild(el);return el};
+  const E=g.e.map(s=>{const[ab,bend]=s.split('~'),[a,b]=ab.split('-');return{a,b,k:ab,bend:bend==null?null:+bend}});
+  const geo=x=>{
+    const[x1,y1]=g.n[x.a],[x2,y2]=g.n[x.b],L=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/L,ny=(x2-x1)/L;
+    const bend=x.bend!=null?x.bend:(E.some(y=>y.a===x.b&&y.b===x.a)?13:0);
+    const cx=(x1+x2)/2+nx*bend,cy=(y1+y2)/2+ny*bend,d1=Math.hypot(cx-x1,cy-y1),d2=Math.hypot(cx-x2,cy-y2);
+    const sx=x1+(cx-x1)/d1*R,sy=y1+(cy-y1)/d1*R,ex=x2+(cx-x2)/d2*(R+1.5),ey=y2+(cy-y2)/d2*(R+1.5),ux=(x2-cx)/d2,uy=(y2-cy)/d2;
+    const bx=ex-ux*7,by=ey-uy*7;
+    return{d:'M'+f(sx)+' '+f(sy)+' Q'+f(cx)+' '+f(cy)+' '+f(ex)+' '+f(ey),
+      head:f(ex+ux*1.5)+','+f(ey+uy*1.5)+' '+f(bx-uy*3.6)+','+f(by+ux*3.6)+' '+f(bx+uy*3.6)+','+f(by-ux*3.6),
+      mx:.25*sx+.5*cx+.25*ex,my:.25*sy+.5*cy+.25*ey}};
+  E.forEach(x=>{const q=geo(x);add('path',{class:'e',d:q.d},x.k);add('polygon',{class:'ah',points:q.head},x.k)});
+  E.forEach(x=>{if(on['m'+x.k]!=null)add('path',{class:'miss',d:geo(x).d},'m'+x.k)});
+  Object.entries(g.el||{}).forEach(([k,[t,dx,dy]])=>{const q=geo(E.find(x=>x.k===k));add('text',{class:'el',x:f(q.mx+dx),y:f(q.my+dy)},null,t)});
+  (g.init||[]).forEach(id=>{const[x,y]=g.n[id];add('path',{class:'ini',d:'M'+(x-R-18)+' '+y+' L'+(x-R-6)+' '+y},on['i'+id]!=null?'i'+id:null);
+    add('polygon',{class:'ini-h',points:(x-R-1)+','+y+' '+(x-R-7)+','+(y-3.5)+' '+(x-R-7)+','+(y+3.5)},on['i'+id]!=null?'i'+id:null)});
+  (g.fin||[]).forEach(id=>{const[x,y]=g.n[id];add('circle',{class:'fin',cx:x,cy:y,r:R+3.5},on['f'+id]!=null?'f'+id:null)});
+  Object.entries(g.n).forEach(([id,[x,y]])=>{add('circle',{class:'nd',cx:x,cy:y,r:R},'n'+id);add('text',{class:'nt',x,y},'n'+id,id);
+    if(g.slots)add('circle',{cx:x,cy:y-22,r:8,fill:'none','data-slot':'n'+id})});
+  Object.entries(g.nl||{}).forEach(([id,[t,dx,dy]])=>{const[x,y]=g.n[id];add('text',{class:'nl',x:x+dx,y:y+dy},null,t)});
+  svg.querySelectorAll('.k:not([data-on])').forEach(el=>{if(!el.matches('.fin,.ini,.ini-h'))el.classList.remove('k')});
+});
+
+// ISP combinations (card 18): all 27 (a,b,c) tuples, lit per criterion.
+document.querySelectorAll('[data-combos]').forEach(box=>{
+  const EC=['-1,-1,-1','0,0,0','1,1,1'];
+  const PW=['-1,-1,0','-1,0,1','-1,1,-1','0,-1,1','0,0,-1','0,1,0','1,-1,-1','1,0,0','1,1,1'];
+  const BC=['0,0,0','0,0,1','0,0,-1','0,1,0','0,-1,0','-1,0,0','1,0,0'];
+  [-1,0,1].forEach(a=>[-1,0,1].forEach(b=>[-1,0,1].forEach(c=>{
+    const t=[a,b,c].join(','),s=['0'];if(EC.includes(t))s.push('1');if(PW.includes(t))s.push('2');if(BC.includes(t))s.push('3');
+    const el=document.createElement('span');el.className='cc hl'+(t==='0,0,0'?' base':'');el.dataset.on=s.join(',');el.textContent=t;box.appendChild(el);
+  })));
+});
+
+// Stage engine (same as Lectures 1, 2 and 5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'drag',target,n] · [ms,'rest'].
+const tabs=(ts,gap=2900)=>{const b=[];ts.forEach(([t,n],i)=>{const at=1600+i*gap;b.push([at,'move',t],[at+800,'click',t,n])});b.push([1600+ts.length*gap-gap+1300,'rest']);return b};
+const SCENES={
+  s01:{poster:4,loop:9600,beats:[[0,'step',0],[1000,'step',1],[2200,'step',2],[3400,'step',3],[4600,'step',4],[6600,'step',5]]},
+  s02:{poster:1,loop:8000,beats:[[0,'step',0],[900,'step',1],[2600,'step',2],[4300,'step',3],[6000,'step',4]]},
+  s03:{poster:1,loop:11000,beats:[...tabs([['ec',1],['ep',2]]),[8200,'move','nc'],[9000,'click','nc',0],[9500,'rest']]},
+  s04:{poster:2,loop:14400,beats:[...tabs([['ec',1],['ep',2],['cp',3]]),[12000,'move','nc'],[12800,'click','nc',0],[13300,'rest']]},
+  s05:{poster:1,loop:10200,beats:[[0,'step',0],[2200,'step',1],[4800,'step',2],[6800,'step',3]]},
+  s06:{poster:5,loop:10400,beats:[[0,'step',0],[1100,'step',1],[2200,'step',2],[3300,'step',3],[4400,'step',4],[6000,'step',5]]},
+  s07:{poster:5,loop:12400,beats:[[0,'step',0],[900,'step',1],[1800,'step',2],[2700,'step',3],[3800,'step',4],[5600,'move','pp'],[6400,'click','pp',5],[6900,'rest'],[10400,'move','cp'],[11200,'click','cp',0],[11700,'rest']]},
+  s08:{poster:2,loop:11000,beats:[...tabs([['sd',1],['dt',2]]),[8200,'move','tr'],[9000,'click','tr',0],[9500,'rest']]},
+  s09:{poster:3,loop:9200,beats:[[0,'step',0],[1000,'step',1],[3200,'step',2],[5000,'step',3]]},
+  s10:{poster:1,loop:14400,beats:[[0,'step',0],[1000,'step',1],[2800,'move','wh'],[3600,'click','wh',2],[4500,'step',3],[6200,'move','fo'],[7000,'click','fo',4],[7900,'step',5],[9600,'move','sw'],[10400,'click','sw',6],[11300,'step',7],[11800,'rest']]},
+  s11:{poster:10,loop:14000,beats:[[0,'step',0],[600,'step',1],[1000,'step',2],[1400,'step',3],[1800,'step',4],[2200,'step',5],[2600,'step',6],[3000,'step',7],[3400,'step',8],[3800,'step',9],[4600,'step',10],[6600,'move','ep'],[7400,'click','ep',11],[9800,'move','pp'],[10600,'click','pp',12],[11100,'rest']]},
+  s12:{poster:3,loop:10600,beats:[[0,'step',0],[900,'step',1],[1800,'step',2],[2700,'step',3],[4700,'step',4],[5600,'step',5],[6500,'step',6],[7400,'step',7]]},
+  s13:{poster:2,loop:11000,beats:[...tabs([['au',1],['dp',2]]),[8200,'move','ad'],[9000,'click','ad',0],[9500,'rest']]},
+  s14:{poster:4,loop:10600,beats:[[0,'step',0],[1300,'step',1],[2900,'step',2],[4300,'step',3],[5900,'step',4]]},
+  s15:{poster:3,loop:9400,beats:[[0,'step',0],[900,'move','run'],[1700,'click','run',1],[2200,'rest'],[3800,'step',2],[5600,'step',3]]},
+  s16:{poster:2,loop:9200,beats:[[0,'step',0],[1200,'step',1],[2700,'step',2],[5400,'step',3]]},
+  s17:{poster:5,loop:8800,beats:[[0,'step',0],[1100,'step',1],[2200,'step',2],[3300,'step',3],[4400,'step',4],[5500,'step',5]]},
+  s18:{poster:2,loop:14400,beats:[...tabs([['ec',1],['pw',2],['bc',3]]),[12000,'move','ac'],[12800,'click','ac',0],[13300,'rest']]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)},
+    drag:b=>{cur.classList.add('down');set(b[3]);at(on(b[2]));setTimeout(()=>cur.classList.remove('down'),1000)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>
