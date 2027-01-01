@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG for Software Testing — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.wide{grid-column:span 2}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}.wide{grid-column:span 1}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--edge)}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage code,.stage pre{font:11px/1.45 ui-monospace,Consolas,monospace}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .stack{display:grid}.stage .stack>*{grid-area:1/1;min-width:0}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .grow{transform:scaleX(0);transform-origin:left}.stage .grow.on{transform:none;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .tb{display:block;height:7px;border-radius:4px;background:#eef1f4;overflow:hidden}.stage .tb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.stage .spn{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #d5dce2;border-top-color:var(--accent);animation:spin .8s linear infinite;vertical-align:-2px;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform 1s cubic-bezier(.45,0,.1,1),opacity .4s}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:6px}.stage .rw:last-child{margin-bottom:0}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+.stage .box{padding:9px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#fbfcfd}
+.stage .box .tag{margin-top:7px}
+
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.stage{container-type:inline-size}
+.stage .ck.x{background:#c9787f}
+.stage .fl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.stage .fl+.fl,.stage .fl+.stack,.stage .stack+.fl{margin-top:9px}
+.stage .nd{padding:5px 9px;border:1px solid #e3e8ec;border-radius:7px;background:#fff;font-weight:600;text-align:center}.stage .nd .rs{font-weight:400}
+.stage .ar{font-style:normal;color:#a9b4bf;flex:none}.stage .dn{text-align:center;color:#a9b4bf;font-size:11px;margin:4px 0}
+.stage .bd{transition:background .3s,border-color .3s,color .3s}.stage .bd.on{background:#fae9e9;border-color:#e5c0c2;color:#9c4d54}
+.stage .gd{transition:background .3s,border-color .3s,color .3s}.stage .gd.on{background:#e8f4e9;border-color:#bfddc4;color:#39744c}
+.stage .dim{transition:opacity .4s}.stage .dim.on{opacity:.3}
+.stage .cl{font:11px/1.5 ui-monospace,Consolas,monospace;padding:1px 6px;border:1px solid transparent;border-radius:5px;color:#435367;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage .cb{padding:7px 6px;border:1px solid #e3e8ec;border-radius:8px;background:#f7f9fa}
+.stage .g2,.stage .g3,.stage .g4{display:grid;gap:8px;align-items:start}.stage .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.stage .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.stage .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .mt{margin-top:9px}.stage .rw .push{margin-left:auto;flex:none}.stage .rw>div{min-width:0}
+.stage .br{display:grid;grid-template-columns:minmax(0,92px) 1fr 42px;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;border:1px solid transparent}
+.stage svg.ch{display:block;width:100%;height:auto}.stage svg.ch text{font:600 11px Inter,ui-sans-serif,system-ui,sans-serif;fill:#566577}
+.stage .dr{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.45,0,.1,1)}.stage .dr.on{stroke-dashoffset:0}
+.stage .fo{opacity:0;transition:opacity .5s}.stage .fo.on{opacity:1}
+@container (max-width:430px){.stage .tag{white-space:normal}.stage .g3,.stage .g4{grid-template-columns:1fr}.stage .g4.keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.content .stage code{background:none;padding:0}
+.content ol{margin:0;padding-left:20px;color:#435367;font-size:13px}
+.content code{font:12px ui-monospace,Consolas,monospace;background:#ffffffbd;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.content pre{font:11.5px/1.5 ui-monospace,Consolas,monospace;background:#ffffffbd;border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre;overflow-x:auto;color:#435367}
+.content .tw{overflow-x:auto;margin:6px 0}.content table{border-collapse:collapse;width:100%;font-size:12.5px;color:#435367}.content th{color:var(--accent);text-align:left;font-weight:700}.content th,.content td{border-bottom:1px solid var(--edge);padding:5px 8px 5px 0;vertical-align:top}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+/* sticky header: full-width paper background, compacts once the page scrolls */
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);transition:padding .2s}
+header h1{transition:font-size .2s}
+main{margin-top:var(--hh,106px)}header.measure,header.measure h1{transition:none}
+header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(--paper),0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -1px)}
+header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
+@media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
+@media print{main{margin-top:0}header{position:static;box-shadow:none;clip-path:none}}
+/* expanded card: full width, animation on the left (pinned while reading), notes on the right */
+.card{overflow:clip;scroll-margin-top:72px}
+.card[open]{grid-column:1/-1}
+.card[open] .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.card[open] .content>*{grid-column:2}
+.card[open] .content>.stage{grid-column:1;grid-row:1/span 60;position:sticky;top:72px;margin:0}
+.card[open] .content>.stage+*{margin-top:0}
+.card[open] .stage svg{max-height:300px}
+@media(min-width:1200px){.card[open] .content{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
+@media(max-width:760px){.card[open] .content{display:block}.card[open] .content>.stage{position:relative;top:auto;margin:2px 0 14px}}
+@media print{.card[open]{grid-column:auto}.card[open] .content{display:block}}
+</style>
+</head>
+<body>
+<header><div><h1>RAG for Software Testing</h1><div class="sub">Lecture 07 · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ Retrieval-Augmented Generation</strong><span>From naive RAG to advanced and agentic RAG</span></div>
+<section class="board">
+
+<details class="card blue"><summary><div class="top"><span class="emoji">📚</span><span class="num">01</span></div><div><h2>Why RAG?</h2><div class="hint">Prompting alone fails on real projects</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: with too little context the model hallucinates, with too much it gets distracted, and with RAG only the relevant chunk is added">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Context balance</span><div class="seg"><span data-t="a" data-on="0">Too little</span><span data-t="b" data-on="1">Too much</span><span data-t="c" data-on="2">RAG</span></div></div>
+  <div class="body">
+<div class="box"><div class="muted">Prompt: “Test the refund rules”</div><div class="fl mt" style="min-height:30px"><span class="nd fx" data-on="1">Wiki</span><span class="nd fx" data-on="1">All bugs</span><span class="nd fx gd" data-on="1-2">SRS 4.2 Refunds</span><span class="nd fx" data-on="1">Codebase</span><span class="nd fx" data-on="1">API docs</span></div></div><div class="dn">↓ LLM</div>
+<div class="stack"><div class="fx box" data-on="0"><div class="rt">“Refunds take 14 days” (invented)</div><span class="tag bad">Hallucination</span></div><div class="fx box" data-on="1"><div class="rt">A watered-down, generic answer</div><span class="tag bad">Lower accuracy, more tokens</span></div><div class="fx box" data-on="2"><div class="rt">Tests based on the real rule in SRS 4.2</div><span class="tag good">Grounded</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Missing project details</b><b data-on="1">Irrelevant noise</b><b data-on="2">Only what this query needs</b></span></div>
+</div>
+<h3>Why prompting alone fails</h3><ul><li><b>Missing private knowledge:</b> the LLM doesn’t know your SRS, bug history or custom API schemas</li><li><b>Context window limits:</b> whole codebases or long specs exceed the limit and raise token cost</li><li><b>Lost in the middle:</b> important information is overlooked when there is too much context</li></ul><h3>Would a larger context window solve it?</h3><p>Not by itself. More context doesn’t always mean better results; we need balance.</p><div class="tw"><table><tr><th>Context</th><th>Problem</th><th>Risk</th></tr><tr><td>Too little</td><td>Missing requirements and details</td><td>Hallucinations</td></tr><tr><td>Too much</td><td>Irrelevant information</td><td>Watered-down response, lower accuracy</td></tr></table></div><h3>The solution: RAG</h3><p>Retrieve <b>only the relevant</b> project information for each query and add it to the prompt.</p></div></details>
+
+<details class="card purple wide"><summary><div class="top"><span class="emoji">🏗️</span><span class="num">02</span></div><div><h2>Naive RAG: 3-Phase Pipeline</h2><div class="hint">Indexing → Retrieval → Generation</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: documents are chunked, embedded and stored offline; then a query is embedded, the closest chunks are fetched, and the LLM answers from them">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">RAG pipeline</span></div>
+  <div class="body">
+<div class="muted">1 · Indexing (offline)</div><div class="fl" style="margin-top:4px"><span class="nd hl" data-on="0">Docs</span><i class="ar">→</i><span class="nd hl" data-on="1">Chunks</span><i class="ar">→</i><span class="nd hl" data-on="2">Embedding model</span><i class="ar">→</i><span class="nd hl" data-on="3,5">Vector store</span></div>
+<div class="muted mt">2 · Retrieval (online)</div><div class="fl" style="margin-top:4px"><span class="nd hl" data-on="4">Query</span><i class="ar">→</i><span class="nd hl" data-on="4">Embed</span><i class="ar">→</i><span class="nd hl" data-on="5">Top-k closest chunks</span></div>
+<div class="muted mt">3 · Generation</div><div class="fl" style="margin-top:4px"><span class="nd hl" data-on="6">Query + top-k</span><i class="ar">→</i><span class="nd hl" data-on="6">LLM</span><i class="ar">→</i><span class="nd gd" data-on="7">Grounded answer</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Parse the testing docs</b><b data-on="1">Split with overlap</b><b data-on="2">Text → vectors</b><b data-on="3">Store chunks + embeddings</b><b data-on="4">Same embedding model for the query</b><b data-on="5">Cosine similarity or dot product</b><b data-on="6">Augmented prompt</b><b data-on="7">Answer from the evidence</b></span></div>
+</div>
+<h3>1 · Indexing (offline)</h3><ul><li>Parse raw testing docs and split them into <b>chunks with overlap</b> (e.g. 200–1,000 tokens, 10–20% overlap)</li><li>Convert chunks to vectors with an <b>embedding model</b></li><li>Store chunks + embeddings in a <b>vector store</b> (e.g. FAISS, Pinecone)</li></ul><h3>2 · Retrieval (online)</h3><ul><li>Encode the tester’s query into a vector</li><li>Fetch the <b>top-k</b> closest chunks by cosine similarity or dot product</li></ul><h3>3 · Generation (augmented prompt)</h3><ul><li>Combine <b>query + top-k chunks</b> into one prompt</li><li>The LLM answers strictly from the retrieved evidence</li></ul></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">✂️</span><span class="num">03</span></div><div><h2>Fixed-Size Chunking</h2><div class="hint">Size · Overlap · Trade-off</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: a test case is cut between its step and its expected result; adding overlap repeats the boundary line in both chunks">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">TC-101 · chunks</span><span class="btn" data-t="ov">Add overlap</span></div>
+  <div class="body">
+<div class="g2"><div class="cb"><div class="muted">Chunk 1</div><div class="cl">TC-101: valid login</div><div class="cl">Precondition: active user</div><div class="cl">Step 1: enter credentials</div><div class="cl hl" data-on="1-2">Step 2: click Login</div></div>
+<div class="cb"><div class="muted">Chunk 2</div><div class="cl hl fx" data-on="1-2">Step 2: click Login</div><div class="cl bd" data-on="0">Expected: dashboard opens</div><div class="cl">TC-102: wrong password</div></div></div>
+<div class="stack mt"><div class="fx" data-on="0"><span class="tag bad">Expected result of which step?</span></div><div class="fx" data-on="1-2"><span class="tag good">Overlap keeps the step with its result</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Cut mid-thought at the boundary</b><b data-on="1">10–20% repeated between chunks</b><b data-on="2">Steps stay connected to results</b></span></div>
+</div>
+<h3>How it works</h3><ul><li>Split documents into uniform segments by token or character count: typically 200–1,000 tokens, or 100–500 for granular search</li><li>Add <b>10–20% overlap</b> so sentences and rules aren’t cut mid-thought</li></ul><h3>The chunk size trade-off</h3><div class="tw"><table><tr><th>Size</th><th>Problem</th></tr><tr><td><b>Too small</b></td><td>Lacks surrounding context, e.g. a step without its precondition</td></tr><tr><td><b>Too large</b></td><td>One vector averages too many topics, which dilutes retrieval accuracy</td></tr></table></div><h3>Fast and simple, but context-blind</h3><ul><li><b>Orphaned test steps:</b> splits between preconditions and expected result</li><li><b>Lost subjects:</b> “It must return HTTP 403 when expired”. What is “it”?</li><li><b>Broken tables &amp; JSON:</b> payload schemas are sliced down the middle</li></ul><h3>When to use it</h3><p>Quick prototypes, uniform log streams, or unstructured text with no clear hierarchy.</p></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🧲</span><span class="num">04</span></div><div><h2>Embeddings &amp; Dense Retrieval</h2><div class="hint">Meaning as distance</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: three phrases are placed in space; login failure and authentication error land close together, payment timeout lands far away">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Embedding space (2D)</span></div>
+  <div class="body">
+<svg class="ch" viewBox="0 0 520 190"><rect x="1" y="1" width="518" height="188" rx="10" fill="#f7f9fa" stroke="#e3e8ec"/><ellipse class="fo" data-on="3-4" cx="170" cy="70" rx="135" ry="52" style="fill:var(--bg);stroke:var(--accent);stroke-dasharray:4 4"/><path class="dr" data-on="4" pathLength="1" d="M225 92L372 142" stroke="#c9787f"/>
+<g class="fo" data-on="0-4"><circle cx="120" cy="62" r="6" fill="var(--accent)"/><text x="120" y="48" text-anchor="middle">Login failure</text></g><g class="fo" data-on="1-4"><circle cx="212" cy="84" r="6" fill="var(--accent)"/><text x="200" y="92" text-anchor="end">Authentication error</text></g><g class="fo" data-on="2-4"><circle cx="384" cy="146" r="6" fill="#9c4d54"/><text x="384" y="168" text-anchor="middle">Payment timeout</text></g></svg>
+<div class="stack mt"><div class="fx" data-on="0-2"><span class="tag">Each phrase becomes a vector</span></div><div class="fx" data-on="3"><span class="tag good">Zero shared words, same meaning</span></div><div class="fx" data-on="4"><span class="tag bad">Far apart: different meaning</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-2">Embedding model → vector</b><b data-on="3">Close = similar</b><b data-on="4">Far = unrelated</b></span></div>
+</div>
+<h3>What is an embedding?</h3><p>A <b>fixed-dimension numerical vector</b> from an embedding model that represents the semantic meaning of text, code or images.</p><ul><li>Semantic similarity = geometric closeness</li><li><code>login fails with expired session</code> can match <code>HTTP 401 on invalid JWT</code> with no shared keywords</li></ul><pre>Cosine(A, B) = (A · B) / (‖A‖ ‖B‖)</pre><p>It equals the dot product when the vectors are L2-normalized.</p><h3>Evolution of granularity</h3><div class="tw"><table><tr><th>Level</th><th>Models</th><th>Idea</th></tr><tr><td>Static word</td><td>word2vec, GloVe</td><td>One vector per word; ignores context</td></tr><tr><td>Contextual token</td><td>BERT, RoBERTa</td><td>One vector per token in context</td></tr><tr><td><b>Passage / chunk</b></td><td>Sentence-BERT, DPR, E5, BGE</td><td>One vector per chunk, <b>the standard for RAG</b></td></tr><tr><td>Multimodal &amp; graph</td><td>CLIP, node2vec / GNNs</td><td>Screenshots + text, or dependency graphs</td></tr></table></div><h3>Dense Passage Retrieval (DPR)</h3><p>A <b>bi-encoder</b>: one encoder for the query, another (or shared) encoder for the passages, scored by dot product or cosine similarity. Typical size: 384 or 768 dimensions.</p></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">💥</span><span class="num">05</span></div><div><h2>Why Naive RAG Breaks</h2><div class="hint">Four gaps → Advanced RAG</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: four failures of naive RAG are shown one by one, each with the stage of advanced RAG that fixes it">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Failed retrieval</span></div>
+  <div class="body">
+<div class="rw bd" data-on="0"><div><div class="rt">“test login” vs “OAuth2 PKCE policy”</div><div class="rs">Vague or mismatched query</div></div><span class="push"><span class="tag good fx" data-on="0-4">Pre-retrieval</span></span></div>
+<div class="rw bd" data-on="1"><div><div class="rt">TC_1045, HTTP 504</div><div class="rs">Exact IDs get blurred</div></div><span class="push"><span class="tag good fx" data-on="1-4">Retrieval</span></span></div>
+<div class="rw bd" data-on="2"><div><div class="rt">Critical rule ranked #14</div><div class="rs">Poor top-k order</div></div><span class="push"><span class="tag good fx" data-on="2-4">Post-retrieval</span></span></div>
+<div class="rw bd" data-on="3"><div><div class="rt">SRS table cut in half</div><div class="rs">Broken context boundaries</div></div><span class="push"><span class="tag good fx" data-on="3-4">Chunking</span></span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Gap 1 · Query</b><b data-on="1">Gap 2 · Retrieval</b><b data-on="2">Gap 3 · Ordering</b><b data-on="3">Gap 4 · Chunking</b><b data-on="4">Advanced RAG fixes each one</b></span></div>
+</div>
+<div class="tw"><table><tr><th>Gap</th><th>What goes wrong</th><th>Fixed by</th></tr><tr><td><b>Pre-retrieval</b></td><td>Tester asks “test login” while the SRS says “OAuth2 PKCE token expiration policy”</td><td>Query transformation</td></tr><tr><td><b>Retrieval</b></td><td>Dense embeddings blur exact tokens: <code>NullPointerException</code>, <code>HTTP 504</code>, <code>TC_1045</code></td><td>Hybrid search</td></tr><tr><td><b>Post-retrieval</b></td><td>Tangential chunks rank #1, the critical edge case drops to #14</td><td>Reranking, reordering, compression</td></tr><tr><td><b>Chunking</b></td><td>Preconditions separated from expected results, tables cut in half</td><td>Better chunking strategies</td></tr></table></div><h3>Naive vs. Advanced RAG</h3><ul><li><b>Naive:</b> indexing → retrieval → prompt + LLM → output</li><li><b>Advanced:</b> better chunking, plus a <b>pre-retrieval</b> step before and a <b>post-retrieval</b> step after retrieval</li></ul><p>In both, the LLM stays frozen: only its context changes.</p></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🔀</span><span class="num">06</span></div><div><h2>Semantic Chunking</h2><div class="hint">Split where the topic changes</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: sentences are compared with their neighbours; where the similarity drops sharply a chunk boundary is inserted">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">SRS · sentences</span></div>
+  <div class="body">
+<div class="br"><span>S1 → S2</span><span class="tb"><i class="grow" data-on="1-3" style="width:91%"></i></span><span class="muted">0.91</span></div><div class="br"><span>S2 → S3</span><span class="tb"><i class="grow" data-on="1-3" style="width:88%"></i></span><span class="muted">0.88</span></div><div class="br bd" data-on="2-3"><span>S3 → S4</span><span class="tb"><i class="grow" data-on="1-3" style="width:31%"></i></span><span class="muted">0.31</span></div><div class="br"><span>S4 → S5</span><span class="tb"><i class="grow" data-on="1-3" style="width:86%"></i></span><span class="muted">0.86</span></div>
+<div class="g2 mt"><div class="fx box gd" data-on="3"><div class="rt">Password Reset Flow</div><div class="rs">S1–S3</div></div><div class="fx box gd" data-on="3"><div class="rt">Two-Factor Auth</div><div class="rs">S4–S5</div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Embed each sentence</b><b data-on="1">Compare neighbours</b><b data-on="2">Sharp drop = breakpoint</b><b data-on="3">One topic per chunk</b></span></div>
+</div>
+<h3>How it works</h3><ol><li>Split the document into sentences</li><li>Embed each sentence (or a sliding 3-sentence window)</li><li>Measure the cosine distance between adjacent sentences</li><li>Insert a boundary where similarity drops sharply (a <b>semantic breakpoint</b>)</li></ol><h3>Why it helps in QA</h3><p>A whole requirement, such as “Password Reset Flow”, stays in one chunk even if it takes 12 sentences. A new chunk starts when the SRS moves to “Two-Factor Authentication”.</p><h3>Limit</h3><p>Each chunk is still embedded <b>in isolation</b>, so it loses global context like the document title or the API version on page 1.</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">⏳</span><span class="num">07</span></div><div><h2>Late Chunking</h2><div class="hint">Embed first, chunk second</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: splitting first loses the module name from page one; embedding the whole document first keeps it inside the vector of the chunk on page seven">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">10-page SRS</span><div class="seg"><span data-t="a" data-on="0-1">Traditional</span><span data-t="b" data-on="2-3">Late</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx fl" data-on="0-1"><span class="nd">Document</span><i class="ar">→</i><span class="nd hl" data-on="0">Split</span><i class="ar">→</i><span class="nd hl" data-on="1">Embed each chunk</span></div><div class="fx fl" data-on="2-3"><span class="nd">Document</span><i class="ar">→</i><span class="nd hl" data-on="2">Embed it all</span><i class="ar">→</i><span class="nd hl" data-on="3">Split + mean-pool</span></div></div>
+<div class="g2 mt"><div class="box"><div class="muted">Page 1</div><div class="rt">Payment Gateway v3</div></div><div class="box"><div class="muted">Page 7</div><div class="rt">“retry 3 times”</div><div class="stack"><div class="fx" data-on="1"><span class="tag bad">Retry what?</span></div><div class="fx" data-on="3"><span class="tag good">+ Payment Gateway v3</span></div></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Cross-chunk references are lost</b><b data-on="2">Every token sees the full document</b><b data-on="3">Context is inside the vector</b></span></div>
+</div>
+<h3>The core insight</h3><p>Traditional chunking splits first and embeds each chunk separately, so references such as “this endpoint” or “the above error” are lost. Late chunking <b>reverses the order</b>:</p><ol><li>Pass the whole document (up to 8k+ tokens) through a <b>long-context embedding model</b>, so every token attends to the full document</li><li>Apply chunk boundaries to the <b>token-level embeddings</b>, then <b>mean-pool</b> each span into one chunk vector</li></ol><h3>QA example</h3><p>Page 1 says “Module: Payment Gateway v3”. A chunk on page 7 about “retry 3 times” carries that context in its vector, with <b>zero extra LLM calls</b>.</p></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🏷️</span><span class="num">08</span></div><div><h2>Context-Enriched &amp; Agentic Chunking</h2><div class="hint">Add a header · Let an LLM decide</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: an ambiguous chunk gets a header saying where it comes from; then an LLM turns a messy specification into a complete requirement card">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Chunk builder</span><div class="seg"><span data-t="a" data-on="0-1">Enriched</span><span data-t="b" data-on="2-3">Agentic</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0-1"><div class="cb"><div class="cl hl fx" data-on="1">[Billing_SRS_v3 | 4.2 Wallet Deductions | PaymentService]</div><div class="cl">If balance < amount, reject and log ERR_402.</div></div><div class="stack mt"><div class="fx" data-on="0"><span class="tag bad">Which service?</span></div><div class="fx" data-on="1"><span class="tag good">Clear and searchable</span></div></div></div>
+<div class="fx" data-on="2-3"><div class="g2"><div class="cb"><div class="cl">long spec…</div><div class="cl">rule… table…</div><div class="cl">edge case…</div></div><div class="fx box" data-on="3"><div class="rt">Requirement card</div><div class="rs">Preconditions, rules and error codes together</div></div></div><div class="stack mt"><div class="fx" data-on="2"><span class="tag">LLM reads it in order</span></div><div class="fx" data-on="3"><span class="tag good">One complete unit</span></div></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Raw chunk is ambiguous</b><b data-on="1">Prepend situational context</b><b data-on="2">LLM decides the boundaries</b><b data-on="3">Best quality, highest cost</b></span></div>
+</div>
+<h3>Context-enriched chunking (contextual retrieval)</h3><p>Before indexing, prepend a short header that says what the chunk is about and where it lives in the document. The header comes from metadata rules or a lightweight LLM prompt.</p><pre>Before: "If balance &lt; amount, reject transaction and log ERR_402."
+After:  [Doc: Billing_SRS_v3.pdf | Section: 4.2 Wallet Deductions |
+        Service: PaymentService] | Chunk describes wallet deduction
+        process "If balance &lt; amount, reject transaction..."</pre><h3>AI-driven dynamic (agentic) chunking</h3><p>An LLM reads the document in order and decides where one <b>self-contained proposition</b> ends and the next begins, grouping related rules, tables and edge cases.</p><ul><li><b>Produces:</b> clean Requirement Cards or Test Scenario Blocks from messy Confluence specs or long bug threads</li><li><b>Trade-off:</b> highest retrieval quality, but slowest and most expensive to index</li><li><b>Best for:</b> high-value core SRS documents, not massive raw log archives</li></ul></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🪆</span><span class="num">09</span></div><div><h2>Hierarchical Chunking</h2><div class="hint">Search the child, return the parent</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: the query matches a small child chunk, and the full parent section is passed to the LLM">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Query: HTTP 422</span><span class="btn" data-t="go">Search</span></div>
+  <div class="body">
+<div class="box hl" data-on="2-3"><div class="muted">Parent · 1,024+ tokens</div><div class="rt">API Endpoint Specification</div><div class="g3 mt"><div class="nd">Headers</div><div class="nd hl" data-on="1-3">HTTP 422 rule</div><div class="nd">Auth</div></div></div>
+<div class="stack mt"><div class="fx rs" data-on="0">Children: 128–256 tokens each</div><div class="fx" data-on="1"><span class="tag">Exact match on the child</span></div><div class="fx" data-on="2"><span class="tag">Return the whole parent</span></div><div class="fx" data-on="3"><span class="tag good">Complete test cases</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Two sizes, linked</b><b data-on="1">Small chunk = precise search</b><b data-on="2-3">Large chunk = full context</b></span></div>
+</div>
+<h3>The idea</h3><p>Index documents at <b>two granularities</b> at the same time and link them (parent–child retrieval).</p><ul><li><b>Search on children (128–256 tokens):</b> high vector precision, no dilution</li><li><b>Return the parent (1,024+ tokens):</b> the LLM gets the whole section to reason over</li></ul><h3>QA example</h3><p>Searching for <code>HTTP 422</code> hits the exact child rule, but returns the full API endpoint specification (headers, auth, edge cases), enough to generate complete test cases.</p><h3>All six strategies</h3><div class="tw"><table><tr><th>Strategy</th><th>In one line</th></tr><tr><td>Fixed-size</td><td>Baseline: split by length</td></tr><tr><td>Semantic</td><td>Split at topic shifts</td></tr><tr><td>Late</td><td>Embed the full document, then pool spans</td></tr><tr><td>Context-enriched</td><td>Prepend a context header</td></tr><tr><td>Agentic</td><td>An LLM picks logical units</td></tr><tr><td>Hierarchical</td><td>Search child, return parent</td></tr></table></div></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🔍</span><span class="num">10</span></div><div><h2>Query Expansion &amp; Multi-Query</h2><div class="hint">Fix the query, not the retriever</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" role="img" aria-label="Animation: a short query gains technical synonyms; then another query is rewritten into three variants whose results are merged">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Pre-retrieval</span><div class="seg"><span data-t="a" data-on="0-1">Expansion</span><span data-t="b" data-on="2-4">Multi-query</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0-1"><div class="cb"><div class="cl">test login failure</div><div class="cl hl fx" data-on="1">authentication error · invalid credentials · session timeout · account lockout · 401 unauthorized</div></div><div style="margin-top:8px"><span class="tag good fx" data-on="1">Matches the SRS vocabulary</span></div></div>
+<div class="fx" data-on="2-4"><div class="cb"><div class="cl">How should checkout behave when payment is slow?</div></div><div class="dn">↓ LLM paraphrases</div><div class="cl hl fx" data-on="3-4">1 · payment gateway timeout</div><div class="cl hl fx" data-on="3-4">2 · Stripe API response exceeds threshold</div><div class="cl hl fx" data-on="3-4">3 · retry rules for delayed confirmation</div><div style="margin-top:6px"><span class="tag good fx" data-on="4">Merge + remove duplicates</span></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Short, ambiguous query</b><b data-on="1">One richer query</b><b data-on="2">One question…</b><b data-on="3">…N different phrasings</b><b data-on="4">Merged results</b></span></div>
+</div>
+<h3>The idea behind query transformation</h3><p>When a search fails, don’t blame the retriever. <b>Rewrite or expand the query</b> before it reaches the vector store.</p><h3>Query expansion</h3><p>Adds synonyms, domain terms and technical aliases to bridge vocabulary gaps.</p><ul><li><b>Classic (WordNet / taxonomies):</b> rule-based, fast and free, but blind to software context (can’t map “login” to “OAuth2 PKCE token”)</li><li><b>Modern (LLM-driven):</b> adds QA terminology and related concepts automatically</li></ul><h3>Multi-query retrieval</h3><ol><li>An LLM rewrites the query into <b>N distinct paraphrases</b></li><li>Search the vector store with each variant</li><li>Merge and deduplicate the top chunks</li></ol></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">👻</span><span class="num">11</span></div><div><h2>HyDE</h2><div class="hint">Search with a hypothetical answer</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: instead of the question, a made-up answer is embedded, and it lands close to the real specification clause">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">HyDE</span><span class="btn" data-t="go">Retrieve</span></div>
+  <div class="body">
+<div class="cb"><div class="cl dim" data-on="1-3">How should checkout behave when payment is slow?</div></div><div class="dn">↓ LLM writes a fake answer</div>
+<div class="box fx" data-on="1-3"><div class="muted">Hypothetical passage</div><div>“If the gateway does not respond within 30 seconds, mark the order PENDING_PAYMENT and show PAY-408…”</div></div>
+<div class="stack mt"><div class="fx" data-on="0-1"><span class="tag">Questions don’t look like SRS clauses</span></div><div class="fx" data-on="2"><span class="tag">Embed the fake passage, not the question</span></div><div class="fx" data-on="3"><span class="tag good">Real SRS clause found</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Question and answer live far apart</b><b data-on="1">1 · Draft an answer</b><b data-on="2">2 · Embed and search with it</b><b data-on="3">3 · Retrieve real documents</b></span></div>
+</div>
+<h3>HyDE = Hypothetical Document Embeddings</h3><p>Questions and answers live in different regions of the embedding space: a short query doesn’t look like a detailed SRS clause or bug report. So search with a <b>hypothetical answer</b>.</p><ol><li>An LLM writes a passage that <b>would</b> answer the query (a draft test case or requirement)</li><li>Embed that <b>fake passage</b> instead of the raw question</li><li>Retrieve <b>real</b> documents that match its structure and vocabulary</li></ol><h3>Trade-offs of query transformation</h3><ul><li><b>Latency &amp; cost:</b> an extra LLM call before retrieval starts</li><li><b>Query drift:</b> if HyDE invents a wrong assumption (REST instead of gRPC), retrieval drifts to irrelevant chunks</li></ul><h3>When to use each</h3><div class="tw"><table><tr><th>Technique</th><th>Best for</th></tr><tr><td>Query expansion</td><td>Short keyword queries, missing technical terms</td></tr><tr><td>Multi-query</td><td>Broad tasks: “full regression coverage for profile updates”</td></tr><tr><td>HyDE</td><td>Query style differs sharply from the document style</td></tr><tr><td><b>Skip all</b></td><td>Exact test ID (<code>TC_1045</code>) or stack trace: use hybrid search</td></tr></table></div></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🔤</span><span class="num">12</span></div><div><h2>Sparse Retrieval</h2><div class="hint">TF-IDF · BM25</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: a rare identifier gets a high score while a common word gets a low one; then the BM25 curve flattens as a word repeats">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Term scores</span><div class="seg"><span data-t="a" data-on="0-1">TF-IDF</span><span data-t="b" data-on="2-3">BM25</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0-1"><div class="br"><code>user</code><span class="tb"><i class="grow" data-on="1" style="width:8%"></i></span><span class="muted">low</span></div><div class="br"><code>test</code><span class="tb"><i class="grow" data-on="1" style="width:12%"></i></span><span class="muted">low</span></div><div class="br"><code>login</code><span class="tb"><i class="grow" data-on="1" style="width:42%"></i></span><span class="muted">mid</span></div><div class="br hl" data-on="1"><code>TC_1045</code><span class="tb"><i class="grow" data-on="1" style="width:94%"></i></span><span class="muted">high</span></div></div>
+<div class="fx" data-on="2-3"><svg class="ch" viewBox="0 0 520 120"><path d="M30 8V98H505" fill="none" stroke="#cbd3dc"/><path class="dr" data-on="2-3" pathLength="1" d="M30 98L300 10" stroke="#c9787f"/><path class="dr" data-on="3" pathLength="1" d="M30 98C80 45 140 38 490 34" stroke="var(--accent)"/><text x="310" y="18">TF only</text><text x="440" y="54">BM25</text><text x="268" y="115" text-anchor="middle" style="font-weight:400">times the word is repeated</text></svg></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">One dimension per word</b><b data-on="1">Rare terms carry the signal</b><b data-on="2">Repeating 50× shouldn’t score 50×</b><b data-on="3">BM25 saturates</b></span></div>
+</div>
+<h3>Sparse (lexical) vectors</h3><p>Each document is a high-dimensional, <b>mostly-zero</b> vector with one dimension per vocabulary word, based on exact token occurrence.</p><h3>TF-IDF</h3><ul><li><b>TF (term frequency):</b> rewards terms that appear often in a chunk. “How important is this term in this document?”</li><li><b>IDF (inverse document frequency):</b> penalizes common words (“test”, “user”) and boosts rare ones (<code>NullPointerException</code>). “How well does this term separate relevant documents from the rest?”</li></ul><h3>BM25 (Best Matching 25)</h3><p>Improves TF-IDF with:</p><ul><li><b>Term frequency saturation:</b> the contribution grows but reaches a maximum</li><li><b>Document length normalization:</b> short test steps aren’t unfairly penalized against long SRS pages</li></ul><pre>BM25(D,Q) = Σ IDF(q) · TF(q,D)·(k1+1)
+            ─────────────────────────────────────
+            TF(q,D) + k1·(1 − b + b·|D|/avgdl)</pre></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">↔️</span><span class="num">13</span></div><div><h2>Dense vs. Sparse</h2><div class="hint">Meaning vs. exact tokens</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" role="img" aria-label="Animation: dense search finds the paraphrase but misses the ID, sparse search finds the ID but misses the paraphrase, and together they find both">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Same library, two searches</span><div class="seg"><span data-t="a" data-on="0">Dense</span><span data-t="b" data-on="1">Sparse</span><span data-t="c" data-on="2">Both</span></div></div>
+  <div class="body">
+<div class="rw"><div><div class="rt">“Login failure”</div><div class="rs">document says “Authentication error”</div></div><span class="push stack"><span class="fx tag good" data-on="0,2">Found</span><span class="fx tag bad" data-on="1">Missed</span></span></div>
+<div class="rw"><div><div class="rt">“TC_1045”</div><div class="rs">exact test case ID</div></div><span class="push stack"><span class="fx tag bad" data-on="0">Blurred</span><span class="fx tag good" data-on="1-2">Found</span></span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Dense understands meaning</b><b data-on="1">Sparse matches exact tokens</b><b data-on="2">Testing documents need both</b></span></div>
+</div>
+<div class="tw"><table><tr><th></th><th>Dense (semantic)</th><th>Sparse (lexical / BM25)</th></tr><tr><td><b>Vector</b></td><td>Low-dimensional, continuous (384–1536)</td><td>High-dimensional, mostly zero (50k+)</td></tr><tr><td><b>Tracks</b></td><td>Conceptual meaning</td><td>Exact tokens</td></tr><tr><td><b>Strength</b></td><td>Related specs with zero shared words</td><td>Error codes (<code>ORA-00942</code>), functions, test IDs</td></tr><tr><td><b>Weakness</b></td><td>Blurs codes, method names and IDs</td><td>Misses synonyms and paraphrases</td></tr></table></div><h3>Why you need both</h3><p>Software testing artifacts mix natural-language user stories with rigid technical identifiers.</p></div></details>
+
+<details class="card purple wide"><summary><div class="top"><span class="emoji">🧬</span><span class="num">14</span></div><div><h2>Hybrid Search &amp; RRF</h2><div class="hint">Fuse ranks, not scores</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" role="img" aria-label="Animation: dense and sparse searches rank three documents differently; RRF adds one over sixty plus rank, and document C wins">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Reciprocal Rank Fusion · k = 60</span><span class="btn" data-t="go">Fuse</span></div>
+  <div class="body">
+<div class="g3"><div class="box"><div class="muted">Dense</div><div class="cl">1 · Doc A</div><div class="cl hl" data-on="1-2">2 · Doc C</div><div class="cl">3 · Doc B</div></div><div class="box"><div class="muted">Sparse (BM25)</div><div class="cl hl" data-on="1-2">1 · Doc C</div><div class="cl">2 · Doc B</div><div class="cl">3 · Doc A</div></div><div class="box fx" data-on="2"><div class="muted">Fused</div><div class="cl gd" data-on="2">1 · Doc C .0325</div><div class="cl">2 · Doc A .0323</div><div class="cl">3 · Doc B .0320</div></div></div>
+<div class="stack mt"><div class="fx box rs" data-on="0">Cosine 0.83 and BM25 14.2 are on different scales: don’t add them</div><div class="fx cb" data-on="1-2"><div class="cl">Doc C = 1/(60+2) + 1/(60+1) = 0.0161 + 0.0164</div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Two lists, two scales</b><b data-on="1">Use only the rank position</b><b data-on="2">High in both lists wins</b></span></div>
+</div>
+<h3>Why not just add the scores?</h3><p>Dense search and BM25 measure relevance on different scales, like comparing percentages with raw points. Adding them is unfair and unreliable.</p><h3>Reciprocal Rank Fusion (RRF)</h3><pre>RRF score = Σ 1 / (k + rank)      e.g. k = 60</pre><p>The constant k smooths the result, so a single #1 doesn’t overpower everything else.</p><h3>Worked example</h3><div class="tw"><table><tr><th>Doc</th><th>Dense</th><th>Sparse</th><th>Sum</th></tr><tr><td><b>C</b></td><td>rank 2 → 0.0161</td><td>rank 1 → 0.0164</td><td><b>0.0325</b></td></tr><tr><td>A</td><td>rank 1 → 0.0164</td><td>rank 3 → 0.0159</td><td>0.0323</td></tr><tr><td>B</td><td>rank 3 → 0.0159</td><td>rank 2 → 0.0161</td><td>0.0320</td></tr></table></div><h3>Why it works well</h3><ul><li><b>No manual tuning:</b> no weights to guess (50% dense vs. 50% BM25)</li><li><b>Rewards agreement:</b> documents that rank well in both lists rise to the top</li></ul></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🌀</span><span class="num">15</span></div><div><h2>RAG Fusion &amp; Choosing a Strategy</h2><div class="hint">Multi-query + RRF</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s15" data-stage="s15" role="img" aria-label="Animation: merging by highest raw score lets one noisy paraphrase win; fusing ranks rewards the document that appears in every list">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Three phrasings</span><div class="seg"><span data-t="a" data-on="0">Raw score</span><span data-t="b" data-on="1">RRF</span></div></div>
+  <div class="body">
+<div class="g3"><div class="box"><div class="muted">Variant 1</div><div class="cl">1 · Timeout spec</div></div><div class="box"><div class="muted">Variant 2</div><div class="cl">1 · Timeout spec</div></div><div class="box"><div class="muted">Variant 3</div><div class="cl bd" data-on="0">1 · Noise .97</div><div class="cl">2 · Timeout spec</div></div></div>
+<div class="stack mt"><div class="fx box" data-on="0"><div class="rt">Top result: Noise</div><span class="tag bad">One paraphrase hijacks the top</span></div><div class="fx box" data-on="1"><div class="rt">Top result: Timeout spec</div><span class="tag good">Consistent across phrasings</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Standard multi-query</b><b data-on="1">RAG Fusion</b></span></div>
+</div>
+<h3>RAG Fusion = multi-query + RRF</h3><ul><li><b>Hybrid search:</b> one query, two searches (dense + BM25)</li><li><b>RAG Fusion:</b> many query variants, <b>dense search only</b>, ranked lists fused with RRF</li><li><b>Versus standard multi-query:</b> that one merges by highest raw similarity, so one noisy paraphrase can take the top slot</li></ul><h3>Choosing in QA</h3><div class="tw"><table><tr><th>Strategy</th><th>When</th></tr><tr><td>Pure dense</td><td>Conceptual questions: “How does guest checkout work?”</td></tr><tr><td>Pure sparse (BM25)</td><td>Exact lookups: <code>HTTP 503</code>, <code>TC_1045</code></td></tr><tr><td><b>Hybrid + RRF</b></td><td><b>Default for production:</b> repositories mixing specs, tickets, codes and IDs</td></tr><tr><td>RAG Fusion</td><td>Complex, ambiguous or root-cause queries, when extra latency is fine</td></tr></table></div></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🏅</span><span class="num">16</span></div><div><h2>Reranking</h2><div class="hint">Fast recall, then deep precision</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s16" data-stage="s16" role="img" aria-label="Animation: a fast first stage returns mixed candidates, then a cross-encoder reads each pair and moves the right chunk to the top">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Query: “v3 auth rule”</span><span class="btn" data-t="go">Rerank</span></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0-1"><div class="rw bd" data-on="1"><span>1 · v1 Basic Auth (deprecated)</span></div><div class="rw"><span>2 · Login page layout</span></div><div class="rw gd" data-on="1"><span>14 · v3 OAuth2 required</span></div></div><div class="fx" data-on="2"><div class="rw gd" data-on="2"><span>1 · v3 OAuth2 required</span><span class="tag good">0.96</span></div><div class="rw"><span>2 · v3 token expiry</span><span class="tag">0.81</span></div><div class="rw dim" data-on="2"><span>v1 Basic Auth (deprecated)</span><span class="tag bad">0.07</span></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Stage 1 · bi-encoder: Top-20</b><b data-on="1">Right answer is buried</b><b data-on="2">Stage 2 · cross-encoder: Top-3</b></span></div>
+</div>
+<h3>Why raw retrieval hurts</h3><p>20–50 chunks give high recall, but feeding all of them causes:</p><ul><li><b>Context dilution:</b> 15 of 20 chunks may be outdated tickets or deprecated docs</li><li><b>Lost in the middle:</b> critical requirements are buried</li><li><b>Token bloat &amp; latency:</b> higher cost, slower pipelines</li></ul><h3>Two-stage retrieval</h3><div class="tw"><table><tr><th></th><th>Bi-encoder (stage 1)</th><th>Cross-encoder (stage 2)</th></tr><tr><td><b>Input</b></td><td>Query and document encoded separately</td><td>(Query, chunk) pair read together</td></tr><tr><td><b>Speed</b></td><td>Milliseconds over millions of chunks</td><td>Slower: runs live per pair</td></tr><tr><td><b>Output</b></td><td>Top-20 or Top-50 candidates</td><td>Exact relevance score → Top-3 or Top-5</td></tr><tr><td><b>Strength</b></td><td>Recall</td><td>Precision: “v3 required” vs. “v1 deprecated”</td></tr></table></div><h3>When to use it</h3><p>Almost always in production, especially with versioned docs, duplicate tickets or “must NOT allow” rules. Cost: about 30–80 ms on a GPU for 20 chunks, with no LLM tokens.</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🧵</span><span class="num">17</span></div><div><h2>Context Reordering &amp; Compression</h2><div class="hint">Beat lost-in-the-middle</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s17" data-stage="s17" role="img" aria-label="Animation: the attention curve is high at both ends, so the best chunks move to the edges; then filler words are removed from a chunk">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Prompt context</span><div class="seg"><span data-t="a" data-on="0-1">Reorder</span><span data-t="b" data-on="2-3">Compress</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0-1"><svg class="ch" viewBox="0 0 520 90"><path class="dr" data-on="0-1" pathLength="1" d="M20 10C120 10 150 78 260 78S400 10 500 10" stroke="var(--accent)"/><text x="20" y="40">Start</text><text x="260" y="62" text-anchor="middle">often ignored</text><text x="500" y="40" text-anchor="end">End</text></svg>
+<div class="stack"><div class="fx fl" style="justify-content:space-between" data-on="0"><span class="nd">1</span><span class="nd">2</span><span class="nd bd" data-on="0">3</span><span class="nd">4</span><span class="nd">5</span></div><div class="fx fl" style="justify-content:space-between" data-on="1"><span class="nd gd" data-on="1">1</span><span class="nd">3</span><span class="nd">5</span><span class="nd">4</span><span class="nd gd" data-on="1">2</span></div></div></div>
+<div class="fx" data-on="2-3"><div class="cb"><div class="cl dim" data-on="3">This section describes the general policy. As a reminder,</div><div class="cl gd" data-on="3">lock the account after 5 failed attempts (ERR_423).</div><div class="cl dim" data-on="3">See also the appendix for more information.</div></div><div class="stack mt"><div class="fx" data-on="2"><span class="tag">800 tokens, 1 useful sentence</span></div><div class="fx" data-on="3"><span class="tag good">Keep entities, conditions, codes</span></div></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Rank 2 and 3 fall in the dead zone</b><b data-on="1">Best chunks at the edges</b><b data-on="2">Mostly noise</b><b data-on="3">Fewer tokens, same facts</b></span></div>
+</div>
+<h3>Context reordering</h3><p>LLM accuracy follows a <b>U-shaped curve</b> (“Lost in the middle”, Liu et al.): facts at the very top or bottom are recalled reliably, facts in the middle are often overlooked. Place the best chunks at the <b>edges</b>:</p><pre>[Rank 1, Rank 3, Rank 5, Rank 4, Rank 2]</pre><h3>Context compression</h3><p>An 800-token chunk may hold only 2 useful sentences.</p><ul><li><b>Sentence-level (extractive):</b> a light model keeps only the sentences related to the query</li><li><b>Token-level (e.g. LLMLingua):</b> a small model scores perplexity and drops filler, keeping entities, conditions and codes (2×–4× fewer tokens)</li></ul><h3>When to use each</h3><div class="tw"><table><tr><th>Step</th><th>When</th><th>Cost</th></tr><tr><td>Reranking</td><td>Almost always in production</td><td>~30–80 ms</td></tr><tr><td>Reordering</td><td>5 or more chunks in the prompt</td><td>Free</td></tr><tr><td>Compression</td><td>Long, noisy wiki pages or strict token budgets</td><td>Extra model pass</td></tr></table></div><p><b>Skip compression</b> when full preconditions, tables, code or JSON schemas must stay intact.</p></div></details>
+
+<details class="card gray wide"><summary><div class="top"><span class="emoji">🕵️</span><span class="num">18</span></div><div><h2>Agentic RAG</h2><div class="hint">Search is a tool inside a loop</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s18" data-stage="s18" role="img" aria-label="Animation: the agent decides to search, picks a source, finds the result incomplete, refines the query, searches again and then answers">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Checkout investigation</span></div>
+  <div class="body">
+<div class="fl"><span class="nd hl" data-on="0">Need to search?</span><i class="ar">→</i><span class="nd hl" data-on="1,3">Search</span><i class="ar">→</i><span class="nd hl" data-on="2,4">Good enough?</span><i class="ar">→</i><span class="nd gd" data-on="5">Answer</span></div>
+<div class="mt"><div class="rw fx" data-on="1-5"><span class="tag">SRS</span><span>Retry rule found</span></div><div class="rw fx" data-on="3-5"><span class="tag">Bug logs</span><span>Duplicate charge on retry</span></div></div>
+<div class="stack mt"><div class="fx" data-on="0-1"><span class="tag">Yes, facts are needed</span></div><div class="fx" data-on="2"><span class="tag bad">Incomplete: no failure history</span></div><div class="fx" data-on="3"><span class="tag">Refined query, new source</span></div><div class="fx" data-on="4-5"><span class="tag good">Complete</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Decision 1 · Do I need to search?</b><b data-on="1">Decision 2 · What and where?</b><b data-on="2">Decision 3 · Is it good enough?</b><b data-on="3">Search again</b><b data-on="4-5">Stop and write the answer</b></span></div>
+</div>
+<div class="cols"><div><h3>Standard RAG</h3><p>A rigid assembly line: it searches <b>once</b>, grabs chunks and answers, even if the results are incomplete or irrelevant.</p></div><div><h3>Agentic RAG</h3><p>A smart investigator: it treats search as a <b>tool inside a loop</b> and makes its own decisions.</p></div></div><h3>Three decisions</h3><ol><li><b>Do I need to search?</b> Answer directly if it’s simple; search if facts are needed</li><li><b>What should I search for next?</b> Break the question into sub-queries or pick the right source: SRS, bug logs or API docs</li><li><b>Is what I found good enough?</b> If details are missing, refine and search again; if complete, stop and answer</li></ol></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Read cards 01–05 first: they build naive RAG and show why it breaks. Cards 06–17 each fix one of those gaps, before, during or after retrieval. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+let bulk=false;function setAll(open){bulk=true;document.querySelectorAll('details').forEach(d=>d.open=open);setTimeout(()=>bulk=false,60)}
+// Compact the header after scrolling. It is fixed, and main reserves its full height (--hh), so shrinking it never
+// changes the page height or scroll position (that used to make it flicker).
+{const hd=document.querySelector('header');let stuck=false;const fit=()=>{hd.classList.add('measure');hd.classList.remove('stuck');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');hd.classList.toggle('stuck',stuck);hd.offsetHeight;hd.classList.remove('measure')};fit();addEventListener('resize',fit);const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+// A card opened by hand jumps to its own full-width row, so bring it into view.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!bulk)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}));
+
+// Stage engine (same as Lectures 1–5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'drag',target,n] · [ms,'rest'].
+const SCENES={
+  s01:{poster:2,loop:11300,beats:[[0,'step',0],[2300,'move','b'],[3100,'click','b',1],[3600,'rest'],[5400,'move','c'],[6200,'click','c',2],[6700,'rest'],[9200,'move','a'],[10000,'click','a',0],[10500,'rest']]},
+  s02:{poster:7,loop:11700,beats:[[0,'step',0],[1100,'step',1],[2300,'step',2],[3500,'step',3],[4800,'step',4],[6100,'step',5],[7600,'step',6],[9100,'step',7]]},
+  s03:{poster:2,loop:8000,beats:[[0,'step',0],[2400,'move','ov'],[3200,'click','ov',1],[3700,'rest'],[5200,'step',2]]},
+  s04:{poster:4,loop:7900,beats:[[0,'step',0],[900,'step',1],[1800,'step',2],[2900,'step',3],[5100,'step',4]]},
+  s05:{poster:4,loop:9800,beats:[[0,'step',0],[1800,'step',1],[3600,'step',2],[5400,'step',3],[7200,'step',4]]},
+  s06:{poster:3,loop:7600,beats:[[0,'step',0],[1000,'step',1],[2900,'step',2],[4800,'step',3]]},
+  s07:{poster:3,loop:10700,beats:[[0,'step',0],[1300,'step',1],[3300,'move','b'],[4100,'click','b',2],[4600,'rest'],[5800,'step',3],[8600,'move','a'],[9400,'click','a',0],[9900,'rest']]},
+  s08:{poster:1,loop:11200,beats:[[0,'step',0],[1700,'step',1],[4000,'move','b'],[4800,'click','b',2],[5300,'rest'],[6500,'step',3],[9100,'move','a'],[9900,'click','a',0],[10400,'rest']]},
+  s09:{poster:3,loop:8300,beats:[[0,'step',0],[1300,'move','go'],[2100,'click','go',1],[2600,'rest'],[4000,'step',2],[5700,'step',3]]},
+  s10:{poster:4,loop:12500,beats:[[0,'step',0],[1300,'step',1],[3600,'move','b'],[4400,'click','b',2],[4900,'rest'],[5800,'step',3],[7800,'step',4],[10400,'move','a'],[11200,'click','a',0],[11700,'rest']]},
+  s11:{poster:3,loop:9200,beats:[[0,'step',0],[1700,'step',1],[3900,'move','go'],[4700,'click','go',2],[5200,'rest'],[6600,'step',3]]},
+  s12:{poster:1,loop:10700,beats:[[0,'step',0],[900,'step',1],[3400,'move','b'],[4200,'click','b',2],[4700,'rest'],[5900,'step',3],[8600,'move','a'],[9400,'click','a',0],[9900,'rest']]},
+  s13:{poster:2,loop:11300,beats:[[0,'step',0],[2400,'move','b'],[3200,'click','b',1],[3700,'rest'],[5600,'move','c'],[6400,'click','c',2],[6900,'rest'],[9200,'move','a'],[10000,'click','a',0],[10500,'rest']]},
+  s14:{poster:2,loop:8800,beats:[[0,'step',0],[2400,'move','go'],[3200,'click','go',1],[3700,'rest'],[5600,'step',2]]},
+  s15:{poster:1,loop:8700,beats:[[0,'step',0],[2600,'move','b'],[3400,'click','b',1],[3900,'rest'],[6600,'move','a'],[7400,'click','a',0],[7900,'rest']]},
+  s16:{poster:2,loop:7300,beats:[[0,'step',0],[1400,'step',1],[3300,'move','go'],[4100,'click','go',2],[4600,'rest']]},
+  s17:{poster:1,loop:11700,beats:[[0,'step',0],[2200,'step',1],[4600,'move','b'],[5400,'click','b',2],[5900,'rest'],[6900,'step',3],[9600,'move','a'],[10400,'click','a',0],[10900,'rest']]},
+  s18:{poster:5,loop:11200,beats:[[0,'step',0],[1600,'step',1],[3300,'step',2],[5200,'step',3],[7100,'step',4],[8600,'step',5]]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)},
+    drag:b=>{cur.classList.add('down');set(b[3]);at(on(b[2]));setTimeout(()=>cur.classList.remove('down'),1000)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>

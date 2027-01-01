@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-Tuning LLMs for Software Testing — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.wide{grid-column:span 2}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}.wide{grid-column:span 1}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--edge)}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage code,.stage pre{font:11px/1.45 ui-monospace,Consolas,monospace}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .stack{display:grid}.stage .stack>*{grid-area:1/1;min-width:0}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .grow{transform:scaleX(0);transform-origin:left}.stage .grow.on{transform:none;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .tb{display:block;height:7px;border-radius:4px;background:#eef1f4;overflow:hidden}.stage .tb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.stage .spn{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #d5dce2;border-top-color:var(--accent);animation:spin .8s linear infinite;vertical-align:-2px;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform 1s cubic-bezier(.45,0,.1,1),opacity .4s}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:6px}.stage .rw:last-child{margin-bottom:0}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+.stage .box{padding:9px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#fbfcfd}
+.stage .box .tag{margin-top:7px}
+
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.stage{container-type:inline-size}
+.stage .ck.x{background:#c9787f}
+.stage .fl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.stage .fl+.fl,.stage .fl+.stack,.stage .stack+.fl{margin-top:9px}
+.stage .nd{padding:5px 9px;border:1px solid #e3e8ec;border-radius:7px;background:#fff;font-weight:600;text-align:center}.stage .nd .rs{font-weight:400}
+.stage .ar{font-style:normal;color:#a9b4bf;flex:none}.stage .dn{text-align:center;color:#a9b4bf;font-size:11px;margin:4px 0}
+.stage .bd{transition:background .3s,border-color .3s,color .3s}.stage .bd.on{background:#fae9e9;border-color:#e5c0c2;color:#9c4d54}
+.stage .gd{transition:background .3s,border-color .3s,color .3s}.stage .gd.on{background:#e8f4e9;border-color:#bfddc4;color:#39744c}
+.stage .dim{transition:opacity .4s}.stage .dim.on{opacity:.3}
+.stage .cl{font:11px/1.5 ui-monospace,Consolas,monospace;padding:1px 6px;border:1px solid transparent;border-radius:5px;color:#435367;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage .cb{padding:7px 6px;border:1px solid #e3e8ec;border-radius:8px;background:#f7f9fa}
+.stage .g2,.stage .g3,.stage .g4{display:grid;gap:8px;align-items:start}.stage .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.stage .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.stage .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .mt{margin-top:9px}.stage .rw .push{margin-left:auto;flex:none}.stage .rw>div{min-width:0}
+.stage .br{display:grid;grid-template-columns:minmax(0,92px) 1fr 42px;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;border:1px solid transparent}
+.stage svg.ch{display:block;width:100%;height:auto}.stage svg.ch text{font:600 11px Inter,ui-sans-serif,system-ui,sans-serif;fill:#566577}
+.stage .dr{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.45,0,.1,1)}.stage .dr.on{stroke-dashoffset:0}
+.stage .fo{opacity:0;transition:opacity .5s}.stage .fo.on{opacity:1}
+@container (max-width:430px){.stage .tag{white-space:normal}.stage .g3,.stage .g4{grid-template-columns:1fr}.stage .g4.keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.content .stage code{background:none;padding:0}
+.content ol{margin:0;padding-left:20px;color:#435367;font-size:13px}
+.content code{font:12px ui-monospace,Consolas,monospace;background:#ffffffbd;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.content pre{font:11.5px/1.5 ui-monospace,Consolas,monospace;background:#ffffffbd;border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre;overflow-x:auto;color:#435367}
+.content .tw{overflow-x:auto;margin:6px 0}.content table{border-collapse:collapse;width:100%;font-size:12.5px;color:#435367}.content th{color:var(--accent);text-align:left;font-weight:700}.content th,.content td{border-bottom:1px solid var(--edge);padding:5px 8px 5px 0;vertical-align:top}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+/* sticky header: full-width paper background, compacts once the page scrolls */
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);transition:padding .2s}
+header h1{transition:font-size .2s}
+main{margin-top:var(--hh,106px)}header.measure,header.measure h1{transition:none}
+header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(--paper),0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -1px)}
+header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
+@media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
+@media print{main{margin-top:0}header{position:static;box-shadow:none;clip-path:none}}
+/* expanded card: full width, animation on the left (pinned while reading), notes on the right */
+.card{overflow:clip;scroll-margin-top:72px}
+.card[open]{grid-column:1/-1}
+.card[open] .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.card[open] .content>*{grid-column:2}
+.card[open] .content>.stage{grid-column:1;grid-row:1/span 60;position:sticky;top:72px;margin:0}
+.card[open] .content>.stage+*{margin-top:0}
+.card[open] .stage svg{max-height:300px}
+@media(min-width:1200px){.card[open] .content{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
+@media(max-width:760px){.card[open] .content{display:block}.card[open] .content>.stage{position:relative;top:auto;margin:2px 0 14px}}
+@media print{.card[open]{grid-column:auto}.card[open] .content{display:block}}
+</style>
+</head>
+<body>
+<header><div><h1>Fine-Tuning LLMs for Software Testing</h1><div class="sub">Lecture 08 · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ Fine-Tuning</strong><span>From general-purpose to specialized models</span></div>
+<section class="board">
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🎓</span><span class="num">01</span></div><div><h2>What Is Fine-Tuning?</h2><div class="hint">General purpose → specialized</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: a general model is trained further on a small curated dataset and becomes a domain test generator">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Model training</span><span class="btn" data-t="go">Fine-tune</span></div>
+  <div class="body">
+<div class="fl"><span class="nd hl" data-on="0">Base LLM</span><i class="ar">→</i><span class="nd hl" data-on="1">+ curated examples</span><i class="ar">→</i><span class="nd gd" data-on="2">Domain test generator</span></div>
+<div class="stack mt"><div class="fx box" data-on="0"><div class="rt">Knows a little about everything</div><div class="rs">Like a general doctor</div></div><div class="fx box" data-on="1"><div class="rt">Parameters are adjusted</div><div class="rs">Small dataset, focused on one job</div></div><div class="fx box" data-on="2"><div class="rt">Specialist in your domain, style or task</div><div class="rs">Like a cardiologist or dermatologist</div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">General purpose</b><b data-on="1">Further training</b><b data-on="2">Specialized</b></span></div>
+</div>
+<h3>Definition</h3><p>Further training an <b>already-pretrained</b> model on a smaller, curated dataset to adapt its internal parameters toward a specific <b>domain, style or task</b>.</p><h3>General-purpose vs. specialized</h3><ul><li><b>General-purpose base models:</b> GPT, Llama, Qwen, Mistral</li><li><b>Specialized models:</b> ChatGPT (conversational assistant), GitHub Copilot (code synthesis)</li></ul><h3>Matching models to testing work</h3><div class="tw"><table><tr><th>Model type</th><th>Good for</th></tr><tr><td>General-purpose LLMs</td><td>Test case generation</td></tr><tr><td>Code-specialized LLMs</td><td>Test script generation &amp; automation</td></tr><tr><td>Reasoning-enhanced LLMs</td><td>Bug analysis &amp; code repair</td></tr></table></div></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🔁</span><span class="num">02</span></div><div><h2>Base vs. Fine-Tuned Behavior</h2><div class="hint">Autocomplete engine, not assistant</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: the base model answers a test request with another exam-style question, while the fine-tuned model writes the actual test case">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Same prompt</span><div class="seg"><span data-t="a" data-on="0-1">Base</span><span data-t="b" data-on="2-3">Fine-tuned</span></div></div>
+  <div class="body">
+<div class="cb"><div class="muted">Prompt</div><div>Write a test case to verify that a user cannot log in with an incorrect password.</div></div><div class="dn">↓</div>
+<div class="stack"><div class="fx box" data-on="1"><div>“Write a test case to verify that a user can log in with a correct password.”</div><span class="tag bad">Continues the pattern, no answer</span></div><div class="fx box" data-on="3"><div class="rt">Login with incorrect password</div><div class="rs">1 Open login · 2 Valid username · 3 Wrong password · 4 Click Login</div><div class="rs">Expected: login rejected, error shown</div><span class="tag good">Does the task</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Looks like an exam sheet, so it continues one</b><b data-on="2-3">Trained to answer</b></span></div>
+</div>
+<h3>Base models are autocomplete engines</h3><p>They were trained on massive internet text to predict the <b>next most likely token</b>, not to follow instructions.</p><ul><li>“What is the capital of Mexico?” → “What is the capital of Hungary?” (it looks like a worksheet)</li><li>“What’s your first name?” → “What’s your last name?” (it looks like a survey form)</li></ul><h3>In software testing</h3><p>The model continues familiar patterns. It may imitate a QA exam, an interview question bank or an exercise sheet instead of doing the task.</p><h3>What fine-tuning fixes</h3><p>It steers the model toward consistent, task-aligned outputs and reduces off-topic completions.</p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">🛠️</span><span class="num">03</span></div><div><h2>What It Changes &amp; Why Own It</h2><div class="hint">Behavior · Knowledge · Both</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: fine-tuning first changes the output format, then teaches internal vocabulary, and finally does both">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Capabilities</span><div class="seg"><span data-t="a" data-on="0">Behavior</span><span data-t="b" data-on="1">Knowledge</span><span data-t="c" data-on="2">Both</span></div></div>
+  <div class="body">
+<div class="cb"><div class="muted">Model output</div><div class="stack"><div class="fx" data-on="0"><div class="cl hl" data-on="0">Given a registered user</div><div class="cl hl" data-on="0">When the password is wrong</div><div class="cl hl" data-on="0">Then an error is shown</div></div><div class="fx" data-on="1"><div class="cl dim" data-on="1">@Before            // JUnit 4</div><div class="cl hl" data-on="1">@BeforeEach        // JUnit 5</div></div><div class="fx" data-on="2"><div class="cl gd" data-on="2">@BeforeEach void setup() {…}</div><div class="cl gd" data-on="2">assertBookingOk(response);</div></div></div></div>
+<div class="stack mt"><div class="fx" data-on="0"><span class="tag">Strict format, tone and focus</span></div><div class="fx" data-on="1"><span class="tag">Internal frameworks and conventions</span></div><div class="fx" data-on="2"><span class="tag good">Your codebase, in your team’s style</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Primary strength</b><b data-on="1">Domain vocabulary</b><b data-on="2">Both combined</b></span></div>
+</div>
+<h3>Three core capabilities</h3><ol><li><b>Behavior change (primary strength):</b> strict formats (JSON, Gherkin, JUnit structure), tone, verbosity and focus</li><li><b>Domain knowledge &amp; vocabulary:</b> internal frameworks, custom assertions, proprietary APIs; updates old patterns (JUnit 4 → JUnit 5)</li><li><b>Both combined:</b> answers about the internal codebase while following team standards</li></ol><h3>Why build your own tuned model?</h3><div class="tw"><table><tr><th>Reason</th><th>What you gain</th></tr><tr><td><b>Performance</b></td><td>No prompt brittleness, repeatable output schemas, less boilerplate</td></tr><tr><td><b>Privacy</b></td><td>Code and test data stay in your VPC or on-premise; IP is protected</td></tr><tr><td><b>Cost</b></td><td>No long system prompts or few-shot examples on every request; a smaller model is cheaper at scale</td></tr><tr><td><b>Reliability</b></td><td>Control over uptime and versions, faster responses</td></tr></table></div></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">⚖️</span><span class="num">04</span></div><div><h2>Extraction vs. Expansion</h2><div class="hint">Match the task to model size</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: a long log becomes one severity label with a small model; a short method becomes a full test suite with a larger model">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Task type</span><div class="seg"><span data-t="a" data-on="0">Extraction</span><span data-t="b" data-on="1">Expansion</span></div></div>
+  <div class="body">
+<div class="g2"><div class="box"><div class="muted">Text in</div><div class="stack mt"><div class="fx" data-on="0"><div class="cl">ERROR 500 at /checkout</div><div class="cl">NullPointerException</div><div class="cl">at Cart.java:88 …</div></div><div class="fx" data-on="1"><div class="cl">applyCoupon(code)</div></div></div></div>
+<div class="box"><div class="muted">Text out</div><div class="stack mt"><div class="fx" data-on="0"><span class="tag bad">Severity: Critical</span></div><div class="fx" data-on="1"><div class="cl">testValidCoupon()</div><div class="cl">testExpiredCoupon()</div><div class="cl">testEmptyCoupon() …</div></div></div></div></div>
+<div class="stack mt"><div class="fx" data-on="0"><span class="tag good">Small model · 1B–8B</span></div><div class="fx" data-on="1"><span class="tag">Larger model · 7B–32B+</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">“Reading”: text in, less text out</b><b data-on="1">“Writing”: text in, more text out</b></span></div>
+</div>
+<div class="tw"><table><tr><th></th><th>Extraction (“reading”)</th><th>Expansion (“writing”)</th></tr><tr><td><b>Shape</b></td><td>Text in, <b>less</b> text out</td><td>Text in, <b>more</b> text out</td></tr><tr><td><b>Examples</b></td><td>Bug triage, severity classification, log anomaly detection, test-suite routing, keyword extraction</td><td>Full unit/integration suites, refactoring legacy code, drafting reproduction steps</td></tr><tr><td><b>Model size</b></td><td>Smaller: 1B–8B parameters</td><td>Larger: 7B–32B+</td></tr><tr><td><b>Note</b></td><td>Easier to learn, high accuracy, low latency</td><td>Harder; needs more diverse training examples</td></tr></table></div></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🌍</span><span class="num">05</span></div><div><h2>Pretraining</h2><div class="hint">Stage 1: building the foundation</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: random weights predict nonsense; the loss compares it with the real next word and weights are updated until the prediction is right">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Next-token training</span></div>
+  <div class="body">
+<div class="cb"><div class="cl">Once ____ a midnight dreary</div></div>
+<div class="g2 mt"><div class="box"><div class="muted">Prediction</div><div class="stack"><b class="fx" data-on="0-1" style="color:#9c4d54">sd!!@</b><b class="fx" data-on="2">over</b><b class="fx" data-on="3" style="color:#39744c">upon</b></div></div><div class="box"><div class="muted">Label = next word</div><b>upon</b></div></div>
+<div class="br mt"><span>Loss</span><span class="stack"><span class="tb fx" data-on="0-1"><i class="grow" data-on="1" style="width:95%"></i></span><span class="tb fx" data-on="2"><i class="grow" data-on="2" style="width:45%"></i></span><span class="tb fx" data-on="3"><i class="grow" data-on="3" style="width:8%"></i></span></span><span class="muted"></span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Starts with random weights</b><b data-on="1">High loss → update weights</b><b data-on="2">Repeat over billions of tokens</b><b data-on="3">Learns language, no human labels</b></span></div>
+</div>
+<h3>The LLM lifecycle</h3><div class="tw"><table><tr><th></th><th>Pretraining</th><th>Fine-tuning (SFT)</th></tr><tr><td><b>Goal</b></td><td>Foundation building</td><td>Specialization</td></tr><tr><td><b>Data</b></td><td>Huge, general, unlabeled</td><td>Small, curated (instruction, response)</td></tr><tr><td><b>Result</b></td><td>Base model: knows grammar and facts, hard to instruct</td><td>Follows specific tasks and formats</td></tr></table></div><p>The slide notes add a third stage, <b>preference alignment</b> (RLHF / DPO / GRPO): refining behavior with preference rankings or automated rewards, such as unit tests passing.</p><h3>How the base model learns</h3><ul><li><b>Self-supervised learning:</b> next-token prediction over massive text (The Pile, FineWeb, GitHub). The next word <b>is</b> the label</li><li><b>Starts with random weights:</b> zero knowledge of code, syntax or language</li><li><b>Very expensive:</b> powerful GPUs, weeks or months, millions of dollars, so it’s impractical for individual teams</li></ul><h3>What the dataset looks like (The Pile)</h3><p>Each item is a dictionary with raw <code>text</code> and <code>meta</code>. There is <b>no</b> instruction/response template, and sources are diverse.</p><pre>{'text': '&lt;?xml version="1.0" encoding="UTF-8"?&gt;...'}
+{'text': 'About Grand Slam Fishing Charters...'}</pre></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🧊</span><span class="num">06</span></div><div><h2>After Pretraining: Full FT vs. LoRA</h2><div class="hint">What changes, what stays</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: full fine-tuning updates every layer; LoRA freezes the base layers and trains only small adapters">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Trainable weights</span><div class="seg"><span data-t="a" data-on="0">Full</span><span data-t="b" data-on="1">LoRA</span></div></div>
+  <div class="body">
+<div class="rw hl" data-on="0"><span>Layer 1</span><span class="push"><span class="tag good fx" data-on="1">+ adapter</span></span></div><div class="rw hl" data-on="0"><span>Layer 2</span><span class="push"><span class="tag good fx" data-on="1">+ adapter</span></span></div><div class="rw hl" data-on="0"><span>Layer 3</span><span class="push"><span class="tag good fx" data-on="1">+ adapter</span></span></div>
+<div class="stack mt"><div class="fx" data-on="0"><span class="tag">All parameters updated</span></div><div class="fx" data-on="1"><span class="tag good">Base frozen, only adapters train</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Full fine-tuning</b><b data-on="1">PEFT / LoRA</b></span></div>
+</div>
+<h3>What stays the same</h3><p>It still predicts the <b>next token</b> and updates weights by backpropagation.</p><h3>What changes</h3><p>The data scale: from trillions of unlabeled web tokens to <b>hundreds or thousands</b> of curated, domain-specific examples.</p><h3>How weights are updated</h3><ul><li><b>Full fine-tuning:</b> updates all model parameters</li><li><b>PEFT / LoRA</b> (Parameter-Efficient Fine-Tuning): freezes the base weights and trains lightweight adapter layers</li></ul><h3>The iterative cycle</h3><p>Fine-tuning is never one-and-done:</p><p><span class="pill">Data prep</span> → <span class="pill">Training</span> → <span class="pill">Evaluation</span> → Repeat</p></div></details>
+
+<details class="card red wide"><summary><div class="top"><span class="emoji">🥊</span><span class="num">07</span></div><div><h2>RAG vs. Fine-Tuning</h2><div class="hint">Context at runtime vs. learned weights</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: a specification that changes daily is best served by retrieving it into the prompt; a stable output style is best learned into the weights">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">What changed?</span><div class="seg"><span data-t="a" data-on="0-1">Spec changed today</span><span data-t="b" data-on="2-3">Output style</span></div></div>
+  <div class="body">
+<div class="g2"><div class="box gd" data-on="1"><div class="rt">RAG</div><div class="fl mt"><span class="nd">Query</span><span class="nd hl" data-on="0-1">+ live docs</span></div><div class="rs mt">Model weights unchanged</div></div><div class="box gd" data-on="3"><div class="rt">Fine-tuning</div><div class="fl mt"><span class="nd">Examples</span><i class="ar">→</i><span class="nd hl" data-on="2-3">Weights</span></div><div class="rs mt">Learned once, always applied</div></div></div>
+<div class="stack mt"><div class="fx" data-on="0-1"><span class="tag">Daily updates, new bugs, live specs</span></div><div class="fx" data-on="2-3"><span class="tag">Stable syntax, rules and conventions</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Changing facts → RAG</b><b data-on="2-3">Stable behavior → fine-tuning</b></span></div>
+</div>
+<div class="tw"><table><tr><th>Dimension</th><th>Prompt engineering &amp; RAG</th><th>Fine-tuning</th></tr><tr><td><b>How it works</b></td><td>Adds retrieved context to the prompt at runtime</td><td>Embeds patterns and style into the weights</td></tr><tr><td><b>Data volatility</b></td><td><b>High:</b> live docs, changing specs, daily updates</td><td><b>Low:</b> stable rules, syntax, conventions</td></tr><tr><td><b>Context capacity</b></td><td>Limited by context window and token latency</td><td>Learns from thousands of examples without longer prompts</td></tr><tr><td><b>Upfront effort</b></td><td><b>Low:</b> fast to prototype with vector DBs</td><td><b>Higher:</b> dataset curation, GPU, evals</td></tr><tr><td><b>Control &amp; privacy</b></td><td>Depends on retrieval accuracy; external APIs may see prompts</td><td>Full control of behavior, weights and private hosting</td></tr></table></div><h3>In one line</h3><p>RAG injects context on <b>every request</b>. Fine-tuning learns <b>once</b> and applies it on every request.</p></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🔄</span><span class="num">08</span></div><div><h2>End-to-End Workflow</h2><div class="hint">Five steps in a loop</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: the five steps light up in order and the errors found in testing lead back to goals and data">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Fine-tuning loop</span></div>
+  <div class="body">
+<div class="fl"><span class="nd hl" data-on="0,5">1 Goal</span><i class="ar">→</i><span class="nd hl" data-on="1,5">2 Data</span><i class="ar">→</i><span class="nd hl" data-on="2">3 Preprocess</span><i class="ar">→</i><span class="nd hl" data-on="3">4 Tune</span><i class="ar">→</i><span class="nd hl" data-on="4">5 Test</span></div>
+<div class="stack mt"><div class="fx box rt" data-on="0">“Generate JUnit 5 tests for REST controllers”</div><div class="fx box rt" data-on="1">Clean (instruction, input, output) pairs</div><div class="fx box rt" data-on="2">Template → tokens → train / val / test</div><div class="fx box rt" data-on="3">Full FT or LoRA, over several epochs</div><div class="fx box rt" data-on="4">Checks + LLM judge + human review</div><div class="fx box rt" data-on="5">Error patterns improve the goal and data</div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Goal setting &amp; instruction design</b><b data-on="1">Data preparation</b><b data-on="2">Preprocessing &amp; formatting</b><b data-on="3">Model tuning</b><b data-on="4">Evaluation</b><b data-on="5">Repeat</b></span></div>
+</div>
+<ol><li><b>Goal setting &amp; instruction design:</b> define the target behavior, not isolated facts, and choose the base model</li><li><b>Data preparation:</b> source, curate or synthesize clean (instruction, input, output) pairs</li><li><b>Preprocessing &amp; formatting:</b> wrap in consistent templates, tokenize with the matching tokenizer, manage context limits, split the data</li><li><b>Model tuning / training:</b> run the training loop (full FT or LoRA/QLoRA) across epochs</li><li><b>Evaluation / testing:</b> deterministic checks, LLM-as-a-judge and human review; error patterns go back to steps 1 and 2</li></ol></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">💬</span><span class="num">09</span></div><div><h2>Instruction Fine-Tuning</h2><div class="hint">Teaches following, unlocks knowledge</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: the training data contains only a simple question about Paris, yet the tuned model can write a pytest it never saw in that data">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Generalization</span><span class="btn" data-t="go">Ask</span></div>
+  <div class="body">
+<div class="box"><div class="muted">In the fine-tuning data</div><div>What’s the capital of France? → <b>Paris</b></div></div>
+<div class="box fx mt" data-on="1-2"><div class="muted">Not in the fine-tuning data</div><div>Write a unit test for the login function in pytest</div></div>
+<div class="cb fx mt" data-on="2"><div class="cl">def test_login_valid():</div><div class="cl">    assert login("user", "pass") == 200</div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Learns to follow instructions</b><b data-on="1">A new kind of request</b><b data-on="2">Uses what it knew from pretraining</b></span></div>
+</div>
+<h3>What is it?</h3><p>One type of fine-tuning (others: reasoning, routing, copilot, chat, agents). It produces <b>instruction-tuned</b> or instruction-following LLMs.</p><ul><li>Teaches the model to behave more like a chatbot</li><li>Gives a better interface for interaction: it turned GPT-3 into ChatGPT</li><li>Engineers can give direct commands (“Generate boundary-value unit tests for this method”) and get structured output</li></ul><h3>Generalization</h3><p>How can it answer tasks that were never in the training set? Instruction fine-tuning <b>unlocks pretrained knowledge</b>. The ability to follow instructions generalizes to data that is <b>not</b> in the fine-tuning dataset.</p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">🏭</span><span class="num">10</span></div><div><h2>Datasets &amp; Synthetic Data</h2><div class="hint">Raw docs → training pairs</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" role="img" aria-label="Animation: a README line becomes an instruction and response pair, bad pairs are filtered out, and real human data is mixed in">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Teacher LLM</span><span class="btn" data-t="go">Generate</span></div>
+  <div class="body">
+<div class="cb"><div class="muted">README.md</div><div class="cl">Pass your API key in the Authorization header.</div></div><div class="dn">↓ teacher LLM + human seed examples</div>
+<div class="rw fx" data-on="1-3"><div><div class="rt">How do you authenticate?</div><div class="rs">Pass your API key in the Authorization header.</div></div><span class="push"><span class="tag good fx" data-on="2-3">Keep</span></span></div>
+<div class="rw fx dim2" data-on="1-3"><div><div class="rt">What is a header?</div><div class="rs">A header is a header.</div></div><span class="push"><span class="tag bad fx" data-on="2-3">Remove</span></span></div>
+<div class="fx" style="margin-top:8px" data-on="3"><span class="tag">+ 10–20% real human data</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Docs are not training-ready</b><b data-on="1">Generate pairs</b><b data-on="2">Judge and filter</b><b data-on="3">Combined training dataset</b></span></div>
+</div>
+<h3>Where data comes from</h3><ul><li><b>Internal:</b> FAQs and wikis, issue trackers (bug + root cause), pull request reviews (diff + feedback)</li><li><b>Public, general:</b> Alpaca (~52k pairs), OpenOrca (~2.9M), Dolly-15k (human-written)</li><li><b>Public, code:</b> The Stack, OpenCodeInstruct / OSS-Instruct</li></ul><h3>Why synthetic data?</h3><p>Enterprise knowledge sits in READMEs, API docs and source code, not in instruction–response pairs.</p><ol><li><b>Human seed:</b> 150–200 high-quality human examples guide style and quality</li><li><b>Teacher model:</b> a stronger LLM generates instructions and answers from internal code and docs</li><li><b>Filtering:</b> validate and remove incorrect or low-quality examples</li></ol><h3>Guardrails</h3><ul><li><b>Data quality:</b> mix in <b>10–20% real human data</b> to preserve diversity</li><li><b>Security:</b> never share proprietary data with external models without proper safeguards</li></ul></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🧹</span><span class="num">11</span></div><div><h2>Data Preparation</h2><div class="hint">Quality · Diversity · Four steps</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: raw pairs are collected, wrapped in a template, converted to token IDs and split into training, validation and test sets">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Dataset builder</span></div>
+  <div class="body">
+<div class="fl"><span class="nd hl" data-on="0">Collect</span><i class="ar">→</i><span class="nd hl" data-on="1">Template</span><i class="ar">→</i><span class="nd hl" data-on="2">Tokenize</span><i class="ar">→</i><span class="nd hl" data-on="3">Split</span></div>
+<div class="stack mt"><div class="fx cb" data-on="0"><div class="cl">What is a test case? | A set of conditions…</div></div><div class="fx cb" data-on="1"><div class="cl">### Instruction: What is a test case?</div><div class="cl">### Response: A set of conditions…</div></div><div class="fx cb" data-on="2"><div class="cl">[21017, 46486, 25, 1867, 318, … 0, 0]</div></div><div class="fx" data-on="3"><div class="g3"><div class="nd gd" data-on="3">Train 80%</div><div class="nd">Val 10%</div><div class="nd">Test 10%</div></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Instruction–response pairs</b><b data-on="1">Consistent role delimiters</b><b data-on="2">Encode · pad · truncate</b><b data-on="3">Hold out unseen examples</b></span></div>
+</div>
+<h3>What makes a great dataset</h3><ul><li><b>High quality:</b> accurate code, valid syntax, verified assertions; every noisy row teaches bad habits</li><li><b>Diversity:</b> varied phrasing, edge cases (nulls, exceptions, HTTP 4xx/5xx), several testing patterns</li><li><b>Real-world grounding:</b> real production code and human-reviewed tests, not repetitive synthetic text</li></ul><h3>How much data?</h3><p>Start with about <b>1,000 curated examples</b> for a focused task, evaluate, and scale only where error analysis shows gaps.</p><h3>Four steps</h3><ol><li><b>Collect</b> instruction–response pairs</li><li><b>Concatenate</b> pairs and add the prompt / chat template</li><li><b>Tokenize:</b> encode, pad, truncate</li><li><b>Split</b> into train / validation / test (e.g. 80/10/10) to detect overfitting and measure generalization</li></ol></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🎭</span><span class="num">12</span></div><div><h2>Templates &amp; Loss Masking</h2><div class="hint">Same template, loss on the answer only</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: a chat-formatted example is shown; the prompt tokens are masked with minus one hundred and only the response counts toward the loss">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Training example</span><span class="btn" data-t="go">Compute loss</span></div>
+  <div class="body">
+<div class="cb"><div class="dim" data-on="1-2"><div class="cl">&lt;|im_start|&gt;user</div><div class="cl">Write a test for an invalid password.</div><div class="cl">&lt;|im_end|&gt;</div></div><div class="cl">&lt;|im_start|&gt;assistant</div><div class="cl gd" data-on="1-2">def test_invalid_password():</div><div class="cl gd" data-on="1-2">    ...</div></div>
+<div class="g2 mt"><div class="fx box" data-on="1-2"><div class="muted">Prompt tokens</div><b>label = −100</b></div><div class="fx box" data-on="2"><div class="muted">Response tokens</div><b>count in the loss</b></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">The model sees the full text</b><b data-on="1">Prompt is masked</b><b data-on="2">Only response mistakes count</b></span></div>
+</div>
+<h3>Why templates matter</h3><p>Models rely on explicit delimiters to separate the instruction, optional code context (input) and expected answer (output).</p><pre>### Instruction:              &lt;|im_start|&gt;user
+Write a test case ...         Write a test case ...
+### Input:                    &lt;|im_end|&gt;
+Login API code: ...           &lt;|im_start|&gt;assistant
+### Response:                 def test_invalid_password():
+def test_invalid_...          &lt;|im_end|&gt;</pre><p>Left: Alpaca-style template. Right: ChatML.</p><h3>Completion-only loss masking</h3><ul><li>Prompt tokens are still <b>given</b> to the model, but excluded from the loss with <code>label = -100</code></li><li>Loss is calculated only on the assistant’s response</li><li>The model learns to generate the response, not to predict the prompt</li></ul><h3>Inference alignment rule</h3><p>Always use the <b>exact same template</b> at inference that was used in training, so the model recognizes the user’s message.</p></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🔢</span><span class="num">13</span></div><div><h2>Tokenization</h2><div class="hint">Text ↔ integer IDs</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" role="img" aria-label="Animation: a sentence is split into subwords and turned into IDs and back; with the wrong tokenizer the same IDs decode into nonsense">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Tokenizer</span><div class="seg"><span data-t="a" data-on="0-1">Matching</span><span data-t="b" data-on="2">Mismatched</span></div></div>
+  <div class="body">
+<div class="fl"><span class="nd">Fine</span><span class="nd">Tun</span><span class="nd">ing</span><span class="nd">is</span><span class="nd">fun</span></div><div class="dn">↓ encode</div><div class="fl"><span class="nd hl" data-on="1-2">34389</span><span class="nd hl" data-on="1-2">13932</span><span class="nd hl" data-on="1-2">278</span><span class="nd hl" data-on="1-2">318</span><span class="nd hl" data-on="1-2">1257</span></div><div class="dn">↓ decode</div>
+<div class="stack"><div class="fx box" data-on="1"><b>Fine Tuning is fun</b> <span class="tag good">Same tokenizer</span></div><div class="fx box" data-on="2"><b>ørk {{ tel Qu 9</b> <span class="tag bad">Different tokenizer</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Split into subwords</b><b data-on="1">IDs decode back correctly</b><b data-on="2">Scrambled IDs, broken embeddings</b></span></div>
+</div>
+<h3>How it works</h3><ul><li><b>Encoding:</b> slices text and code into subword units and maps them to integer IDs</li><li><b>Decoding:</b> converts predicted IDs back to text</li></ul><pre>Fine  Tun   ing  is   fun   for  all  !
+34389 13932 278  318  1257  329  477  0</pre><h3>Why code needs care</h3><p>Indentation, camelCase (<code>getBrandingDetails</code>) and punctuation (<code>@BeforeEach</code>, <code>{}</code>) tokenize differently across model families.</p><h3>Never mix tokenizers</h3><p>Always load the tokenizer that matches your <b>exact</b> base model. A mismatch scrambles token IDs and breaks the embeddings.</p></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">📉</span><span class="num">14</span></div><div><h2>Training &amp; Evaluation</h2><div class="hint">Training loop · Three pillars</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" role="img" aria-label="Animation: the training loop runs forward pass, loss, backpropagation and optimizer step while loss falls; then code checks, an LLM judge and humans evaluate the model">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Train, then evaluate</span><div class="seg"><span data-t="a" data-on="0-3">Train</span><span data-t="b" data-on="4-6">Evaluate</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0-3"><div class="fl"><span class="nd hl" data-on="0">Forward</span><i class="ar">→</i><span class="nd hl" data-on="1">Loss</span><i class="ar">→</i><span class="nd hl" data-on="2">Backprop</span><i class="ar">→</i><span class="nd hl" data-on="3">Optimizer</span></div><svg class="ch mt" viewBox="0 0 520 90"><path d="M30 6V74H505" fill="none" stroke="#cbd3dc"/><path class="dr" data-on="1-3" pathLength="1" d="M34 12C90 60 180 64 500 68" stroke="var(--accent)"/><text x="60" y="14">loss</text><text x="500" y="88" text-anchor="end" style="font-weight:400">epochs</text></svg></div>
+<div class="fx" data-on="4-6"><div class="rw"><div><div class="rt">1 · Automated checks</div><div class="rs">Compiles? Schema valid? Tests pass?</div></div><i class="ck push" data-on="4-6">✓</i></div><div class="rw"><div><div class="rt">2 · LLM-as-a-judge</div><div class="rs">Scores quality with a rubric</div></div><i class="ck push" data-on="5-6">✓</i></div><div class="rw"><div><div class="rt">3 · Human experts</div><div class="rs">Blind A/B, swapped both ways</div></div><i class="ck push" data-on="6">✓</i></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Feed a tokenized batch</b><b data-on="1">Compare with the true tokens</b><b data-on="2">Find each weight’s error</b><b data-on="3">Adjust slightly, repeat</b><b data-on="4-6">Beyond exact string matching</b></span></div>
+</div>
+<h3>Training loop (same as other neural networks)</h3><ol><li><b>Forward pass:</b> feed a tokenized batch of instruction–response pairs</li><li><b>Loss calculation:</b> cross-entropy between predicted next-token probabilities and the true tokens</li><li><b>Backpropagation:</b> gradients show how each trainable weight contributed to the error</li><li><b>Optimizer step:</b> adjust weights to reduce the loss; repeat over batches and epochs</li></ol><p><b>Key hyperparameters:</b> learning rate, number of epochs, batch size.</p><h3>Why evaluating generative models is hard</h3><p>Two unit tests can use different names, assertions or structure and both be 100% correct. <b>BLEU / ROUGE</b> (n-gram metrics) penalize valid paraphrasing and ignore whether the code compiles or passes.</p><h3>Three pillars of evaluation</h3><ol><li><b>Automated test suites &amp; execution checks:</b> compilation, AST/JSON schema checks, held-out test sets</li><li><b>Model-based grading (LLM-as-a-judge):</b> rubric-guided scoring of quality, completeness and standards</li><li><b>Human expert review &amp; Arena Elo:</b> blind pairwise comparison</li></ol><p><b>Against position bias:</b> randomize A/B placement, evaluate both orders (A vs. B and B vs. A), and count order-flipped verdicts as ties.</p></div></details>
+
+<details class="card gray wide"><summary><div class="top"><span class="emoji">💻</span><span class="num">15</span></div><div><h2>Code Example: GPT-Neo 125M + LoRA</h2><div class="hint">Before → Train → After</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s15" data-stage="s15" role="img" aria-label="Animation: before training the base model repeats itself; LoRA trains a tiny share of the weights for fifty epochs; afterwards the model answers the question">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">What is software testing?</span><div class="seg"><span data-t="a" data-on="0">Before</span><span data-t="b" data-on="1-2">Train</span><span data-t="c" data-on="3">After</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx box" data-on="0"><div>“I have been working on a project for a few years now and I have been working on a project for a few years now…”</div><span class="tag bad">Loops, no answer</span></div>
+<div class="fx" data-on="1-2"><div class="cb"><div class="cl">r=8, lora_alpha=16, epochs=50, lr=5e-5</div></div><div class="br mt"><span>Trainable</span><span class="tb"><i class="grow" data-on="2" style="width:1%"></i></span><span class="muted">0.235%</span></div><div class="br"><span>Frozen</span><span class="tb"><i class="grow" data-on="2" style="width:99%;background:#cbd3dc"></i></span><span class="muted">99.8%</span></div></div>
+<div class="fx box" data-on="3"><div>“Software testing is a process of testing a software application against a test environment.”</div><span class="tag good">Now it answers</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Base model: autocomplete</b><b data-on="1-2">Only 294,912 of 125,493,504 parameters train</b><b data-on="3">Follows the instruction, still basic</b></span></div>
+</div>
+<h3>1 · Base model before tuning</h3><p><code>EleutherAI/gpt-neo-125m</code> was asked 4 unseen testing questions. It either <b>hallucinated</b> unrelated text or <b>looped</b> the prompt headers. This confirms that base models are autocomplete engines.</p><h3>2 · Dataset</h3><p>43 instruction/response pairs on testing concepts (real work should start with at least 1,000). The 4 test questions and similar ones were <b>excluded</b>, so evaluation uses unseen questions.</p><h3>3 · Template</h3><pre>def format_example(example):
+    text = ("### Instruction:\n" + example["instruction"]
+            + "\n\n### Response:\n" + example["response"]
+            + tokenizer.eos_token)
+    return {"text": text}</pre><p><code>eos_token</code> (<code>&lt;|endoftext|&gt;</code>) teaches the model <b>when to stop</b>. The same template is reused at inference in <code>ask_model()</code>.</p><h3>4 · LoRA + SFTTrainer</h3><pre>LoraConfig(task_type=TaskType.CAUSAL_LM, r=8, lora_alpha=16,
+           lora_dropout=0.05, target_modules=["q_proj","v_proj"])
+SFTConfig(num_train_epochs=50, per_device_train_batch_size=2,
+          gradient_accumulation_steps=2, learning_rate=5e-5,
+          max_length=256, fp16=torch.cuda.is_available())</pre><h3>5 · Result</h3><div class="tw"><table><tr><th>Question</th><th>Answer after fine-tuning</th></tr><tr><td>What is software testing?</td><td>“A process of testing a software application against a test environment.”</td></tr><tr><td>Boundary value analysis?</td><td>“The boundary value of a boundary value is a value…”</td></tr><tr><td>Regression vs. integration?</td><td>Starts with a definition, then repeats itself</td></tr></table></div><p>The <b>behavior</b> changed: it now answers. The <b>content</b> is still weak, as expected from a very small model and only 43 examples.</p></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Cards 01–07 explain why and when to fine-tune, 08–14 follow the workflow in order, and card 15 runs the whole thing on a small model. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+let bulk=false;function setAll(open){bulk=true;document.querySelectorAll('details').forEach(d=>d.open=open);setTimeout(()=>bulk=false,60)}
+// Compact the header after scrolling. It is fixed, and main reserves its full height (--hh), so shrinking it never
+// changes the page height or scroll position (that used to make it flicker).
+{const hd=document.querySelector('header');let stuck=false;const fit=()=>{hd.classList.add('measure');hd.classList.remove('stuck');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');hd.classList.toggle('stuck',stuck);hd.offsetHeight;hd.classList.remove('measure')};fit();addEventListener('resize',fit);const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+// A card opened by hand jumps to its own full-width row, so bring it into view.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!bulk)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}));
+
+// Stage engine (same as Lectures 1–5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'drag',target,n] · [ms,'rest'].
+const SCENES={
+  s01:{poster:2,loop:7300,beats:[[0,'step',0],[1800,'move','go'],[2600,'click','go',1],[3100,'rest'],[4500,'step',2]]},
+  s02:{poster:3,loop:10400,beats:[[0,'step',0],[1000,'step',1],[3300,'move','b'],[4100,'click','b',2],[4600,'rest'],[5400,'step',3],[8300,'move','a'],[9100,'click','a',0],[9600,'rest']]},
+  s03:{poster:2,loop:11000,beats:[[0,'step',0],[2300,'move','b'],[3100,'click','b',1],[3600,'rest'],[5400,'move','c'],[6200,'click','c',2],[6700,'rest'],[8900,'move','a'],[9700,'click','a',0],[10200,'rest']]},
+  s04:{poster:1,loop:8700,beats:[[0,'step',0],[2800,'move','b'],[3600,'click','b',1],[4100,'rest'],[6600,'move','a'],[7400,'click','a',0],[7900,'rest']]},
+  s05:{poster:3,loop:8000,beats:[[0,'step',0],[1400,'step',1],[3300,'step',2],[5200,'step',3]]},
+  s06:{poster:1,loop:8400,beats:[[0,'step',0],[2500,'move','b'],[3300,'click','b',1],[3800,'rest'],[6300,'move','a'],[7100,'click','a',0],[7600,'rest']]},
+  s07:{poster:3,loop:10500,beats:[[0,'step',0],[1200,'step',1],[3500,'move','b'],[4300,'click','b',2],[4800,'rest'],[5700,'step',3],[8400,'move','a'],[9200,'click','a',0],[9700,'rest']]},
+  s08:{poster:5,loop:9900,beats:[[0,'step',0],[1500,'step',1],[3000,'step',2],[4500,'step',3],[6000,'step',4],[7500,'step',5]]},
+  s09:{poster:2,loop:7200,beats:[[0,'step',0],[1700,'move','go'],[2500,'click','go',1],[3000,'rest'],[4200,'step',2]]},
+  s10:{poster:3,loop:8600,beats:[[0,'step',0],[1400,'move','go'],[2200,'click','go',1],[2700,'rest'],[4100,'step',2],[6000,'step',3]]},
+  s11:{poster:3,loop:8200,beats:[[0,'step',0],[1700,'step',1],[3600,'step',2],[5500,'step',3]]},
+  s12:{poster:2,loop:7500,beats:[[0,'step',0],[1700,'move','go'],[2500,'click','go',1],[3000,'rest'],[4500,'step',2]]},
+  s13:{poster:1,loop:9500,beats:[[0,'step',0],[1300,'step',1],[3800,'move','b'],[4600,'click','b',2],[5100,'rest'],[7400,'move','a'],[8200,'click','a',0],[8700,'rest']]},
+  s14:{poster:6,loop:13800,beats:[[0,'step',0],[1200,'step',1],[2600,'step',2],[3900,'step',3],[5600,'move','b'],[6400,'click','b',4],[6900,'rest'],[7900,'step',5],[9300,'step',6],[11700,'move','a'],[12500,'click','a',0],[13000,'rest']]},
+  s15:{poster:3,loop:12900,beats:[[0,'step',0],[2500,'move','b'],[3300,'click','b',1],[3800,'rest'],[4700,'step',2],[7000,'move','c'],[7800,'click','c',3],[8300,'rest'],[10800,'move','a'],[11600,'click','a',0],[12100,'rest']]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)},
+    drag:b=>{cur.classList.add('down');set(b[3]);at(on(b[2]));setTimeout(()=>cur.classList.remove('down'),1000)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>

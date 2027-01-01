@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Testing — Quiz</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12;--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578;--good:#39744c;--goodbg:#e8f4e9;--goodedge:#bfddc4;--bad:#9c4d54;--badbg:#fae9e9;--badedge:#e5c0c2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 20px 48px}
+h1{font-size:clamp(24px,3vw,32px);margin:0 0 4px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}
+button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:#fff;border-radius:10px;padding:9px 14px;color:#344b64}button:hover{background:#f1f5f9}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}button.primary:hover{filter:brightness(1.08);background:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+.hidden{display:none!important}
+/* start */
+.intro{margin:18px 0 20px;color:#435367}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
+.mode{text-align:left;padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:2px}
+.mode b{font-size:15px;color:var(--ink)}.mode span{font-size:12px;color:var(--muted)}
+.mode[aria-pressed=true]{background:var(--bg);border-color:var(--edge);box-shadow:inset 0 0 0 1px var(--edge)}.mode[aria-pressed=true] b{color:var(--accent)}
+.label{color:var(--muted);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.label button{font-size:11px;letter-spacing:.5px;text-transform:none;padding:3px 8px;border-radius:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.chip{font-size:13px;padding:6px 10px;border-radius:99px;display:inline-flex;gap:6px;align-items:center}
+.chip i{font-style:normal;font-size:11px;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--bg);border-color:var(--edge);color:var(--accent);font-weight:600}
+.go{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.go .muted{font-size:13px;color:var(--muted)}
+/* question */
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;color:var(--muted)}
+.bar{flex:1;height:7px;border-radius:4px;background:#ebe7dc;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .3s}
+.score{font-weight:600;color:var(--ink);white-space:nowrap}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--accent);border:1px solid var(--edge)}
+.slide{font-size:11px;color:var(--muted);margin-left:6px}
+.q{font-size:18px;font-weight:600;line-height:1.4;margin:12px 0 14px}
+pre{font:12.5px/1.55 ui-monospace,Consolas,monospace;background:#f6f8f9;border:1px solid #e3e8ec;border-radius:10px;padding:10px 12px;margin:0 0 14px;overflow-x:auto;color:#435367;white-space:pre}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;text-align:left;padding:11px 12px;border-radius:11px;line-height:1.4;color:var(--ink)}
+.opt .k{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:700;background:#f1f3f5;color:var(--muted)}
+.opt.right{background:var(--goodbg);border-color:var(--goodedge)}.opt.right .k{background:var(--good);color:#fff}
+.opt.wrong{background:var(--badbg);border-color:var(--badedge)}.opt.wrong .k{background:var(--bad);color:#fff}
+.opts.done .opt{cursor:default}.opts.done .opt:not(.right):not(.wrong){opacity:.55}.opts.done .opt:hover{filter:none}
+.fb{margin-top:14px;padding:12px 14px;border-radius:11px;font-size:14px;color:#435367}
+.fb b{display:block;margin-bottom:2px}
+.fb.ok{background:var(--goodbg);border:1px solid var(--goodedge)}.fb.ok b{color:var(--good)}
+.fb.no{background:var(--badbg);border:1px solid var(--badedge)}.fb.no b{color:var(--bad)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.keys{font-size:12px;color:var(--muted)}.keys kbd{font:11px ui-monospace,Consolas,monospace;border:1px solid #cbd3dc;border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fff}
+/* results */
+.big{font-size:44px;font-weight:700;letter-spacing:-1px;color:var(--accent);line-height:1}
+.verdict{color:#435367;margin:6px 0 18px}
+.topics{display:grid;gap:7px;margin:8px 0 22px}
+.tr{display:grid;grid-template-columns:200px 1fr 54px;gap:10px;align-items:center;font-size:13px}
+.tr .tb{height:8px;border-radius:4px;background:#ebe7dc;overflow:hidden}.tr .tb i{display:block;height:100%;border-radius:4px}
+.tr span:last-child{text-align:right;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.miss{border-top:1px solid var(--line);padding:12px 0;font-size:14px}
+.miss .mq{font-weight:600;margin-bottom:4px}.miss .ma{color:var(--good)}.miss .my{color:var(--bad);text-decoration:line-through}
+.miss .me{color:var(--muted);font-size:13px;margin-top:3px}
+@media(max-width:600px){main{padding:18px 16px 36px}.card{padding:16px}.modes{grid-template-columns:1fr}.q{font-size:16px}.tr{grid-template-columns:120px 1fr 44px}.keys{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sub">Lecture 4 · Self-test</div>
+  <h1>Automated Testing — Quiz</h1>
+
+  <!-- start screen -->
+  <section id="start">
+    <p class="intro">Every round shuffles the question order and the answer order, so you can't memorise positions. Wrong answers are remembered on this device, so <b>Weak spots</b> drills the terms you keep missing.</p>
+    <div class="label">Mode</div>
+    <div class="modes" id="modes">
+      <button class="mode" data-mode="quick" aria-pressed="true"><b>Quick 25</b><span>Random sample from the selected topics</span></button>
+      <button class="mode" data-mode="all" aria-pressed="false"><b>Full lecture</b><span>Every question in the selected topics</span></button>
+      <button class="mode" data-mode="weak" aria-pressed="false"><b>Weak spots</b><span id="weakHint">Questions you've missed before</span></button>
+    </div>
+    <div class="label">Topics <button id="allTopics">Select all</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="go"><button class="primary" id="begin">Start quiz</button><span class="muted" id="count"></span></div>
+  </section>
+
+  <!-- question screen -->
+  <section id="quiz" class="hidden">
+    <div class="prog"><span id="pos"></span><div class="bar"><i id="fill"></i></div><span class="score" id="live"></span></div>
+    <div class="card">
+      <span class="tag" id="qtag"></span><span class="slide" id="qslide"></span>
+      <div class="q" id="qtext"></div>
+      <pre id="qcode" class="hidden"></pre>
+      <div class="opts" id="opts"></div>
+      <div class="fb hidden" id="fb"></div>
+      <div class="nav">
+        <button id="quit">End round</button>
+        <span class="keys"><kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> next</span>
+        <button class="primary" id="next" disabled>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- results screen -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <div class="big" id="pct"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="actions">
+        <button class="primary" id="retryMissed">Retry missed</button>
+        <button id="again">New shuffle, same questions</button>
+        <button id="home">Change mode or topics</button>
+      </div>
+      <div class="label">By topic</div>
+      <div class="topics" id="byTopic"></div>
+      <div class="label" id="missLabel">Review what you missed</div>
+      <div id="missList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Each question: t = topic, s = slide, q = question, a = correct answer, w = wrong answers, e = explanation, c = optional code block.
+const TOPICS=['Definition & challenges','Why automate','Myths','Manual vs automated','When to automate','Why not automate everything','Why automation fails','Layers, tools & roles','Frameworks','Cost of modification','Metrics','ROI & break-even','Choosing a tool','Future of automation'];
+const [DEF,WHY,MYTH,MVA,WHEN,NOT,FAIL,LAY,FW,COST,MET,ROI,TOOL,FUT]=TOPICS;
+const Q=[
+// ---------- Definition & core challenges (slides 3–5)
+{t:DEF,s:3,q:'In the lecture\'s "Traditional View", automated testing is:',a:'Executing pre-scripted tests with specialized software that compares actual vs. expected outcomes automatically, without human intervention',w:['Recording a tester\'s manual session so another tester can replay and review it later','Writing test cases in natural language so business stakeholders can execute them by hand','Using AI models to generate tests from user stories and run them directly in production'],e:'Traditional view: pre-scripted tests + specialized software + automatic actual-vs-expected comparison + no human intervention.'},
+{t:DEF,s:4,q:'In the "Engineering View", the Application Under Test (AUT) is modelled as a:',a:'Finite State Machine',w:['Neural network','Stateless black-box function','Relational database schema'],e:'The AUT is a finite state machine: S_start —action→ S_next. The test drives transitions step by step.'},
+{t:DEF,s:4,q:'What does AUT stand for?',a:'Application Under Test',w:['Automated Unit Test','Acceptance User Testing','Application Usage Trace'],e:'AUT = Application Under Test, the system the automated tests drive.'},
+{t:DEF,s:4,q:'In the engineering view, which component decides whether a run is PASS or FAIL?',a:'The test oracle, by checking the final state',w:['The test runner, by counting how many steps executed','The AUT itself, by raising an exception on bad input','The developer, by manually reading the execution log'],e:'The test sends input step by step; the test oracle checks the final state: PASS or FAIL?'},
+{t:DEF,s:5,q:'The "State Reset Challenge" is about:',a:'Guaranteeing a deterministic initial state (q0) across asynchronous network and browser boundaries',w:['Preventing changes to shared database state from coupling tests to each other','Restoring broken test scripts automatically after the UI changes','Resetting the CI server to a clean image before every build'],e:'State reset = every run must start from the same known initial state q0, despite async network/browser behaviour.'},
+{t:DEF,s:5,q:'The "Side-Effect Isolation" challenge is about:',a:'Preventing mutations in shared database state from causing inter-test dependency coupling',w:['Guaranteeing a deterministic initial state across asynchronous browser boundaries','Stopping UI changes from breaking tightly coupled locators','Keeping manual and automated test results in separate reports'],e:'Side-effect isolation: one test\'s writes to a shared DB must not make another test depend on it.'},
+{t:DEF,s:5,q:'Test B passes when run alone but fails when it runs after Test A, because Test A inserted rows into a shared database table. Which core challenge is this?',a:'Side-effect isolation',w:['Interface volatility','Verification limits','Risk of over-automation'],e:'Mutations in shared DB state created inter-test dependency coupling, exactly what side-effect isolation prevents.'},
+{t:DEF,s:4,q:'Run 2 of a login test starts while the browser session from Run 1 is still logged in, so the oracle sees the wrong final state. Which core challenge is this?',a:'State reset challenge',w:['Verification limits','Defect leakage','Interface volatility'],e:'The run did not begin from a clean, deterministic initial state q0, which is the state reset challenge.'},
+{t:DEF,s:5,q:'Which isolation strategy executes tests inside isolated database transactions that roll back automatically on completion?',a:'Rollback',w:['Factory','Synthetic','Self-healing'],e:'ROLLBACK: run each test in an isolated DB transaction, rolled back automatically when the test ends.'},
+{t:DEF,s:5,q:'Which isolation strategy generates dynamic fixture objects programmatically per test thread?',a:'Factory',w:['Rollback','Synthetic','Record and Playback'],e:'FACTORY: create fresh fixture objects in code for each test thread, so tests never share data.'},
+{t:DEF,s:5,q:'Which isolation strategy seeds deterministic schema snapshots before running full regression suites?',a:'Synthetic',w:['Factory','Rollback','Chaos injection'],e:'SYNTHETIC: seed deterministic schema snapshots prior to running full regression suites.'},
+
+// ---------- Why automate (slide 6)
+{t:WHY,s:6,q:'"Though the initial setup is expensive, repeated use reduces the overall cost per test." Which benefit is this?',a:'Cost-effectiveness in the long run',w:['Consistency','Speed','Detailed reporting and traceability'],e:'Cost-effectiveness in the long run: high setup cost is amortised over many runs.'},
+{t:WHY,s:6,q:'The "Consistency" benefit of automation means:',a:'It runs the exact same steps every time without human error',w:['It runs thousands of checks instantly inside CI/CD pipelines','It generates logs that track defects and performance trends','It makes the cost per test drop as the suite is reused'],e:'Consistency = identical steps every run, no human error. (Thousands of checks in CI/CD is Speed.)'},
+{t:WHY,s:6,q:'"Runs thousands of checks instantly inside CI/CD pipelines" describes which benefit?',a:'Speed',w:['Consistency','Traceability','Cost-effectiveness'],e:'Speed: thousands of checks run instantly inside CI/CD pipelines.'},
+{t:WHY,s:6,q:'Which benefit refers to automated tools generating logs and reports that help track defects and performance trends?',a:'Detailed reporting and traceability',w:['Consistency','Speed','Scalability'],e:'Detailed reporting and traceability: logs and reports track defects and performance trends.'},
+{t:WHY,s:6,q:'Which of these is NOT one of the lecture\'s reasons to automate?',a:'It removes the need for manual testing entirely',w:['Consistency','Cost-effectiveness in the long run','Detailed reporting and traceability'],e:'"Automation eliminates manual testing" is Myth 1, not a benefit.'},
+
+// ---------- Myths (slide 7)
+{t:MYTH,s:7,q:'What is the fact behind Myth 1, "Automation eliminates manual testing"?',a:'Automation handles repetitive tasks; human insight is still needed for exploratory and UX testing',w:['Automation replaces manual testing once coverage reaches 100%','Manual testing is only needed for unit tests','Automation eliminates manual testing only in CI/CD projects'],e:'Automation takes over repetitive work; exploratory and UX testing still need people.'},
+{t:MYTH,s:7,q:'What is the fact behind Myth 2, "Tests don\'t need maintenance"?',a:'UI and code changes break tests, so continuous updates are required',w:['Tests need maintenance only when the test tool is upgraded','Only manual test cases need maintenance','Well-written tests never need updating after the first release'],e:'UI/code changes break tests; continuous updates are required.'},
+{t:MYTH,s:7,q:'What is the fact behind Myth 3, "Automation is always faster & 100% reliable"?',a:'Creating tests takes time, and tests can fail due to async timing or flaky environments, not just bugs',w:['Automation is always faster, but only 90% reliable','Automated tests fail only when there is a real bug in the code','Automated tests are slower to run than manual tests'],e:'Creation takes time; failures can come from async timing or flaky environments, not only real bugs.'},
+{t:MYTH,s:7,q:'What is the fact behind Myth 4, "Anyone can write automated tests"?',a:'It requires specialized programming and software design skills',w:['Only developers on the product team may write tests','Record-and-playback tools remove the need for any skills','Only certified QA engineers are allowed to write tests'],e:'Writing automated tests requires specialized programming and software design skills.'},
+{t:MYTH,s:7,q:'Which statement is NOT one of the four myths in the lecture?',a:'Automated testing requires programming and design skills',w:['Automation eliminates manual testing','Tests don\'t need maintenance','Automation is always faster & 100% reliable'],e:'Needing programming skills is the fact that corrects Myth 4 ("Anyone can write automated tests").'},
+
+// ---------- Manual vs automated (slide 8)
+{t:MVA,s:8,q:'"Manual requires domain knowledge and no programming; automated requires software engineering and scripting." Which comparison criterion is this?',a:'Resource requirements & programming',w:['Scalability','Reliability & consistency','Human intervention'],e:'Resource Requirements & Programming: manual = domain knowledge only; automated = engineering and scripting skills.'},
+{t:MVA,s:8,q:'Under "Reliability & Consistency", why is manual testing weaker?',a:'Human error and fatigue introduce inconsistencies',w:['Humans cannot run tests in parallel','Manual testing needs scripting skills','Manual tests cannot be repeated at all'],e:'Manual: human error and fatigue cause inconsistencies. Automated: deterministic, identical steps with absolute consistency.'},
+{t:MVA,s:8,q:'According to the lecture, manual step-by-step human execution is still required for:',a:'Visual and exploratory checks',w:['Regression runs after every commit','Load tests with thousands of virtual users','Cross-browser compatibility runs'],e:'Manual execution is required for visual/exploratory checks; automated runs need zero human intervention.'},
+{t:MVA,s:8,q:'Under "Time & Execution Speed", automated testing is described as:',a:'High-speed parallel execution, ideal for CI/CD regression',w:['Slow and labour-intensive, impractical for frequent runs','Fast only for exploratory testing','Equal to manual speed, but more consistent'],e:'Automated = high-speed parallel execution, ideal for CI/CD regression. Manual = slow, labour-intensive.'},
+{t:MVA,s:8,q:'Which statement matches the lecture\'s "Scalability" comparison?',a:'Automated testing easily scales with system growth compared to human labour',w:['Manual testing scales better because testers adapt to change','Neither approach scales once the system passes 1,000 tests','Scalability depends only on the number of testers hired'],e:'Scalability: automation scales easily with system growth; human labour does not.'},
+{t:MVA,s:8,q:'Which is the correct "Human Intervention" contrast?',a:'Manual: step-by-step human execution. Automated: script-driven, with zero human intervention during runs',w:['Manual: script-driven. Automated: human-driven','Both need a human at every step','Automated needs a human to confirm each step'],e:'Manual is executed by a human step by step; automated runs are script-driven with zero human intervention.'},
+
+// ---------- When to automate (slide 9)
+{t:WHEN,s:9,q:'"The same logic must be tested with multiple datasets." Which "when to automate" case is this?',a:'Data-driven testing',w:['Regression testing','Stable features','Cross-browser testing'],e:'Data-driven testing: the same logic with many datasets.'},
+{t:WHEN,s:9,q:'"Repetitive tests that must be run after every code change." Which case is this?',a:'Regression testing',w:['Performance and load testing','Data-driven testing','Exploratory testing'],e:'Regression testing: repetitive tests rerun after every change.'},
+{t:WHEN,s:9,q:'"Large-scale, data-heavy scenarios not feasible manually." Which case is this?',a:'Performance and load testing',w:['Regression testing','Stable features','Usability testing'],e:'Performance & load testing: too large and data-heavy for humans.'},
+{t:WHEN,s:9,q:'"The application\'s UI and logic are mature and unlikely to change often." Which case is this?',a:'Stable features',w:['Regression testing','CI/CD pipelines','Data-driven testing'],e:'Stable features are good candidates: scripts won\'t break often.'},
+{t:WHEN,s:9,q:'Why automate in Continuous Integration (CI/CD) pipelines?',a:'To automatically validate builds and deployments',w:['To replace code review by developers','To evaluate how users feel about the UI','To generate requirements from test results'],e:'CI/CD pipelines: automatically validate builds and deployments.'},
+{t:WHEN,s:9,q:'Which of these is the WEAKEST candidate for automation according to the lecture?',a:'A one-time exploratory session on a brand-new UI design',w:['Regression tests run every sprint','Cross-browser / cross-platform compatibility checks','Build validation in a CI/CD pipeline'],e:'One-time and exploratory work don\'t justify automation; regression, cross-browser and CI/CD are listed as when to automate.'},
+{t:WHEN,s:9,q:'Why automate cross-browser / cross-platform tests?',a:'To verify compatibility efficiently',w:['Because browsers never change','To measure user satisfaction','To avoid writing unit tests'],e:'Cross-browser / cross-platform tests are automated to verify compatibility efficiently.'},
+
+// ---------- Why not automate everything (slide 10)
+{t:NOT,s:10,q:'Gesture-based or sensor-driven features belong to which "why not automate everything" reason?',a:'Limited scope of automation',w:['High initial setup cost','Risk of over-automation','Maintenance overhead'],e:'Limited scope: not all test cases suit automation, e.g. gesture-based or sensor-driven features.'},
+{t:NOT,s:10,q:'"Outdated scripts can produce false positives or false negatives." This belongs to:',a:'Maintenance overhead',w:['Human judgment and creativity','Limited scope of automation','High initial setup cost'],e:'Maintenance overhead: scripts need frequent updates; outdated ones give false positives/negatives.'},
+{t:NOT,s:10,q:'"Excessive automation can lead to wasted effort and increased maintenance costs." This is:',a:'Risk of over-automation',w:['Maintenance overhead','Interface volatility','Complex or one-time scenarios'],e:'Risk of over-automation: automating too much wastes effort and raises maintenance cost.'},
+{t:NOT,s:10,q:'High initial setup cost comes from investment in:',a:'Tools, frameworks, and skilled automation engineers',w:['Manual testers and printed test plans','Production servers and user licences','Marketing and user-acceptance surveys'],e:'Setup cost = tools + frameworks + skilled automation engineers.'},
+{t:NOT,s:10,q:'Which tests rely on human intuition and perception, so automation can\'t replace them?',a:'Exploratory, usability, and user-experience tests',w:['Regression and smoke tests','Load and stress tests','Unit and integration tests'],e:'Human judgment & creativity: automation cannot assess how users feel about an interface or design.'},
+{t:NOT,s:10,q:'Why is a complete Uber ride (driver accepts, rider cancels midway, GPS drops, payment fails then retries) hard to automate?',a:'It involves multiple devices, live GPS and third-party systems (maps, payments), which are too dynamic and unpredictable to script',w:['Uber\'s source code is closed, so no tests can be written','The ride is too short for a test to measure','Payment testing is not allowed in any environment'],e:'Complex cross-system interactions: multiple devices + live GPS + third-party maps/payments are too dynamic for scripted automation.'},
+{t:NOT,s:10,q:'Checking whether Netflix HDR playback "looks natural" or YouTube subtitles match tone and timing is hard to automate because:',a:'Software can compare frames or sound waves, but can\'t perceive whether colour or audio feels right to humans',w:['Video files are too large to load in a test','Streaming services block automated browsers','Subtitles are generated randomly each time'],e:'Audio/visual quality evaluation needs human perception, not frame or waveform comparison.'},
+{t:NOT,s:10,q:'Which statement about "complex or one-time scenarios" matches the lecture?',a:'Tests run only once or rarely may not justify automation, yet some complex scenarios should still be automated',w:['Complex scenarios must never be automated','Every one-time scenario should be automated to save time later','Only one-time scenarios are worth automating'],e:'Rare tests may not justify automation, but some complex scenarios should be automated. Where to draw the line is the key question.'},
+
+// ---------- Why automation fails (slide 11)
+{t:FAIL,s:11,q:'"Rapid changes in UI elements or API schemas exponentially increase script maintenance overhead." Which failure cause is this?',a:'Dynamic interface changes (interface volatility)',w:['Flakiness and race conditions','Verification limits','Defect leakage'],e:'Interface volatility: fast-changing UI/APIs make maintenance overhead explode.'},
+{t:FAIL,s:11,q:'What is the IMPACT of interface volatility?',a:'Tightly coupled scripts break frequently even when the application is working correctly',w:['Tests randomly pass or fail on identical code','Layout overlaps and visual glitches go undetected','Defects escape to production unnoticed'],e:'Interface volatility → tightly coupled scripts break even though functionality works.'},
+{t:FAIL,s:11,q:'Async timing issues, network delays and shared test data make tests randomly pass or fail on identical code. This is:',a:'Flakiness & race conditions',w:['Interface volatility','Verification limits','Maintenance overhead'],e:'Unreliable results (flakiness & race conditions).'},
+{t:FAIL,s:11,q:'What is the IMPACT of flaky tests, according to the lecture?',a:'False alarms reduce developer confidence in automated test results',w:['Tests become faster but less detailed','The application crashes in production','Locators must be rewritten after every release'],e:'Flakiness → false alarms → developers stop trusting the results.'},
+{t:FAIL,s:11,q:'All assertions pass, yet in production a "Buy" button is hidden behind a banner. Which failure cause explains why the tests missed it?',a:'Verification limits (DOM vs. visual UI)',w:['Flakiness & race conditions','Interface volatility','State reset challenge'],e:'Standard checks only verify HTML tags/strings, so they cannot catch layout overlaps or visual glitches.'},
+{t:FAIL,s:11,q:'Standard text and code checks only verify:',a:'Underlying HTML tags and strings',w:['Pixel-perfect visual layout','How users feel about the design','Database transaction logs'],e:'Verification limits: they check the DOM, not what the user actually sees.'},
+
+// ---------- Layers, tools & roles (slide 12)
+{t:LAY,s:12,q:'Automated testing spans which system levels?',a:'Unit, Integration, and End-to-End (E2E)',w:['Only Unit tests','Only UI tests','Requirements, Design, and Deployment'],e:'Multi-layer execution: Unit, Integration, E2E.'},
+{t:LAY,s:12,q:'From the lecture\'s tool list (Pytest, Postman, Selenium, Behave, JMeter), which is typically used for performance/load testing?',a:'JMeter',w:['Behave','Postman','Pytest'],e:'JMeter = load/performance. Pytest = unit, Postman = API, Selenium = browser UI/E2E, Behave = BDD.'},
+{t:LAY,s:12,q:'From the lecture\'s tool list, which tool is used for BDD (Gherkin) tests in Python?',a:'Behave',w:['JMeter','Postman','Selenium'],e:'Behave runs Gherkin feature files with Python step definitions, as in the BDD example (@step).'},
+{t:LAY,s:12,q:'From the lecture\'s tool list, which tool is mainly for API testing?',a:'Postman',w:['Selenium','JMeter','Behave'],e:'Postman targets APIs; Selenium drives browsers.'},
+{t:LAY,s:12,q:'According to the lecture, who executes automated tests?',a:'Developers, QA engineers, and DevOps teams alike',w:['Only QA engineers','Only developers','Only DevOps teams'],e:'Automation is executed across roles: Developers, QA, DevOps.'},
+{t:LAY,s:12,q:'"Each architectural layer requires specialized tools and frameworks." This point is called:',a:'Diverse tooling',w:['Multi-layer execution','Shift-left testing','Hybrid framework'],e:'Diverse tooling: different layers need different tools (Pytest, Postman, Selenium, Behave, JMeter).'},
+
+// ---------- Frameworks (slides 13–26)
+{t:FW,s:13,q:'A test automation framework is defined as:',a:'How you structure and organize your automated test code, project assets, and processes',w:['A single testing tool such as Selenium','The CI server that runs the test suite','The bug-tracking system used by QA'],e:'Framework = the structure and organisation of test code, assets and processes.'},
+{t:FW,s:13,q:'The lecture compares a test automation framework to:',a:'A "programming style for test automation", an architectural blueprint',w:['A test report template','A list of test cases','A licence agreement for test tools'],e:'Think of it as the architectural blueprint / coding standards for your automation project.'},
+{t:FW,s:14,q:'Automation framework types are categorized based on:',a:'Their structural approach to separating test logic, data, and resources',w:['The programming language they use','The price of the tools they need','The number of tests they can run per hour'],e:'Categorised by how they separate test logic, data and resources.'},
+{t:FW,s:14,q:'Which order goes from simplest to most complex, as in the lecture?',a:'Linear → Modular → Data-driven → Keyword-driven → BDD → Hybrid',w:['Modular → Linear → Keyword-driven → Data-driven → Hybrid → BDD','Linear → Data-driven → Modular → BDD → Keyword-driven → Hybrid','Hybrid → BDD → Keyword-driven → Data-driven → Modular → Linear'],e:'Progression: Linear (simplest) → Modular → Data-driven → Keyword → BDD → Hybrid (most complex & robust).'},
+{t:FW,s:15,q:'The Linear Automation Framework is also known as:',a:'Record and Playback',w:['Table-driven testing','Page Object Model','Behaviour-driven testing'],e:'Linear = Record and Playback.'},
+{t:FW,s:15,q:'Which describes the structure of a Linear framework?',a:'Each script is a standalone, sequential entity with hard-coded data and no modularity',w:['Scripts call reusable page classes','Test data lives in external CSV files','Steps are written as keywords in a spreadsheet'],e:'Linear: sequential, standalone scripts, hard-coded data, no reuse or separation of logic.'},
+{t:FW,s:15,q:'The login page UI changes. In a Linear framework, what happens?',a:'Every recorded test that uses the login must be fixed',w:['Only the LoginPage class must be updated','Only the CSV data file must be updated','Only the keyword library must be updated'],e:'Linear\'s main con: extremely poor reusability and maintainability.'},
+{t:FW,s:15,q:'What is the main ADVANTAGE of the Linear framework?',a:'Very quick to create, and needs minimal programming knowledge',w:['Highest reusability of all frameworks','Lets non-technical users review test tables','Best suited to large, long-term projects'],e:'Quick to create, minimal programming. But not suitable for large or long-term projects.'},
+{t:FW,s:16,q:'Which framework does this script represent?',c:'driver = webdriver.Chrome()\ndriver.get("https://mystore.com/login")\ndriver.find_element(By.ID, "username").send_keys("user123")\ndriver.find_element(By.ID, "password").send_keys("pass456")\ndriver.find_element(By.ID, "login_button").click()\nassert "Order Confirmed" in driver.page_source',a:'Linear (Record and Playback)',w:['Modular (POM)','Data-driven','Keyword-driven'],e:'All steps, data and locators are hard-coded in one sequential script, which is Linear.'},
+{t:FW,s:17,q:'In the Modular framework (POM), what does a Page Object separate?',a:'What to test (in the test script) from how to interact with the UI (in the Page Object)',w:['Test data (in CSV) from test logic (in code)','Business-readable steps from step definitions','Keywords from the engine that executes them'],e:'POM: test scripts say WHAT to test; Page classes hold elements and methods for HOW to interact.'},
+{t:FW,s:17,q:'In a good Modular framework, test scripts should:',a:'Not interact directly with web elements, but call methods on Page classes',w:['Locate every element directly with XPath','Contain all test data as hard-coded strings','Be written only in Gherkin'],e:'"In a good framework, you don\'t interact directly with a web element in your test script."'},
+{t:FW,s:17,q:'In the Modular example, what replaces the five hard-coded login steps of the Linear script?',a:'A single call: login_module.login_app("user123", "pass456")',w:['A row in LoginData.csv','A Gherkin line: Given I am logged in','A keyword row: ClickButton | Login'],e:'Common tasks become reusable functions, so the test calls login_app(...) once.'},
+{t:FW,s:17,q:'What is the main DISADVANTAGE of the Modular framework?',a:'It needs extra upfront effort to plan and structure the modules and functions',w:['Every test breaks when the login UI changes','Non-technical users can\'t read it','It can only run with Excel data'],e:'Con: upfront planning effort. Pro: high reusability and excellent maintainability.'},
+{t:FW,s:17,q:'In the Modular structure, the "Function Library / Module" layer:',a:'Stores reusable functions such as login_app(username, password)',w:['Contains the sequence of high-level calls','Stores test data in Excel files','Contains Gherkin feature files'],e:'Test scripts hold the sequence of high-level calls; the function library stores the reusable functions.'},
+{t:FW,s:18,q:'In the POM project hierarchy, what does BasePage.py contain?',a:'Common methods, e.g. driver initialization',w:['The login page elements and methods','The test execution flow','The CSV data reader'],e:'Pages/BasePage.py = common methods (driver init); LoginPage.py and CartPage.py = page-specific elements and methods.'},
+{t:FW,s:19,q:'The Data-driven framework separates:',a:'Test data from test logic',w:['Test steps (keywords) from code implementation','UI interaction from test flow','Business language from automation code'],e:'Data-driven: navigation and verification in the script; input values pulled from an external source.'},
+{t:FW,s:19,q:'Which external data sources does the lecture list for Data-driven testing?',a:'Excel, CSV, XML files, or a database',w:['Gherkin feature files only','Page Object classes','Screenshots and video recordings'],e:'External data source: Excel, CSV, XML or a database.'},
+{t:FW,s:19,q:'"A single login script runs 100 times, reading a different username/password from each row of an Excel sheet." The lecture says this is essential for:',a:'Robust negative testing (e.g. invalid inputs)',w:['Visual UI verification','Chaos engineering','Exploratory testing'],e:'Data-driven runs make negative testing with many invalid inputs practical.'},
+{t:FW,s:19,q:'What is a DISADVANTAGE of the Data-driven framework?',a:'Test case design relies entirely on the external data source structure',w:['Each script can test only one scenario','Adding new data requires changing code','Non-technical users can\'t run it'],e:'Cons: effort to set up data-connection logic; test design depends on the data source\'s structure.'},
+{t:FW,s:19,q:'What is an ADVANTAGE of the Data-driven framework?',a:'New test data can be added without touching the code',w:['No programming is ever needed','It removes the need for Page Objects','Business stakeholders can write tests in English'],e:'Pros: one script covers many scenarios (max coverage, minimal code); easy to add data.'},
+{t:FW,s:20,q:'The lecture says a Data-driven framework is typically built on top of:',a:'A Modular or Hybrid structure',w:['A Linear structure','A Keyword engine only','A BDD feature file'],e:'"It is typically built on top of a Modular or Hybrid structure."'},
+{t:FW,s:20,q:'In the Data-driven hierarchy, what is Utils/DataReader.py for?',a:'Methods that read the data files',w:['Page elements and methods','The keyword executor','Gherkin step definitions'],e:'Utils/ holds methods to read data files; Data/ holds LoginData.csv and PurchaseData.xlsx.'},
+{t:FW,s:20,q:'Which framework does this snippet represent?',c:'test_data = get_data("LoginData.csv")\nfor row in test_data:\n    username = row[\'Username\']\n    password = row[\'Password\']\n    expected_result = row[\'Expected\']\n    login_page.login(username, password)\n    assert current_result == expected_result',a:'Data-driven (on a Modular base)',w:['Linear','Keyword-driven','BDD'],e:'One script loops over rows from an external CSV, which is Data-driven. login_page shows the POM base underneath.'},
+{t:FW,s:21,q:'The Keyword-driven framework is also known as:',a:'Table-driven testing',w:['Record and Playback','Page Object Model','Behaviour-driven development'],e:'Keyword-driven = Table-driven testing.'},
+{t:FW,s:21,q:'In Keyword-driven testing, which component reads the keywords from the external file?',a:'The Test Engine (e.g. Engine/Executor.py)',w:['The Keyword Library','The Step Definitions','The Page Objects'],e:'Test Engine reads keywords; Keyword Library implements them; External Test Table lists the steps.'},
+{t:FW,s:21,q:'In Keyword-driven testing, the "Keyword Library" is:',a:'Code functions that implement what each keyword does (e.g. ClickButton → click an element)',w:['The spreadsheet listing test steps','The engine that reads the spreadsheet','The Gherkin feature files'],e:'e.g. ActionKeywords.py defines ClickButton as driver.find_element(By.ID, element).click().'},
+{t:FW,s:21,q:'Which framework does this test table represent?',c:'| Step | Keyword     | Target Element | Test Data |\n| 1    | OpenBrowser | www.mystore.com| (None)    |\n| 2    | TypeInField | Username_Field | user123   |\n| 4    | ClickButton | Login_Button   | (None)    |\n| 6    | VerifyText  | Order_Summary  | "T-Shirt" |',a:'Keyword-driven',w:['Data-driven','BDD','Linear'],e:'Actions abstracted into keywords (OpenBrowser, ClickButton, VerifyText) in a table, which is Keyword-driven.'},
+{t:FW,s:21,q:'What is the main ADVANTAGE of Keyword-driven testing?',a:'Non-technical users can easily design and review test cases',w:['Lowest initial investment of all frameworks','No technical testers are ever needed','Test data is fully separated into XML'],e:'Pros: non-technical users can design/review tests; keywords are highly reusable.'},
+{t:FW,s:21,q:'What is the main DISADVANTAGE of Keyword-driven testing?',a:'Very high initial investment in building the keyword library, needing strong technical testers',w:['Every test breaks on any UI change','Tests can\'t be reused','It can\'t read external files'],e:'Building and maintaining low-level keyword functions is costly and needs strong technical testers.'},
+{t:FW,s:21,q:'Keyword-driven testing focuses on ____, while BDD focuses on ____.',a:'what actions to perform ; what behaviour to expect',w:['what behaviour to expect ; what actions to perform','test data ; test logic','UI locators ; database state'],e:'Keyword: reuse & simplify scripts, i.e. WHAT ACTIONS. BDD: shared understanding, i.e. WHAT BEHAVIOUR.'},
+{t:FW,s:21,q:'The PURPOSE of Keyword-driven testing (vs. BDD) is to:',a:'Reuse and simplify test scripts',w:['Improve communication and shared understanding','Separate data from logic','Inject faults into production'],e:'Keyword-driven purpose: reuse and simplify scripts. BDD purpose: improve communication and shared understanding.'},
+{t:FW,s:23,q:'BDD test cases are written in a structured syntax called:',a:'Gherkin, using Given-When-Then',w:['YAML, using Setup-Run-Teardown','SQL, using Select-From-Where','Markdown, using Arrange-Act-Assert'],e:'BDD uses Gherkin with Given-When-Then.'},
+{t:FW,s:23,q:'What is the PURPOSE of BDD according to the lecture?',a:'A single source of truth for requirements and tests, readable by anyone, so the team builds the right product',w:['Maximum test coverage with minimum code','Fastest possible test creation with no programming','Automatic fixing of broken locators'],e:'BDD: single source of truth, readable regardless of technical skill, so the team builds the RIGHT product.'},
+{t:FW,s:23,q:'What are the three layers of a BDD framework?',a:'Feature files, step definitions, automation code',w:['Test engine, keyword library, test table','Data files, page objects, test scripts','Unit, integration, end-to-end'],e:'Feature files (Gherkin) → Step definitions (glue) → Automation code (often POM).'},
+{t:FW,s:23,q:'In BDD, which layer links each Gherkin step (e.g. "Given the user is logged in") to the actual automation code?',a:'Step definitions',w:['Feature files','Page objects','Test engine'],e:'Step definitions are the technical glue between Gherkin text and code.'},
+{t:FW,s:24,q:'BDD feature files use which file extension?',a:'.feature',w:['.gherkin','.bdd','.steps'],e:'Features/Login.feature, Features/Purchase.feature.'},
+{t:FW,s:24,q:'BDD aims to bridge the gap between:',a:'Business stakeholders, developers, and testers',w:['Developers and the operating system','Testers and the CI server','Frontend and backend code'],e:'BDD is highly collaborative: it bridges business stakeholders, developers and testers.'},
+{t:FW,s:24,q:'In which BDD layer does this code live?',c:'@step(\'When I add "{item}" to the cart\')\ndef step_add_item(context, item):\n    context.cart_page = CartPage(context.driver)\n    context.cart_page.add_item_to_cart(item)',a:'Step definitions',w:['Feature files','Keyword library','Data files'],e:'@step maps a Gherkin sentence to Python, which is a step definition. It then calls the POM layer (CartPage).'},
+{t:FW,s:24,q:'In the BDD hierarchy, the underlying automation code is usually built with:',a:'A Modular / Page Object Model structure',w:['A Linear record-and-playback script','A keyword spreadsheet','Raw SQL queries'],e:'Pages/ (LoginPage.py, CartPage.py) form the underlying Modular/POM layer.'},
+{t:FW,s:25,q:'Which framework is the most common and preferred in industry?',a:'Hybrid',w:['Linear','Keyword-driven','BDD'],e:'Hybrid combines the advantages of two or more types.'},
+{t:FW,s:25,q:'What is the main DISADVANTAGE of a Hybrid framework?',a:'The highest initial design and setup complexity, requiring experienced automation engineers',w:['Poor reusability','Can\'t use external data','Non-technical users can\'t run it at all'],e:'Hybrid pros: reusability, maintainability, flexibility, scalability. Con: highest setup complexity.'},
+{t:FW,s:25,q:'Which is the "common hybrid" described on slide 25?',a:'Keyword-driven logic + Data-driven test data, built on a Modular (POM) architecture',w:['Linear scripts + BDD feature files','Record and Playback + chaos engineering','Keyword-driven logic + Linear scripts'],e:'Keywords + external data + POM modular base.'},
+{t:FW,s:25,q:'"A test uses the keyword LoginWithCredentials, its credentials come from an external data file, and a modular component executes it." This is an example of:',a:'Hybrid framework',w:['Keyword-driven only','Data-driven only','BDD'],e:'Keyword + data file + modular component = Hybrid.'},
+{t:FW,s:26,q:'The Hybrid example on slide 26 combines:',a:'Modular (POM) structure with Data-driven testing',w:['Linear with Keyword-driven','BDD with Record and Playback','Keyword-driven with chaos engineering'],e:'Slide 26: Pages/ (POM) + Data/ (LoginData.csv, PurchaseInfo.xlsx) + Utilities/DataReaders.py.'},
+
+// ---------- Cost of modification (slide 27)
+{t:COST,s:27,q:'Which three kinds of modification does the cost-of-modification table compare?',a:'Interface/locators, test sequence, test data',w:['Unit, integration, E2E','Setup, execution, reporting','Tools, licences, training'],e:'Locators (a button ID/layout changes), sequence (order of actions changes), data (input values change).'},
+{t:COST,s:27,q:'Which framework has HIGH modification cost for locators, sequence AND data?',a:'Linear',w:['Modular (POM)','Data-driven','Keyword-driven'],e:'Linear: High · High · High.'},
+{t:COST,s:27,q:'Which framework has LOW modification cost for locators, sequence AND data?',a:'Hybrid',w:['Modular (POM)','BDD','Keyword-driven'],e:'Hybrid: Low · Low · Low.'},
+{t:COST,s:27,q:'A button ID changes. Which frameworks have a LOW cost to update locators?',a:'Modular (POM), BDD, and Hybrid',w:['Linear, Data-driven, and Keyword-driven','Data-driven and Keyword-driven only','Linear only'],e:'Locators: Modular Low, BDD Low, Hybrid Low; Data-driven & Keyword Medium; Linear High.'},
+{t:COST,s:27,q:'Which framework has LOW cost for sequence changes but MEDIUM cost for locator changes?',a:'Keyword-driven',w:['Data-driven','Modular (POM)','BDD'],e:'Keyword-driven: Medium · Low · Low. The sequence lives in the test table, so reordering steps is cheap.'},
+{t:COST,s:27,q:'What are Data-driven\'s costs (locators · sequence · data)?',a:'Medium · Medium · Low',w:['Low · Medium · Medium','Medium · Low · Low','High · High · High'],e:'Data-driven: Medium · Medium · Low. Data is external, so data changes are cheap.'},
+{t:COST,s:27,q:'Modular (POM) and BDD share which cost profile (locators · sequence · data)?',a:'Low · Medium · Medium',w:['Medium · Medium · Low','Low · Low · Low','Medium · Low · Low'],e:'Both: Low · Medium · Medium. Page objects absorb locator changes.'},
+
+// ---------- Metrics (slides 28–30)
+{t:MET,s:28,q:'Why measure automation, according to the lecture?',a:'To assess tangible financial and technical value instead of running tests blindly',w:['To replace manual testers with dashboards','To satisfy a legal requirement','To increase the number of test cases'],e:'Also: identify bottlenecks, flakiness and maintenance overhead.'},
+{t:MET,s:28,q:'"You can\'t improve what you don\'t measure." Which of the three questions does this answer?',a:'Did I improve my product? (Enable improvement)',w:['Is it a waste of time? (Justify effort)','Is it effective? (Determine effectiveness)','Is it secure? (Assess risk)'],e:'Enable improvement: metrics reveal bottlenecks, e.g. high flakiness in one module, which guides refactoring.'},
+{t:MET,s:28,q:'"Without metrics a manager sees only the time spent writing code; with metrics they see the time saved." Which question does this answer?',a:'Is it a waste of time? (Justify effort)',w:['Did I improve my product? (Enable improvement)','Is it effective? (Determine effectiveness)','Is it scalable? (Plan capacity)'],e:'Justify effort: automation cost vs. automation value.'},
+{t:MET,s:28,q:'Tests run faster but keep failing randomly. Which question do metrics answer here?',a:'Is it effective? (Determine effectiveness)',w:['Is it a waste of time? (Justify effort)','Did I improve my product? (Enable improvement)','Is it cheaper? (ROI)'],e:'Faster but randomly failing tests make automation ineffective, and metrics expose this.'},
+{t:MET,s:29,q:'"95% of documented user stories have at least one test case written." Which metric is this?',a:'Test coverage',w:['Automation coverage','Automation progress','Defect density'],e:'Test coverage: how much of the requirements/code the suite exercises.'},
+{t:MET,s:29,q:'Automation coverage is defined as:',a:'The percentage of total test cases converted into automated scripts',w:['The percentage of requirements with at least one test','The rate at which planned tests are automated per week','The percentage of code lines executed by tests'],e:'e.g. 600 automated out of 1,000 total = 60% automation coverage.'},
+{t:MET,s:29,q:'A team has 1,500 test cases and has automated 450 of them. What is the automation coverage?',a:'30%',w:['45%','15%','3.3%'],e:'450 / 1,500 = 0.30 = 30%.'},
+{t:MET,s:29,q:'A module of 8,000 lines has 24 confirmed defects. What is its defect density?',a:'0.003 defects/LOC',w:['0.03 defects/LOC','333 defects/LOC','0.3 defects/LOC'],e:'Defect density = defects / size = 24 / 8,000 = 0.003. (Lecture example: 10 / 1,000 = 0.01.)'},
+{t:MET,s:29,q:'Automation progress measures:',a:'The rate at which test cases planned for automation get automated over a period',w:['The share of all test cases that are automated','The time from commit to failure report','The share of defects found in production'],e:'e.g. 50 scripts this week out of 500 planned = 10% progress.'},
+{t:MET,s:29,q:'The planned automation scope is 600 scripts. This week the team automated 30. How much did automation progress advance?',a:'5%',w:['30%','20%','0.5%'],e:'30 / 600 = 5%.'},
+{t:MET,s:30,q:'Flaky tests rate is:',a:'The percentage of tests giving inconsistent Pass/Fail results on identical code builds',w:['The percentage of tests that always fail','The percentage of defects that reach production','The percentage of tests that need maintenance'],e:'e.g. 10 of 200 daily smoke tests fail randomly due to network latency = 5%.'},
+{t:MET,s:30,q:'6 out of 150 daily smoke tests fail randomly on identical builds. What is the flaky tests rate?',a:'4%',w:['6%','25%','0.4%'],e:'6 / 150 = 0.04 = 4%.'},
+{t:MET,s:30,q:'Defect leakage rate is:',a:'The percentage of defects that bypass QA automation and are caught in production',w:['The percentage of tests that fail randomly','Defects divided by lines of code','Time from commit to failure report'],e:'e.g. 5 severe bugs in production out of 100 total = 5% leakage.'},
+{t:MET,s:30,q:'Out of 200 total defects, 8 were found in production. What is the defect leakage rate?',a:'4%',w:['8%','2.5%','25%'],e:'8 / 200 = 4%.'},
+{t:MET,s:30,q:'Mean Time to Detect (MTTD) is the average time from:',a:'Code commit until an automated failure is reported',w:['Bug report until the bug is fixed','Production incident until a customer complains','Test creation until its first run'],e:'e.g. the CI pipeline alerts developers within 4.2 minutes of the commit.'},
+{t:MET,s:30,q:'"10 out of 200 daily smoke tests fail randomly due to network latency." Which metric does this example illustrate?',a:'Flaky tests rate',w:['Defect leakage rate','Defect density','Automation progress'],e:'Random failures on the same build = flakiness.'},
+
+// ---------- ROI & break-even (slides 31–34)
+{t:ROI,s:31,q:'What is the ROI formula from the lecture?',a:'ROI = (Manual effort saved − Automation cost) / Automation cost',w:['ROI = Automation cost / Manual effort saved','ROI = (Automation cost − Manual effort saved) / Manual effort saved','ROI = Manual effort saved × Automation cost'],e:'Net savings divided by what you invested.'},
+{t:ROI,s:31,q:'Why does ROI matter for automation?',a:'It translates technical work into a business term executives understand',w:['It measures how many bugs reach production','It replaces the need for test coverage metrics','It sets the order in which tests run'],e:'ROI = simplified financial justification for automation.'},
+{t:ROI,s:32,q:'In the lecture example (40 h manual per run, 24 runs/year), what is the total manual effort saved in one year?',a:'960 hours',w:['280 hours','640 hours','1,120 hours'],e:'40 h × 24 runs = 960 h.'},
+{t:ROI,s:32,q:'In the lecture example (160 h initial build, 5 h maintenance per run, 24 runs), what is the total automation cost for the year?',a:'280 hours',w:['165 hours','120 hours','3,840 hours'],e:'160 + (5 × 24) = 160 + 120 = 280 h.'},
+{t:ROI,s:32,q:'Why does the lecture example assume 24 runs per year?',a:'The team runs the regression suite once per 2-week sprint',w:['The team releases twice a month to production','There are 24 testers on the team','The suite contains 24 test cases'],e:'2-week sprint cycle → 24 sprints → 24 runs per year.'},
+{t:ROI,s:33,q:'What ROI does the lecture example produce?',a:'≈ 2.43',w:['≈ 3.43','≈ 0.29','≈ 6.0'],e:'(960 − 280) / 280 = 680 / 280 ≈ 2.43.'},
+{t:ROI,s:33,q:'How does the lecture interpret an ROI of 2.43?',a:'For every hour invested in automation this year, the team saved 2.43 hours of manual effort',w:['Automation is 2.43 times slower than manual testing','The automation will pay for itself after 2.43 years','2.43% of tests failed during the year'],e:'"For every hour invested… the team saved 2.43 hours", so highly worthwhile financially.'},
+{t:ROI,s:32,q:'Manual run = 20 h, automation build = 100 h, maintenance = 2 h per run, 25 runs per year. What is the ROI?',a:'≈ 2.33',w:['≈ 3.33','≈ 4.00','≈ 1.50'],e:'Saved = 20×25 = 500. Cost = 100 + 2×25 = 150. ROI = (500 − 150)/150 ≈ 2.33.'},
+{t:ROI,s:34,q:'What is the break-even condition for the number of runs N?',a:'N > Automation cost / (Manual effort saved per run − Maintenance effort per run)',w:['N > Manual effort saved per run / Automation cost','N > Automation cost × Maintenance effort per run','N > (Manual effort saved − Automation cost) / Automation cost'],e:'Each run nets (manual saved − maintenance); divide the up-front cost by that.'},
+{t:ROI,s:34,q:'Using the lecture example (160 h build, 40 h manual per run, 5 h maintenance per run), after how many runs does automation break even?',a:'5 runs (N > 4.57)',w:['4 runs (N > 4.0)','33 runs (N > 32)','24 runs (one full year)'],e:'160 / (40 − 5) = 160 / 35 ≈ 4.57, so N must be at least 5.'},
+{t:ROI,s:34,q:'Build cost = 200 h, manual effort saved = 30 h per run, maintenance = 10 h per run. What is the minimum number of runs to break even?',a:'11 runs',w:['10 runs','7 runs','20 runs'],e:'200 / (30 − 10) = 10, and N must be strictly greater than 10, so 11 runs.'},
+{t:ROI,s:34,q:'What does the "High Volatility Limit" boundary condition state?',a:'If maintenance per run ≥ manual effort saved per run, break-even is impossible regardless of N',w:['If N > 1000, ROI approaches zero','If automation cost is zero, ROI is infinite','If maintenance is zero, break-even happens after one run'],e:'The denominator becomes ≤ 0, so no number of runs can recover the cost.'},
+{t:ROI,s:34,q:'What does the "High Frequency Scale" (N > 1000) boundary condition state?',a:'In continuous delivery pipelines, per-execution marginal cost approaches zero, rapidly maximizing ROI',w:['Break-even becomes mathematically impossible','Maintenance cost grows exponentially with N','Flaky tests rate approaches 100%'],e:'At very high frequency the fixed cost is spread so thin that ROI is maximised.'},
+
+// ---------- Choosing a tool (slide 35)
+{t:TOOL,s:35,q:'Which is NOT one of the seven tool-selection factors in the lecture?',a:'The tool vendor\'s country of origin',w:['Evaluate team skills','Budget and licensing','Community and support'],e:'The seven: needs, technology compatibility, team skills, maintenance & scalability, budget & licensing, reporting & analytics, community & support.'},
+{t:TOOL,s:35,q:'Your team mostly knows JavaScript. Which tools does the lecture suggest?',a:'Cypress or Playwright',w:['Robot Framework or PyTest','TestComplete or UFT','GraphWalker or AltWalker'],e:'Evaluate team skills: JavaScript → Cypress / Playwright; Python → Robot Framework / PyTest.'},
+{t:TOOL,s:35,q:'Your team mostly knows Python. Which tools does the lecture suggest?',a:'Robot Framework or PyTest',w:['Cypress or Playwright','Appium or Detox','Ranorex or TestComplete'],e:'Python → Robot Framework or PyTest.'},
+{t:TOOL,s:35,q:'Your app is built with React Native. Which tools does the lecture suggest (technology compatibility)?',a:'Appium or Detox',w:['JMeter or Postman','Selenium or Cypress','Chaos Mesh or Gremlin'],e:'React Native mobile → Appium or Detox.'},
+{t:TOOL,s:35,q:'Which group lists COMMERCIAL tools (easier setup, more costly)?',a:'TestComplete, Ranorex, UFT',w:['Selenium, Cypress, Playwright','PyTest, Robot Framework, Behave','GraphWalker, AltWalker, LitmusChaos'],e:'Commercial: TestComplete, Ranorex, UFT. Open-source: Selenium, Cypress, Playwright.'},
+{t:TOOL,s:35,q:'What trade-off does the lecture give for open-source tools such as Selenium, Cypress and Playwright?',a:'Free, but may require setup and coding skills',w:['Easier setup, but more costly','Free, but can\'t integrate with CI/CD','Paid, but come with no community'],e:'Open-source = free + setup/coding effort. Commercial = easier setup + higher cost.'},
+{t:TOOL,s:35,q:'"Does the tool integrate with Jenkins, GitHub Actions or Azure DevOps and handle large suites?" Which factor is this?',a:'Consider maintenance & scalability',w:['Reporting and analytics','Budget and licensing','Define your testing needs'],e:'Maintenance & scalability: long-term upkeep, large suites, version control and CI/CD integration.'},
+{t:TOOL,s:35,q:'"Selenium has a massive global community, so it\'s easier to troubleshoot." Which factor does this illustrate?',a:'Community and support',w:['Technology compatibility','Evaluate team skills','Reporting and analytics'],e:'Community & support: active community, regular updates, good documentation.'},
+{t:TOOL,s:35,q:'You test a web app daily with regression tests. Which tools does the lecture name as suitable?',a:'Selenium or Cypress',w:['Appium or Detox','JMeter or Gremlin','GraphWalker or AltWalker'],e:'Define your testing needs: daily web regression → Selenium or Cypress.'},
+{t:TOOL,s:35,q:'"What type of application? What level of testing? How often will tests run?" These questions belong to which factor?',a:'Define your testing needs',w:['Check technology compatibility','Evaluate team skills','Community and support'],e:'Step 1, define your needs: app type (web/mobile/desktop/API/embedded), test level, run frequency.'},
+{t:TOOL,s:35,q:'A tool that tracks test results, coverage and flaky tests with clear dashboards satisfies which factor?',a:'Reporting and analytics',w:['Budget and licensing','Community and support','Technology compatibility'],e:'Good tools give clear reports and dashboards for results, coverage and flaky tests.'},
+
+// ---------- Future of automation (slides 36–37)
+{t:FUT,s:36,q:'According to the lecture, test automation is evolving from:',a:'Rule-based scripting to AI-powered intelligent testing',w:['AI-powered testing back to manual scripting','Unit testing to only end-to-end testing','Open-source tools to commercial tools only'],e:'Future focus: speed, accuracy, self-healing and smart decision-making.'},
+{t:FUT,s:37,q:'"Algorithms dynamically update broken DOM locators during runtime without human intervention." This is:',a:'AI-driven & self-healing testing',w:['Generative AI test creation','Model-based testing','Chaos engineering'],e:'Self-healing tools: Mabl, Testim.io, Katalon AI.'},
+{t:FUT,s:37,q:'Which tools are examples of AI-driven, self-healing testing?',a:'Mabl, Testim.io, Katalon AI',w:['GitHub Copilot, CodiumAI (Qodo), ZeroStep','GraphWalker, Altom AltWalker','Chaos Mesh, Gremlin, LitmusChaos'],e:'Self-healing: Mabl, Testim.io, Katalon AI.'},
+{t:FUT,s:37,q:'"LLMs synthesize test scripts, assertions and boundary data directly from user stories." This is:',a:'Generative AI test creation',w:['Self-healing testing','Model-based testing','Keyword-driven testing'],e:'Tools: GitHub Copilot, CodiumAI (Qodo), ZeroStep.'},
+{t:FUT,s:37,q:'Which tools are examples of Generative AI test creation?',a:'GitHub Copilot, CodiumAI (Qodo), ZeroStep',w:['Mabl, Testim.io, Katalon AI','GraphWalker, Altom AltWalker','TestComplete, Ranorex, UFT'],e:'GenAI test creation: Copilot, CodiumAI (Qodo), ZeroStep.'},
+{t:FUT,s:37,q:'"Test engines generate and execute test paths directly from abstract state transition diagrams." This is:',a:'Model-Based Testing (MBT)',w:['Chaos engineering','Data-driven testing','Self-healing testing'],e:'MBT tools: GraphWalker, Altom AltWalker. Note the link to the AUT-as-state-machine view.'},
+{t:FUT,s:37,q:'GraphWalker and Altom AltWalker are tools for:',a:'Model-Based Testing',w:['Chaos engineering','Self-healing locators','Load testing'],e:'MBT generates paths from state transition diagrams.'},
+{t:FUT,s:37,q:'"Intentionally injecting infrastructure faults into staging/production to validate self-recovery." This is:',a:'Chaos engineering & resilience testing',w:['Model-based testing','Generative AI test creation','Regression testing'],e:'Tools: Chaos Mesh, Gremlin, LitmusChaos.'},
+{t:FUT,s:37,q:'Chaos Mesh, Gremlin and LitmusChaos are tools for:',a:'Chaos engineering & resilience testing',w:['Generative AI test creation','Model-based testing','API testing'],e:'They inject infrastructure faults to check self-recovery.'},
+{t:FUT,s:37,q:'Which future trend most directly tackles the "interface volatility" failure cause (locators breaking after UI changes)?',a:'AI-driven & self-healing testing',w:['Chaos engineering','Model-based testing','Generative AI test creation'],e:'Self-healing updates broken DOM locators at runtime, which is the exact pain of interface volatility.'}
+];
+
+// ---------- helpers
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return (h>>>0).toString(36)};
+Q.forEach(x=>x.id=hash(x.q+x.a));
+const KEY='quiz-L4-stats';
+let stats={};try{stats=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(stats))}catch(e){}};
+const weak=()=>Q.filter(x=>stats[x.id]&&stats[x.id].miss>0);
+
+// ---------- start screen
+let mode='quick',chosen=new Set(TOPICS),round=null;
+const chips=$('chips');
+TOPICS.forEach(t=>{
+  const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed','true');
+  b.innerHTML='<span></span><i></i>';b.firstChild.textContent=t;b.lastChild.textContent=Q.filter(x=>x.t===t).length;
+  b.onclick=()=>{chosen.has(t)?chosen.delete(t):chosen.add(t);b.setAttribute('aria-pressed',chosen.has(t));refresh()};
+  chips.appendChild(b);
+});
+$('allTopics').onclick=()=>{const all=chosen.size<TOPICS.length;chosen=new Set(all?TOPICS:[]);chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',all));refresh()};
+$('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('modes').querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b));refresh()});
+function pool(){
+  const inTopics=Q.filter(x=>chosen.has(x.t));
+  if(mode==='weak')return inTopics.filter(x=>stats[x.id]&&stats[x.id].miss>0);
+  return inTopics;
+}
+function refresh(){
+  const n=pool().length,w=weak().length;
+  $('weakHint').textContent=w?w+' question'+(w>1?'s':'')+' you\'ve missed before':'Nothing missed yet. Play a round first';
+  $('allTopics').textContent=chosen.size<TOPICS.length?'Select all':'Clear all';
+  const size=mode==='quick'?Math.min(25,n):n;
+  $('count').textContent=n?size+' question'+(size>1?'s':'')+' · order and answers shuffled':'No questions match. Pick a topic'+(mode==='weak'?' or another mode':'');
+  $('begin').disabled=!n;
+}
+refresh();
+
+// ---------- running a round
+function start(list){
+  // Wrong-answer weighting: in weak mode, most-missed first after shuffle so ties stay random.
+  let qs=shuffle(list);
+  if(mode==='weak')qs.sort((a,b)=>(stats[b.id].miss-stats[b.id].ok*.5)-(stats[a.id].miss-stats[a.id].ok*.5));
+  if(mode==='quick')qs=qs.slice(0,25);
+  round={items:qs.map(x=>{const opts=shuffle([x.a,...x.w]);return{x,opts,right:opts.indexOf(x.a),pick:null}}),i:0};
+  show('quiz');render();
+}
+$('begin').onclick=()=>start(pool());
+function show(id){['start','quiz','results'].forEach(s=>$(s).classList.toggle('hidden',s!==id));scrollTo(0,0)}
+function render(){
+  const it=round.items[round.i],x=it.x,n=round.items.length;
+  const done=round.items.filter(r=>r.pick!==null),ok=done.filter(r=>r.pick===r.right).length;
+  $('pos').textContent=(round.i+1)+' / '+n;$('fill').style.width=(round.i/n*100)+'%';
+  $('live').textContent=done.length?ok+' / '+done.length+' correct':'';
+  $('qtag').textContent=x.t;$('qslide').textContent='Slide '+x.s;$('qtext').textContent=x.q;
+  $('qcode').classList.toggle('hidden',!x.c);$('qcode').textContent=x.c||'';
+  const box=$('opts');box.innerHTML='';box.classList.remove('done');
+  it.opts.forEach((o,k)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML='<span class="k">'+(k+1)+'</span><span></span>';b.lastChild.textContent=o;
+    b.onclick=()=>answer(k);box.appendChild(b);
+  });
+  $('fb').className='fb hidden';$('next').disabled=true;
+  $('next').textContent=round.i===n-1?'See results':'Next';
+}
+function answer(k){
+  const it=round.items[round.i];if(it.pick!==null)return;
+  it.pick=k;const good=k===it.right,btns=$('opts').children;
+  $('opts').classList.add('done');btns[it.right].classList.add('right');if(!good)btns[k].classList.add('wrong');
+  const s=stats[it.x.id]||(stats[it.x.id]={ok:0,miss:0});
+  // A correct answer chips away at a past miss, so a mastered question eventually leaves Weak spots.
+  if(good){s.ok++;if(s.miss>0)s.miss--}else s.miss++;
+  save();
+  const fb=$('fb');fb.className='fb '+(good?'ok':'no');
+  fb.innerHTML='<b></b><span></span>';
+  fb.firstChild.textContent=good?'Correct':'Not quite. Answer: '+it.x.a;
+  fb.lastChild.textContent=it.x.e;
+  $('next').disabled=false;$('next').focus();
+  const done=round.items.filter(r=>r.pick!==null),ok=done.filter(r=>r.pick===r.right).length;
+  $('live').textContent=ok+' / '+done.length+' correct';
+}
+function next(){if(round.i<round.items.length-1){round.i++;render()}else results()}
+$('next').onclick=next;
+$('quit').onclick=()=>{round.items=round.items.filter(r=>r.pick!==null);round.items.length?results():(show('start'),refresh())};
+addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hidden')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const it=round.items[round.i],k=+e.key;
+  if(k>=1&&k<=it.opts.length&&it.pick===null){answer(k-1);e.preventDefault()}
+  else if((e.key==='Enter'||e.key==='ArrowRight')&&it.pick!==null){next();e.preventDefault()}
+});
+
+// ---------- results
+function results(){
+  const items=round.items,ok=items.filter(r=>r.pick===r.right).length,pct=Math.round(ok/items.length*100);
+  $('pct').textContent=pct+'%';
+  $('verdict').textContent=ok+' of '+items.length+' correct. '+(pct>=90?'Excellent, the terms are sticking.':pct>=70?'Solid. Retry the missed ones to lock them in.':pct>=50?'Getting there. Drill the weak topics below.':'Keep going. Repetition is what makes this stick.');
+  const by=$('byTopic');by.innerHTML='';
+  TOPICS.forEach(t=>{
+    const r=items.filter(i=>i.x.t===t);if(!r.length)return;
+    const g=r.filter(i=>i.pick===i.right).length,p=g/r.length;
+    const row=document.createElement('div');row.className='tr';
+    row.innerHTML='<span></span><span class="tb"><i></i></span><span></span>';
+    row.children[0].textContent=t;row.children[2].textContent=g+'/'+r.length;
+    const bar=row.querySelector('i');bar.style.width=(p*100)+'%';bar.style.background=p>=.8?'var(--good)':p>=.5?'#c9a64a':'var(--bad)';
+    by.appendChild(row);
+  });
+  const missed=items.filter(r=>r.pick!==r.right),list=$('missList');list.innerHTML='';
+  $('missLabel').classList.toggle('hidden',!missed.length);$('retryMissed').classList.toggle('hidden',!missed.length);
+  missed.forEach(r=>{
+    const d=document.createElement('div');d.className='miss';
+    d.innerHTML='<div class="mq"></div><div class="my"></div><div class="ma"></div><div class="me"></div>';
+    d.children[0].textContent=r.x.q;d.children[1].textContent=r.opts[r.pick];d.children[2].textContent='✓ '+r.x.a;d.children[3].textContent=r.x.e;
+    list.appendChild(d);
+  });
+  show('results');
+}
+$('retryMissed').onclick=()=>{const m=round.items.filter(r=>r.pick!==r.right).map(r=>r.x);mode='all';start(m);syncModes()};
+$('again').onclick=()=>{const m=round.items.map(r=>r.x);mode='all';start(m);syncModes()};
+$('home').onclick=()=>{show('start');refresh()};
+function syncModes(){$('modes').querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===mode))}
+</script>
+</body>
+</html>

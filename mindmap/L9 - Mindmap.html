@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents for Software Testing — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.wide{grid-column:span 2}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}.wide{grid-column:span 1}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--edge)}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage code,.stage pre{font:11px/1.45 ui-monospace,Consolas,monospace}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .stack{display:grid}.stage .stack>*{grid-area:1/1;min-width:0}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .grow{transform:scaleX(0);transform-origin:left}.stage .grow.on{transform:none;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .tb{display:block;height:7px;border-radius:4px;background:#eef1f4;overflow:hidden}.stage .tb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.stage .spn{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #d5dce2;border-top-color:var(--accent);animation:spin .8s linear infinite;vertical-align:-2px;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform 1s cubic-bezier(.45,0,.1,1),opacity .4s}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:6px}.stage .rw:last-child{margin-bottom:0}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+.stage .box{padding:9px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#fbfcfd}
+.stage .box .tag{margin-top:7px}
+
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.stage{container-type:inline-size}
+.stage .ck.x{background:#c9787f}
+.stage .fl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.stage .fl+.fl,.stage .fl+.stack,.stage .stack+.fl{margin-top:9px}
+.stage .nd{padding:5px 9px;border:1px solid #e3e8ec;border-radius:7px;background:#fff;font-weight:600;text-align:center}.stage .nd .rs{font-weight:400}
+.stage .ar{font-style:normal;color:#a9b4bf;flex:none}.stage .dn{text-align:center;color:#a9b4bf;font-size:11px;margin:4px 0}
+.stage .bd{transition:background .3s,border-color .3s,color .3s}.stage .bd.on{background:#fae9e9;border-color:#e5c0c2;color:#9c4d54}
+.stage .gd{transition:background .3s,border-color .3s,color .3s}.stage .gd.on{background:#e8f4e9;border-color:#bfddc4;color:#39744c}
+.stage .dim{transition:opacity .4s}.stage .dim.on{opacity:.3}
+.stage .cl{font:11px/1.5 ui-monospace,Consolas,monospace;padding:1px 6px;border:1px solid transparent;border-radius:5px;color:#435367;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage .cb{padding:7px 6px;border:1px solid #e3e8ec;border-radius:8px;background:#f7f9fa}
+.stage .g2,.stage .g3,.stage .g4{display:grid;gap:8px;align-items:start}.stage .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.stage .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.stage .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .mt{margin-top:9px}.stage .rw .push{margin-left:auto;flex:none}.stage .rw>div{min-width:0}
+.stage .br{display:grid;grid-template-columns:minmax(0,92px) 1fr 42px;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;border:1px solid transparent}
+.stage svg.ch{display:block;width:100%;height:auto}.stage svg.ch text{font:600 11px Inter,ui-sans-serif,system-ui,sans-serif;fill:#566577}
+.stage .dr{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.45,0,.1,1)}.stage .dr.on{stroke-dashoffset:0}
+.stage .fo{opacity:0;transition:opacity .5s}.stage .fo.on{opacity:1}
+@container (max-width:430px){.stage .tag{white-space:normal}.stage .g3,.stage .g4{grid-template-columns:1fr}.stage .g4.keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.content .stage code{background:none;padding:0}
+.content ol{margin:0;padding-left:20px;color:#435367;font-size:13px}
+.content code{font:12px ui-monospace,Consolas,monospace;background:#ffffffbd;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.content pre{font:11.5px/1.5 ui-monospace,Consolas,monospace;background:#ffffffbd;border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre;overflow-x:auto;color:#435367}
+.content .tw{overflow-x:auto;margin:6px 0}.content table{border-collapse:collapse;width:100%;font-size:12.5px;color:#435367}.content th{color:var(--accent);text-align:left;font-weight:700}.content th,.content td{border-bottom:1px solid var(--edge);padding:5px 8px 5px 0;vertical-align:top}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+/* sticky header: full-width paper background, compacts once the page scrolls */
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);transition:padding .2s}
+header h1{transition:font-size .2s}
+main{margin-top:var(--hh,106px)}header.measure,header.measure h1{transition:none}
+header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(--paper),0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -1px)}
+header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
+@media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
+@media print{main{margin-top:0}header{position:static;box-shadow:none;clip-path:none}}
+/* expanded card: full width, animation on the left (pinned while reading), notes on the right */
+.card{overflow:clip;scroll-margin-top:72px}
+.card[open]{grid-column:1/-1}
+.card[open] .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.card[open] .content>*{grid-column:2}
+.card[open] .content>.stage{grid-column:1;grid-row:1/span 60;position:sticky;top:72px;margin:0}
+.card[open] .content>.stage+*{margin-top:0}
+.card[open] .stage svg{max-height:300px}
+@media(min-width:1200px){.card[open] .content{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
+@media(max-width:760px){.card[open] .content{display:block}.card[open] .content>.stage{position:relative;top:auto;margin:2px 0 14px}}
+@media print{.card[open]{grid-column:auto}.card[open] .content{display:block}}
+</style>
+</head>
+<body>
+<header><div><h1>Agents for Software Testing</h1><div class="sub">Lecture 09 · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ Agentic AI for Testing</strong><span>Reflection · Tool use · Planning · Multi-agent</span></div>
+<section class="board">
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🤖</span><span class="num">01</span></div><div><h2>Non-Agentic vs. Agentic</h2><div class="hint">One shot or an iterative loop</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: a one-shot prompt goes straight to the finish with broken tests; the agentic workflow outlines, inspects, runs, fixes and ends with passing tests">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Payment E2E suite</span><div class="seg"><span data-t="a" data-on="0">Zero-shot</span><span data-t="b" data-on="1-4">Agentic</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0"><div class="fl"><span class="nd">Prompt</span><i class="ar">→</i><span class="nd hl" data-on="0">Whole suite in one go</span><i class="ar">→</i><span class="nd">Finish</span></div></div><div class="fx" data-on="1-4"><div class="fl"><span class="nd hl" data-on="1">Outline</span><i class="ar">→</i><span class="nd hl" data-on="1">Inspect DOM</span><i class="ar">→</i><span class="nd hl" data-on="2">Draft</span><i class="ar">→</i><span class="nd hl" data-on="2,3">Run</span><i class="ar">⇄</i><span class="nd hl" data-on="3">Revise</span></div></div></div>
+<div class="stack mt"><div class="fx box" data-on="0"><div class="rt">Never checked the app</div><span class="tag bad">Wrong selectors, no verification</span></div><div class="fx box" data-on="1"><div class="rt">Real selectors and schemas collected</div><span class="tag">Observe</span></div><div class="fx box" data-on="2"><div class="rt">First run: 2 of 8 tests fail</div><span class="tag bad">TimeoutError: #pay-btn</span></div><div class="fx box" data-on="3"><div class="rt">Selector fixed, run again</div><span class="tag">Think → Act</span></div><div class="fx box" data-on="4"><div class="rt">8 of 8 tests pass</div><span class="tag good">Goal reached</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Linear: start → finish</b><b data-on="1-3">Observe · Think · Act</b><b data-on="4">Stops when the goal is met</b></span></div>
+</div>
+<div class="cols"><div><h3>Non-agentic (zero-shot)</h3><p>“Write a complete E2E suite for the Payment module in one go.”</p><ul><li>Linear: start → finish</li><li>No backtracking or verification</li></ul></div><div><h3>Agentic (iterative)</h3><ul><li>Outline scenarios from requirements</li><li>Inspect live DOM / API specs</li><li>Write a first draft</li><li>Run in a sandbox, check failures and coverage</li><li>Revise and fix, then repeat</li></ul></div></div><h3>What is an agentic workflow?</h3><p>An LLM-based workflow where the agent doesn’t just answer one prompt. It can <b>make decisions</b>, <b>perform multiple steps</b>, <b>use tools</b> and <b>adapt</b> to results until it reaches a goal. This is the <b>Observe–Think–Act</b> loop.</p><h3>Example · generating a test suite</h3><div class="tw"><table><tr><th>Step</th><th>Done by</th></tr><tr><td>Outline scenarios for feature X</td><td>LLM</td></tr><tr><td>Need app context or API schemas?</td><td>LLM + DOM / API docs fetch</td></tr><tr><td>Write the first draft</td><td>LLM</td></tr><tr><td>Check failing assertions or missing edge cases</td><td>LLM + human QA review</td></tr><tr><td>Revise and finalize</td><td>LLM</td></tr></table></div></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">🎚️</span><span class="num">02</span></div><div><h2>Degrees of Autonomy</h2><div class="hint">Deterministic → Exploratory</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: as autonomy rises, the agent moves from fixed steps to choosing tools to writing its own tools">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Autonomy</span><div class="seg"><span data-t="a" data-on="0">Less</span><span data-t="b" data-on="1">Semi</span><span data-t="c" data-on="2">Highly</span></div></div>
+  <div class="body">
+<div class="br"><span>Autonomy</span><span class="stack"><span class="tb fx" data-on="0"><i class="grow" data-on="0" style="width:18%"></i></span><span class="tb fx" data-on="1"><i class="grow" data-on="1" style="width:55%"></i></span><span class="tb fx" data-on="2"><i class="grow" data-on="2" style="width:96%"></i></span></span><span></span></div><div class="br"><span>Predictability</span><span class="stack"><span class="tb fx" data-on="0"><i class="grow" data-on="0" style="width:96%"></i></span><span class="tb fx" data-on="1"><i class="grow" data-on="1" style="width:60%"></i></span><span class="tb fx" data-on="2"><i class="grow" data-on="2" style="width:25%"></i></span></span><span></span></div>
+<div class="stack mt"><div class="fx box" data-on="0"><div class="rt">Jira → Gherkin generator</div><div class="rs">Every step and tool call is hard-coded</div></div><div class="fx box" data-on="1"><div class="rt">Chooses: Playwright, SQL or logs?</div><div class="rs">Engineers define the tools, the agent picks</div></div><div class="fx box" data-on="2"><div class="rt">Writes its own HMAC signing script</div><div class="rs">Plans the strategy and creates tools on the fly</div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Deterministic</b><b data-on="1">Adaptive</b><b data-on="2">Exploratory &amp; tool-creating</b></span></div>
+</div>
+<div class="tw"><table><tr><th></th><th>Less autonomous</th><th>Semi-autonomous</th><th>Highly autonomous</th></tr><tr><td><b>Style</b></td><td>Deterministic</td><td>Adaptive</td><td>Exploratory, tool-creating</td></tr><tr><td><b>Steps</b></td><td>Fixed by the QA engineer</td><td>Agent makes routing decisions</td><td>Agent plans a multi-step strategy</td></tr><tr><td><b>Tools</b></td><td>Calls are hard-coded</td><td>Predefined, agent chooses</td><td>Writes and runs new tools</td></tr><tr><td><b>Notes</b></td><td>Autonomy limited to text/code generation. Best for strict CI/CD regression gates</td><td>Playwright, SQL, logs</td><td>Less predictable, harder to control</td></tr></table></div><h3>Same request, two pipelines: “Test login flow”</h3><ul><li><b>Less:</b> LLM generates search queries → fetch Jira/PRD → fetch DOM → LLM writes test cases</li><li><b>More:</b> LLM picks context sources → query logs → LLM picks top 5 edge cases → fetch DOM → draft → <b>reflect &amp; improve</b> → verified suite</li></ul></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🚀</span><span class="num">03</span></div><div><h2>Benefits &amp; Suited Tasks</h2><div class="hint">Quality · Speed · Modularity</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: a lighter model scores 48 percent alone and a frontier model 67 percent; inside an agentic loop they reach 85 and 95 percent">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Success rate</span><span class="btn" data-t="go">Add loop</span></div>
+  <div class="body">
+<div class="br"><span>Lighter LLM</span><span class="tb"><i class="grow" data-on="0-1" style="width:48%;background:#cbd3dc"></i></span><span class="muted">48%</span></div><div class="br"><span>Frontier LLM</span><span class="tb"><i class="grow" data-on="0-1" style="width:67%;background:#cbd3dc"></i></span><span class="muted">67%</span></div>
+<div class="fx" data-on="1"><div class="br hl" data-on="1"><span>Lighter + loop</span><span class="tb"><i class="grow" data-on="1" style="width:85%"></i></span><span class="muted">85%</span></div><div class="br"><span>Frontier + loop</span><span class="tb"><i class="grow" data-on="1" style="width:95%"></i></span><span class="muted">95%</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Zero-shot, single prompt</b><b data-on="1">The loop beats a bigger model</b></span></div>
+</div>
+<h3>Key benefits</h3><ol><li><b>Better quality &amp; reliability:</b> a lighter model in a self-debugging loop (85%) beats a frontier model used zero-shot (67%)</li><li><b>Faster through parallelization:</b> several agents test UI, API and logs at the same time</li><li><b>Modular architecture:</b> swap tools (Selenium → Playwright) or use a different LLM per step (fast for log parsing, reasoning for root cause)</li></ol><h3>Which QA tasks suit agents? (easier → harder)</h3><div class="tw"><table><tr><th>Task</th><th>Why</th></tr><tr><td><b>Log &amp; crash triage</b></td><td>Fixed two-step procedure, text only</td></tr><tr><td><b>Bug report verification</b></td><td>Clear workflow with a human in the loop</td></tr><tr><td><b>Root-cause investigation</b></td><td>Steps are not known ahead of time</td></tr><tr><td><b>Computer-use browser testing</b></td><td>Multimodal + planning on the fly; less reliable today</td></tr></table></div><p><b>Easier:</b> clear steps, standard procedures. <b>Harder:</b> unknown steps, adapting on the fly, multimodal inputs.</p></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🧱</span><span class="num">04</span></div><div><h2>Breaking Down Workflows</h2><div class="hint">LLM or tool? · Building blocks</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: the same job is split from one step into three and then five, and the result improves from not good enough to reliable">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">E2E suite workflow</span><div class="seg"><span data-t="a" data-on="0">1 step</span><span data-t="b" data-on="1">3 steps</span><span data-t="c" data-on="2">5 steps</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0"><div class="rw"><span class="tag">LLM</span><span>Generate the E2E suite</span></div></div><div class="fx" data-on="1"><div class="rw"><span class="tag">LLM</span><span>Plan scenarios</span></div><div class="rw"><span class="tag good">LLM + tool</span><span>Fetch DOM / API</span></div><div class="rw"><span class="tag">LLM</span><span>Write tests</span></div></div><div class="fx" data-on="2"><div class="rw"><span class="tag">LLM</span><span>Plan scenarios</span></div><div class="rw"><span class="tag good">LLM + tool</span><span>Fetch DOM / API</span></div><div class="rw"><span class="tag">LLM</span><span>Draft tests</span></div><div class="rw"><span class="tag good">LLM + tool</span><span>Run and analyze logs</span></div><div class="rw"><span class="tag">LLM</span><span>Revise the script</span></div></div></div>
+<div class="stack mt"><div class="fx" data-on="0"><span class="tag bad">Not good enough</span></div><div class="fx" data-on="1"><span class="tag bad">Still flaky</span></div><div class="fx" data-on="2"><span class="tag good">Reliable &amp; verified</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Direct</b><b data-on="1">Better, but never runs the tests</b><b data-on="2">Decomposed</b></span></div>
+</div>
+<h3>The core question for every step</h3><p>“Can this step be implemented with an <b>LLM</b> or a <b>tool</b> (API / function call)?”</p><p><b>If no:</b> ask “How would a human QA do this?” and split it into smaller, executable steps.</p><h3>Building blocks</h3><div class="tw"><table><tr><th>Block</th><th>Examples</th><th>Use in testing</th></tr><tr><td><b>LLMs</b></td><td>GPT, Claude, Llama</td><td>Test generation, tool routing, extracting bug details</td></tr><tr><td><b>Specialized AI models</b></td><td>OCR / PDF-to-text, vision</td><td>Parsing requirements, checking layouts and screenshots</td></tr><tr><td><b>APIs</b></td><td>Jira/Xray, Slack, REST/GraphQL</td><td>Create bugs, send alerts, test endpoints</td></tr><tr><td><b>Information retrieval</b></td><td>Test databases (SQL), RAG</td><td>Query test data, search PRDs and past bugs</td></tr><tr><td><b>Code execution</b></td><td>Playwright/Pytest sandboxes, Python</td><td>Run E2E tests, generate test data</td></tr></table></div><p>The first two are <b>models</b>; the last three are <b>tools</b>.</p></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🧩</span><span class="num">05</span></div><div><h2>Four Design Patterns</h2><div class="hint">Reusable ways to build agents</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: the four patterns light up in turn with a one-line example of each">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Agentic patterns</span></div>
+  <div class="body">
+<div class="g4 keep"><span class="nd hl" data-on="0">Reflection</span><span class="nd hl" data-on="1">Tool use</span><span class="nd hl" data-on="2">Planning</span><span class="nd hl" data-on="3">Multi-agent</span></div>
+<div class="stack mt"><div class="fx box" data-on="0"><div class="rt">Write test ⇄ fix error</div><div class="rs">Critiques its own script and improves it</div></div><div class="fx box" data-on="1"><div class="rt">LLM → browser / DB / logs</div><div class="rs">Calls functions to act on the QA stack</div></div><div class="fx box" data-on="2"><div class="rt">Goal → step 1 → step 2 → step 3</div><div class="rs">Decides the order of steps at runtime</div></div><div class="fx box" data-on="3"><div class="rt">Planner + coder + reviewer</div><div class="rs">Specialists share one complex task</div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Pattern 1</b><b data-on="1">Pattern 2</b><b data-on="2">Pattern 3</b><b data-on="3">Pattern 4</b></span></div>
+</div>
+<h3>What are agentic design patterns?</h3><p>Reusable ways to design AI agents so they can plan, use tools and complete tasks step by step.</p><ol><li><b>Reflection:</b> the agent critiques its own test script or inspects run errors, then self-heals</li><li><b>Tool use:</b> functions to interact with the QA stack (Playwright, SQL, API clients, Jira)</li><li><b>Planning:</b> the LLM decides the sequence of steps and tools, without a hard-coded workflow</li><li><b>Multi-agent collaboration:</b> specialized agents (test architect, automation coder, security tester, bug triager) work together</li></ol></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🪞</span><span class="num">06</span></div><div><h2>Reflection</h2><div class="hint">Draft v1 → critique → v2</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: a fast model drafts a test with a brittle locator and a fixed sleep; a reasoning model reviews it against a checklist and outputs a cleaner version">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">test_login.py</span><span class="btn" data-t="go">Reflect</span></div>
+  <div class="body">
+<div class="cb"><div class="stack"><div class="fx" data-on="0-1"><div class="cl bd" data-on="1">page.click("//div[3]/button")</div><div class="cl bd" data-on="1">time.sleep(5)</div><div class="cl"> </div></div><div class="fx" data-on="2"><div class="cl gd" data-on="2">page.get_by_role("button", name="Login").click()</div><div class="cl gd" data-on="2">expect(page).to_have_url("/home")</div></div></div></div>
+<div class="stack mt"><div class="fx" data-on="0"><span class="tag">LLM 1 · fast model</span></div><div class="fx" data-on="1"><span class="tag bad">Brittle XPath</span> <span class="tag bad">sleep()</span> <span class="tag bad">No assertion</span></div><div class="fx" data-on="2"><span class="tag good">LLM 2 · reasoning model</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Draft v1</b><b data-on="1">Critique with a checklist</b><b data-on="2">Improved v2</b></span></div>
+</div>
+<h3>The pattern</h3><p>Prompt an LLM to critique its own first draft (v1) and generate an improved version (v2).</p><p><b>Pro tip:</b> use a <b>fast model</b> for v1 and a <b>reasoning model</b> for checking and v2.</p><h3>Why not direct generation?</h3><p>Zero-shot = no examples (one-shot = 1, few-shot = several). It’s fast, but prone to bugs. Research (Madaan et al., <b>Self-Refine</b>) shows reflection consistently improves results.</p><div class="tw"><table><tr><th>QA task</th><th>Common zero-shot bug</th><th>Reflection check</th></tr><tr><td>Nested JSON payload</td><td>Missing bracket, wrong type</td><td>Validate JSON syntax &amp; OpenAPI schema</td></tr><tr><td>Bug reproduction steps</td><td>Skipped precondition</td><td>Check coherence &amp; completeness</td></tr><tr><td>Synthetic test data</td><td>Invalid or offensive string</td><td>Filter problematic values</td></tr></table></div><h3>Writing reflection prompts</h3><ol><li><b>State the action:</b> tell it to review, critique and revise</li><li><b>Give concrete criteria:</b> a checklist, not “make it better”</li></ol><pre>Review the Playwright script draft. Check that locators avoid
+brittle XPaths, verify explicit waits are used instead of
+sleep(), and ensure negative assertions are included.
+Output the revised script.</pre></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🩹</span><span class="num">07</span></div><div><h2>External Feedback &amp; Self-Healing</h2><div class="hint">Break the reflection plateau</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: three curves: no reflection flattens early, reflection flattens higher, and reflection with external feedback climbs the most">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Performance over time</span></div>
+  <div class="body">
+<svg class="ch" viewBox="0 0 520 170"><path d="M30 8V146H505" fill="none" stroke="#cbd3dc"/><path class="dr" data-on="0-3" pathLength="1" d="M30 146C70 112 120 108 360 108" stroke="#c9787f"/><path class="dr" data-on="1-3" pathLength="1" d="M170 108C230 104 240 72 360 70" stroke="#315f91"/><path class="dr" data-on="2-3" pathLength="1" d="M170 108C240 104 250 26 360 22" stroke="#39744c"/><text class="fo" data-on="0-3" x="368" y="112">No reflection</text><text class="fo" data-on="1-3" x="368" y="74">Reflection</text><text class="fo" data-on="2-3" x="368" y="26">+ external feedback</text><text x="268" y="164" text-anchor="middle" style="font-weight:400">time spent on prompt engineering</text></svg>
+<div class="fl fx" data-on="3"><span class="nd">test_v1</span><i class="ar">→</i><span class="nd">Run</span><i class="ar">→</i><span class="nd bd" data-on="3">TimeoutError</span><i class="ar">→</i><span class="nd">Reflect</span><i class="ar">→</i><span class="nd gd" data-on="3">test_v2</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Quick plateau</b><b data-on="1">Higher, then flat again</b><b data-on="2">Real outputs break the ceiling</b><b data-on="3">Self-healing test flow</b></span></div>
+</div>
+<h3>Why external feedback?</h3><p>Pure self-reflection uses only the LLM’s internal knowledge. <b>Real execution outputs</b> make reflection much more accurate.</p><h3>Self-healing test automation</h3><ol><li><b>Draft:</b> LLM writes <code>test_v1.py</code></li><li><b>Execute (external tool):</b> run it in Pytest / Playwright</li><li><b>Capture feedback:</b> stack traces, <code>TimeoutError</code>, assertion failures</li><li><b>Reflect &amp; patch:</b> feed the logs back to get <code>test_v2.py</code></li></ol><p><b>Takeaway:</b> always feed real test-run logs or DOM diffs into the reflection step when possible.</p><h3>Three performance levels</h3><ul><li><b>No reflection:</b> improves at first, then quickly plateaus</li><li><b>Reflection:</b> higher, then levels off again</li><li><b>Reflection + external feedback:</b> the biggest jump</li></ul><div class="tw"><table><tr><th>QA challenge</th><th>Feedback tool</th></tr><tr><td>Flaky / broken script</td><td>Runner stack trace &amp; DOM diff</td></tr><tr><td>Leaked PII / forbidden strings</td><td>Regex pattern matcher</td></tr><tr><td>Invalid API payload</td><td>JSON / OpenAPI schema validator</td></tr></table></div></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">📸</span><span class="num">08</span></div><div><h2>Multimodal Reflection</h2><div class="hint">The DOM passes, the UI is broken</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: the DOM test passes although a cookie banner covers the pay button; a multimodal critic sees it in the screenshot and the layout is fixed">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Mobile checkout</span><span class="btn" data-t="go">Check screenshot</span></div>
+  <div class="body">
+<style>.ph{width:150px;margin:0 auto;border:2px solid #cbd3dc;border-radius:14px;padding:10px;background:#fff;position:relative;height:118px}.ph .pay{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;border-radius:6px;padding:5px;background:#e8f4e9;color:#39744c;font-weight:700}.ph .ban{position:absolute;left:4px;right:4px;bottom:5px;height:50px;border-radius:6px;padding:5px;background:#fae9e9;color:#9c4d54;font-size:11px;text-align:center}</style>
+<div class="g2" style="align-items:center"><div class="ph"><b>Order #402</b><div class="rs">Total: 59.00</div><div class="pay">Pay now</div><div class="ban fx" data-on="0-1">Cookie policy</div></div><div><div class="rw"><span>DOM: button exists</span><i class="ck push" data-on="0-2">✓</i></div><div class="rw"><span>Screenshot: visible</span><span class="push stack"><i class="ck x" data-on="1">✕</i><i class="ck" data-on="2">✓</i></span></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">DOM assertion passes</b><b data-on="1">Critic: button blocked by the banner</b><b data-on="2">Fixed and verified</b></span></div>
+</div>
+<h3>The idea</h3><p>In the reflection phase, give a multimodal LLM both the <b>test code / DOM</b> and the <b>rendered screenshot</b>. It catches visual layout bugs that DOM assertions miss. A different model (a reasoning model) can be a great critic.</p><h3>The flow</h3><ol><li><b>Run test (tool):</b> execute the Playwright checkout test on a mobile viewport and capture <code>checkout_v1.png</code></li><li><b>Visual reflection (LLM 2, multimodal critic):</b> look for overlapping elements, clipped text or blocked buttons</li><li><b>Revise &amp; verify (tool):</b> update the assertions or CSS and re-run to get a clean <code>checkout_v2.png</code></li></ol></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">📏</span><span class="num">09</span></div><div><h2>Is Reflection Worth It?</h2><div class="hint">Objective &amp; subjective evals</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: against ground truth reflection raises the pass rate from 87 to 95 percent; for subjective output pairwise comparison is biased and a zero or one rubric is better">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Reflection eval</span><div class="seg"><span data-t="a" data-on="0">Objective</span><span data-t="b" data-on="1">Pairwise</span><span data-t="c" data-on="2">Rubric</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0"><div class="br"><span>v1 no reflect</span><span class="tb"><i class="grow" data-on="0" style="width:87%;background:#cbd3dc"></i></span><span class="muted">87%</span></div><div class="br"><span>v2 reflect</span><span class="tb"><i class="grow" data-on="0" style="width:95%"></i></span><span class="muted">95%</span></div><div style="margin-top:8px"><span class="tag good">Compared with verified SQL</span></div></div><div class="fx" data-on="1"><div class="g2"><div class="nd bd" data-on="1">Chart A (first)</div><div class="nd">Chart B</div></div><div class="mt"><span class="tag bad">Position bias: the judge favors A</span></div></div><div class="fx" data-on="2"><div class="g2"><div class="nd">Clear title · 1</div><div class="nd">Axis labels · 1</div><div class="nd">Readable type · 1</div><div class="nd">Accurate range · 0</div></div><div class="mt"><span class="tag good">One output at a time, sum the points</span></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Code + ground truth</b><b data-on="1">Avoid: which is better?</b><b data-on="2">Best practice: binary rubric</b></span></div>
+</div>
+<p>Reflection adds <b>latency and cost</b>. Measure whether it really improves accuracy before keeping it.</p><h3>Objective evals (code + ground truth)</h3><ul><li>Build 10–15 prompts with known correct answers, e.g. SQL that checks the DB state</li><li>Compare <b>no reflection (v1)</b> with <b>reflection (v2)</b></li><li>Re-run the suite every time you tune a prompt</li></ul><div class="tw"><table><tr><th>Approach</th><th>Pass rate</th></tr><tr><td>Ground truth</td><td>100% (baseline)</td></tr><tr><td>No reflection (v1)</td><td>87%</td></tr><tr><td><b>With reflection (v2)</b></td><td><b>95%</b> (+8 points)</td></tr></table></div><h3>Subjective evals (LLM-as-a-judge)</h3><p>Open-ended outputs, such as visual reports, layouts or bug report clarity, are not simply right or wrong.</p><ul><li><b>Avoid pairwise comparison:</b> unreliable, with strong <b>position bias</b> (LLMs often favor the first option)</li><li><b>Use a binary rubric:</b> grade one output at a time, 0 or 1 per criterion, then sum</li><li><b>Example rubric:</b> clear title, axis labels present, readable chart type, accurate data range</li></ul></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🔧</span><span class="num">10</span></div><div><h2>Tool Use</h2><div class="hint">Giving LLMs hands to act</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" role="img" aria-label="Animation: for a failed order the agent checks the database, then the logs, then files a bug; for a completed order it stops after one check">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Order #402</span><div class="seg"><span data-t="a" data-on="0-3">Failed</span><span data-t="b" data-on="4-5">Completed</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0-3"><div class="rw"><span class="tag">check_db_state</span><span class="push"><span class="tag bad fx" data-on="0-3">FAILED · 504</span></span></div><div class="rw"><span class="tag">query_test_logs</span><span class="push"><span class="tag bad fx" data-on="1-3">GatewayTimeout</span></span></div><div class="rw"><span class="tag">create_jira_ticket</span><span class="push"><span class="tag good fx" data-on="2-3">BUG-820</span></span></div></div><div class="fx" data-on="4-5"><div class="rw"><span class="tag">check_db_state</span><span class="push"><span class="tag good fx" data-on="4-5">COMPLETED</span></span></div><div class="rw dim" data-on="5"><span class="tag">query_test_logs</span><span class="push">skipped</span></div><div class="rw dim" data-on="5"><span class="tag">create_jira_ticket</span><span class="push">skipped</span></div></div></div>
+<div class="stack mt"><div class="fx box rs" data-on="3">“Order #402 failed with a gateway timeout. Logged BUG-820.”</div><div class="fx box rs" data-on="5">“Order #402 succeeded; no bug logged.”</div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-2">Each result decides the next call</b><b data-on="3">Final summary</b><b data-on="4-5">Same tools, different path</b></span></div>
+</div>
+<h3>What are tools?</h3><p>Functions the LLM can <b>request to call</b> to fetch real-time data, run computations or trigger external actions.</p><h3>How tool execution works</h3><ol><li><b>Prompt + tool definitions:</b> the LLM sees the question and the available tools</li><li><b>Tool call request:</b> the LLM selects a function and its arguments</li><li><b>Execute &amp; return:</b> the <b>application</b> runs the code and adds the result to the context</li><li><b>Final response:</b> the LLM uses it to answer</li></ol><p>Example: “Did test_user get created in the DB?” → <code>check_db_user(email)</code> → <code>status: "active", id: 402</code> → “Yes, user ID 402 is active.”</p><h3>Multiple tools</h3><p>Real agents need a toolkit. The LLM chains tools, and the path depends on the results:</p><ul><li><b>Completed order:</b> check DB → done, no ticket</li><li><b>Failed order:</b> check DB → query logs → create ticket</li></ul></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">📜</span><span class="num">11</span></div><div><h2>Tool Syntax</h2><div class="hint">JSON schema &amp; tool_call_id</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: the app sends a tool schema, the LLM creates a call with an id, the app returns the result with the same id, and the LLM answers">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">messages[ ]</span></div>
+  <div class="body">
+<div class="rw fx" data-on="0-3"><span class="tag">App → LLM</span><code>tools: check_order_status(order_id)</code></div><div class="rw fx" data-on="1-3"><span class="tag good">LLM → App</span><div><code>id: <b>call_98a7f</b></code><br><code>order_id: "ORD-1042"</code></div></div><div class="rw fx" data-on="2-3"><span class="tag">App → LLM</span><div><code>tool_call_id: <b>call_98a7f</b></code><br><code>"FAILED: 502 Bad Gateway"</code></div></div><div class="rw fx" data-on="3"><span class="tag good">LLM → User</span><span>Order ORD-1042 failed due to 502 Bad Gateway.</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">1 · Expose the tool (no id yet)</b><b data-on="1">2 · LLM creates a unique id</b><b data-on="2">3 · App echoes the same id</b><b data-on="3">4 · Final answer</b></span></div>
+</div>
+<h3>Who runs the function?</h3><p>The LLM only <b>requests</b> the call. The client framework (aisuite / OpenAI SDK) <b>executes</b> it locally and returns the result.</p><h3>From Python to JSON schema</h3><p>The function name, docstring and parameter types are translated automatically:</p><pre>def check_order_status(order_id: str) -&gt; str:
+    """Fetches live order status from the staging DB."""
+    return db.query_status(order_id)
+
+response = client.chat.completions.create(
+    model="openai:gpt-4o", messages=messages,
+    tools=[check_order_status], max_turns=5)</pre><p><code>max_turns=5</code> is a safety limit on sequential tool calls, to prevent infinite loops.</p><h3>The four messages</h3><ol><li><b>App → LLM:</b> prompt + JSON schema (no id yet)</li><li><b>LLM → App:</b> <code>tool_calls</code> with a new unique <code>id</code>, the function name and JSON arguments</li><li><b>App → LLM:</b> <code>role: "tool"</code> with the <b>same</b> <code>tool_call_id</code> and the result</li><li><b>LLM → User:</b> final answer</li></ol><p>The matching id links each result to the right call, which is critical when several tools run in parallel.</p></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">🐍</span><span class="num">12</span></div><div><h2>Code Execution &amp; MCP</h2><div class="hint">Dynamic scripts · Sandbox</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: the agent writes Python, the first version fails in the sandbox, the traceback goes back to the model and version two succeeds">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Sandbox</span><span class="btn" data-t="go">Execute</span></div>
+  <div class="body">
+<div class="cb"><div class="cl">&lt;execute_python&gt;</div><div class="stack"><div class="cl fx bd" data-on="0-1">payloads = [boundary(i) for i in range(50)</div><div class="cl fx gd" data-on="2-3">payloads = [boundary(i) for i in range(50)]</div></div><div class="cl">&lt;/execute_python&gt;</div></div><div class="dn">↓ runs in Docker / E2B</div>
+<div class="stack"><div class="fx box rs" data-on="0">Waiting for code</div><div class="fx box" data-on="1"><div class="rt">SyntaxError: '[' was never closed</div><span class="tag bad">Traceback → LLM</span></div><div class="fx box" data-on="2"><div class="rt">Code v2 (patched)</div><span class="tag">Running again…</span></div><div class="fx box" data-on="3"><div class="rt">50 payloads generated and validated</div><span class="tag good">Result → LLM → final output</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Code v1</b><b data-on="1">Failed safely inside the sandbox</b><b data-on="2">Self-healing</b><b data-on="3">Done</b></span></div>
+</div>
+<h3>Why code execution?</h3><p>Single-purpose tools are like adding every button to a scientific calculator. Instead, let the LLM write Python inside <code>&lt;execute_python&gt;</code> tags. The app extracts it with regex, runs it locally and feeds the output back.</p><ul><li><b>Reflection on errors:</b> pass the traceback to the LLM to revise and retry (code v2)</li><li><b>Sandboxing:</b> plain <code>exec()</code> can run destructive commands such as <code>rm *.py</code>. Always isolate in <b>Docker</b> or <b>E2B</b></li></ul><h3>MCP · Model Context Protocol (hidden slide)</h3><ul><li><b>Problem:</b> connecting M AI apps to N tools needs <b>M × N</b> custom wrappers</li><li><b>Solution:</b> a standard between <b>MCP clients</b> (Cursor, Claude Desktop, your QA agent) and <b>MCP servers</b> (GitHub, PostgreSQL, Slack), which reduces the work to <b>M + N</b></li></ul></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🗓️</span><span class="num">13</span></div><div><h2>Planning</h2><div class="hint">The agent decides the steps</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" role="img" aria-label="Animation: for a VIP checkout bug the planner writes three steps, then runs them one at a time, passing each output to the next">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">LLM planner</span><span class="btn" data-t="go">Plan</span></div>
+  <div class="body">
+<div class="cb"><div>Verify the checkout bug for VIP users &amp; log a ticket</div></div><div class="dn">↓ plan at runtime</div>
+<div class="rw fx" data-on="1-4"><span>1 · query_crash_logs</span><i class="ck push" data-on="2-4">✓</i></div><div class="rw fx" data-on="1-4"><span>2 · check_staging_db</span><i class="ck push" data-on="3-4">✓</i></div><div class="rw fx" data-on="1-4"><span>3 · create_jira_bug</span><i class="ck push" data-on="4">✓</i></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">No hard-coded path</b><b data-on="1">Planning phase</b><b data-on="2-3">Each output feeds the next step</b><b data-on="4">Goal reached</b></span></div>
+</div>
+<h3>What is planning?</h3><p>Instead of a hard-coded sequence of tool calls, the LLM <b>generates a step-by-step plan at runtime</b> and executes each step in order. Every step gets the previous step’s output.</p><h3>Same toolkit, different plans</h3><ul><li><b>“Triage payment error”:</b> search_logs → query_db → log_bug</li><li><b>“Verify hotfix build”:</b> query_db → run_test</li></ul><div class="tw"><table><tr><th>Strength</th><th>Trade-off</th></tr><tr><td>No hard-coded paths; great for agentic coding and automated test creation</td><td>Less predictable at runtime; needs strong evals and safety guardrails</td></tr></table></div><h3>Plan format: text → JSON → code</h3><ul><li><b>Plain text:</b> ambiguous, prone to parsing errors</li><li><b>JSON (or XML):</b> a strict, predictable schema that code can execute. List the tools and required fields in the system prompt</li><li><b>Python code:</b> rich logic and loops, highest accuracy, requires a sandbox</li></ul><pre>{"plan": [
+  {"step": 1, "description": "Check staging DB for Order #402",
+   "tool": "query_staging_db", "args": {"order_id": "402"}},
+  {"step": 2, "description": "Log bug if payment status failed",
+   "tool": "create_jira_bug", "args": {"summary": "..."}}
+]}</pre></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">📊</span><span class="num">14</span></div><div><h2>Planning with Code</h2><div class="hint">Code beats JSON and text</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" role="img" aria-label="Animation: planning as code reaches 74.4 percent, compared with 52.4 for JSON and 53.7 for plain text">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Success rate · GPT-4</span></div>
+  <div class="body">
+<div class="br"><span>Text</span><span class="tb"><i class="grow" data-on="0-3" style="width:53.7%;background:#cbd3dc"></i></span><span class="muted">53.7%</span></div><div class="br"><span>JSON</span><span class="tb"><i class="grow" data-on="1-3" style="width:52.4%;background:#cbd3dc"></i></span><span class="muted">52.4%</span></div><div class="br hl" data-on="2-3"><span>Code</span><span class="tb"><i class="grow" data-on="2-3" style="width:74.4%"></i></span><span class="muted">74.4%</span></div>
+<div class="stack mt"><div class="fx rs" data-on="0-2">M3ToolEval benchmark (Wang et al., 2024)</div><div class="fx" data-on="3"><span class="tag good">One script instead of 4+ tool calls</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Plain-text plan</b><b data-on="1">JSON plan</b><b data-on="2-3">Python code plan</b></span></div>
+</div>
+<h3>How it works</h3><ol><li><b>Ask for code in XML tags:</b> <code>&lt;execute_python&gt;...&lt;/execute_python&gt;</code></li><li><b>The plan is in the code:</b> comments outline the steps (load → filter → deduplicate → assert), using libraries the LLM already knows</li><li><b>Execute safely</b> in a sandbox to get the exact answer</li></ol><pre># "How many unique API timeout errors last week?"
+# Step 1: Load staging test logs &amp; parse timestamps
+df = pd.read_csv("staging_test_logs.csv", parse_dates=["timestamp"])
+# Step 2: Filter for timeout errors in the last 7 days
+week_ago = pd.Timestamp.today() - pd.Timedelta(days=7)
+t = df[(df["timestamp"] &gt;= week_ago) &amp; (df["error"] == "TIMEOUT")]
+# Step 3: Drop duplicate retries and count
+print(t.drop_duplicates(subset=["endpoint"]).shape[0])</pre><h3>Success rate by plan format (%)</h3><div class="tw"><table><tr><th>Model</th><th>Code</th><th>JSON</th><th>Text</th></tr><tr><td>GPT-4</td><td><b>74.4</b></td><td>52.4</td><td>53.7</td></tr><tr><td>Claude-2</td><td><b>54.9</b></td><td>39.0</td><td>29.3</td></tr><tr><td>GPT-3.5</td><td><b>51.2</b></td><td>26.8</td><td>20.7</td></tr><tr><td>Gemini-Pro</td><td><b>22.0</b></td><td>19.5</td><td>11.0</td></tr><tr><td>Llama-2-70b</td><td><b>11.0</b></td><td>3.7</td><td>3.7</td></tr></table></div><h3>Advantages and limits</h3><ul><li><b>Fewer tools:</b> pandas filters, sorts and counts</li><li><b>Less LLM interaction:</b> one script instead of many calls</li><li><b>Security:</b> isolated sandbox, no access to sensitive files</li><li><b>When:</b> code for analyzing thousands of results; <b>predefined JSON tools</b> for sensitive actions such as deploying to production</li></ul></div></details>
+
+<details class="card gray wide"><summary><div class="top"><span class="emoji">👥</span><span class="num">15</span></div><div><h2>Multi-Agent Workflows</h2><div class="hint">Roles · Agents as tools · Communication patterns</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s15" data-stage="s15" role="img" aria-label="Animation: four ways agents communicate: a chain, a manager with workers, several levels of managers, and everyone talking to everyone">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Communication patterns</span><div class="seg"><span data-t="a" data-on="0">Linear</span><span data-t="b" data-on="1">Hub</span><span data-t="c" data-on="2">Deeper</span><span data-t="d" data-on="3">Mesh</span></div></div>
+  <div class="body">
+<div class="stack"><div class="fx" data-on="0"><div class="fl" style="justify-content:center"><span class="nd">Designer</span><i class="ar">→</i><span class="nd">Automation</span><i class="ar">→</i><span class="nd">Reporter</span></div></div><div class="fx" data-on="1"><div class="fl" style="justify-content:center"><span class="nd hl" data-on="1">QA Lead</span></div><div class="dn">↕ ↕ ↕</div><div class="g3"><span class="nd">Designer</span><span class="nd">Automation</span><span class="nd">Reporter</span></div></div><div class="fx" data-on="2"><div class="fl" style="justify-content:center"><span class="nd hl" data-on="2">QA Lead</span></div><div class="dn">↓ ↓</div><div class="g2"><span class="nd">Automation Lead</span><span class="nd">Triage Lead</span></div><div class="dn">↓ ↓</div><div class="g4 keep"><span class="nd">UI script</span><span class="nd">Flaky check</span><span class="nd">Log parser</span><span class="nd">Jira</span></div></div><div class="fx" data-on="3"><div class="g2"><span class="nd">QA Lead</span><span class="nd">Designer</span></div><div class="dn">↔ everyone talks to everyone ↔</div><div class="g2"><span class="nd">Automation</span><span class="nd">Reporter</span></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Linear: most control, fixed order</b><b data-on="1">Single-level hierarchy: manager-led hub</b><b data-on="2">Deeper hierarchy: nested teams</b><b data-on="3">All-to-all: most autonomy, least predictable</b></span></div>
+</div>
+<h3>Why several agents on one LLM?</h3><p>Like splitting software into processes or hiring a specialized team: distinct roles are easier to <b>build, debug and reuse</b>.</p><ul><li><b>Focused iteration:</b> engineers optimize one role independently</li><li><b>Reusability:</b> one Bug Triage Agent works for web, mobile and API pipelines</li></ul><h3>Building an agent = role prompt + only the tools it needs</h3><div class="tw"><table><tr><th>Agent</th><th>Tasks</th><th>Tools</th></tr><tr><td><b>Test Designer</b></td><td>Analyze PRDs and specs, find edge cases</td><td>Spec RAG / requirement search</td></tr><tr><td><b>Automation Engineer</b></td><td>Write and run Playwright / Pytest</td><td>Code execution / test runner</td></tr><tr><td><b>Bug Triage Reporter</b></td><td>Analyze stack traces, format Jira tickets</td><td>Log search / Jira API</td></tr></table></div><h3>Agents as tools</h3><p>Instead of giving the planner low-level tools, give it <b>worker agents</b>. Each worker keeps its own tools inside. The <b>Manager Agent</b> (QA Lead) orchestrates them and runs a final reflection/review step.</p><h3>Communication patterns</h3><div class="tw"><table><tr><th>Pattern</th><th>Character</th><th>When to use (hidden slide)</th></tr><tr><td><b>Linear</b></td><td>High control, easy to debug</td><td>Standard, repeatable workflows</td></tr><tr><td><b>Single-level hierarchy</b></td><td>Balanced, easy to monitor</td><td>Dynamic release verification led by a QA Lead</td></tr><tr><td><b>Deeper hierarchy</b></td><td>Scalable, harder to trace</td><td>Large enterprise suites with sub-teams</td></tr><tr><td><b>All-to-all</b></td><td>High autonomy, low predictability</td><td>Exploratory bug hunting, brainstorming edge cases</td></tr></table></div></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🎯</span><span class="num">16</span></div><div><h2>End-to-End Evals</h2><div class="hint">How we measure × what we compare with</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s16" data-stage="s16" role="img" aria-label="Animation: the four eval types appear one by one in a grid of code or judge against ground truth or a global rule">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Eval matrix</span></div>
+  <div class="body">
+<div class="g2"><div class="muted">Code (objective)</div><div class="muted">LLM judge (subjective)</div><div class="box hl" data-on="0"><div class="rt">Extract error code</div><div class="rs">per-example truth</div></div><div class="box hl" data-on="1"><div class="rt">Gold edge cases covered</div><div class="rs">per-example truth</div></div><div class="box hl" data-on="2"><div class="rt">Payload ≤ 255</div><div class="rs">global rule</div></div><div class="box hl" data-on="3"><div class="rt">Bug report rubric</div><div class="rs">global rule</div></div></div>
+<div class="stack mt"><div class="fx cb cl" data-on="0">if extracted == expected: pass += 1</div><div class="fx cb cl" data-on="1">“Count how many of the 5 gold edge cases appear…”</div><div class="fx cb cl" data-on="2">if len(payload) &lt;= 255: pass += 1</div><div class="fx cb cl" data-on="3">“Grade: (1) clear steps, (2) expected result…”</div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Code + ground truth</b><b data-on="1">Judge + ground truth</b><b data-on="2">Code + global rule</b><b data-on="3">Judge + global rule</b></span></div>
+</div>
+<h3>Build first, then measure</h3><p>Inspect real agent outputs to find unexpected errors <b>before</b> designing metrics.</p><ul><li><b>Code-based evals (objective):</b> pass/fail rate, valid JSON schema, no hard-coded credentials</li><li><b>LLM-as-a-judge (subjective):</b> clarity of bug steps, depth of coverage</li></ul><h3>Two scopes</h3><ul><li><b>End-to-end:</b> the final QA deliverable</li><li><b>Component-level:</b> a single step, e.g. DOM selector accuracy</li></ul><h3>The eval matrix</h3><div class="tw"><table><tr><th></th><th>Code (objective)</th><th>LLM-as-a-judge (subjective)</th></tr><tr><td><b>Per-example ground truth</b></td><td>Bug error-code extraction vs. expected label</td><td>How many of the 3–5 expected edge cases are covered</td></tr><tr><td><b>Global rule (no ground truth)</b></td><td>Payload length and schema limits</td><td>One binary rubric for every bug report or chart</td></tr></table></div><h3>The iterative eval loop (hidden slide)</h3><ol><li>Build a quick prototype</li><li>Inspect 10–20 outputs manually</li><li>Target the biggest error mode with a ~20-example eval set</li><li>Tune prompts or tools and re-run</li></ol><p><b>Rules:</b> start small, calibrate your metrics (if it looks better but scores lower, fix the eval), and benchmark against human QA.</p></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🔎</span><span class="num">17</span></div><div><h2>Error Analysis</h2><div class="hint">Traces · Spans · What to fix first</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s17" data-stage="s17" role="img" aria-label="Animation: a failed run is opened step by step, then the errors of each step are counted and the log search is shown to be the bottleneck">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Bug-triage agent · failed runs</span><span class="btn" data-t="go">Count errors</span></div>
+  <div class="body">
+<div class="fl"><span class="nd">Log query</span><i class="ar">→</i><span class="nd bd" data-on="1-3">Search logs</span><i class="ar">→</i><span class="nd">Pick top 5</span><i class="ar">→</i><span class="nd">Root cause</span></div>
+<div class="stack mt"><div class="fx box" data-on="0-1"><div class="rt">Trace: every step of the run</div><div class="rs">Span: the output of one step</div><span class="tag bad fx" data-on="1">This span is wrong first</span></div><div class="fx" data-on="2-3"><div class="br"><span>Log query</span><span class="tb"><i class="grow" data-on="2-3" style="width:5%"></i></span><span class="muted">5%</span></div><div class="br bd" data-on="3"><span>Search logs</span><span class="tb"><i class="grow" data-on="2-3" style="width:45%"></i></span><span class="muted">45%</span></div><div class="br"><span>Pick top 5</span><span class="tb"><i class="grow" data-on="2-3" style="width:10%"></i></span><span class="muted">10%</span></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Read the spans one by one</b><b data-on="1">Don’t blame steps with bad input</b><b data-on="2">Count errors per component</b><b data-on="3">Fix this first</b></span></div>
+</div>
+<h3>Why error analysis?</h3><p>Don’t guess which step needs fixing. <b>Measure</b> where it actually breaks.</p><ul><li><b>Trace:</b> all intermediate outputs across all steps of a run</li><li><b>Span:</b> the output of a single step</li></ul><h3>Finding the weakest component</h3><ol><li>Keep only <b>failed or unsatisfactory</b> runs</li><li>Read the spans step by step and compare each with what a senior QA engineer would do</li><li>Blame a step only if its <b>inputs were valid</b>: if log retrieval failed, don’t blame the root-cause summarizer</li></ol><h3>Count and prioritize</h3><p>Make a spreadsheet: failed cases as rows, components as columns. Mark where a component is noticeably worse than a human expert, then calculate error percentages.</p><div class="tw"><table><tr><th>Situation</th><th>Priority</th></tr><tr><td>High error rate + clear fix ideas</td><td><b>Top:</b> e.g. log-search filters failing 45% of the time</td></tr><tr><td>Low error rate (e.g. 5%)</td><td>Deprioritize</td></tr><tr><td>High error rate + no clear fix yet</td><td>Defer; fix easier high-impact ones first</td></tr></table></div></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🧰</span><span class="num">18</span></div><div><h2>Component Evals &amp; Fixing</h2><div class="hint">Test one step, then improve it</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s18" data-stage="s18" role="img" aria-label="Animation: only the log-search tool is evaluated against gold-standard logs, and its F1 score rises after tuning">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Log search · F1</span><span class="btn" data-t="go">Tune top-k</span></div>
+  <div class="body">
+<div class="fl"><span class="nd dim" data-on="0-2">Query</span><i class="ar">→</i><span class="nd hl" data-on="0-2">Log search</span><i class="ar">→</i><span class="nd dim" data-on="0-2">Filter</span><i class="ar">→</i><span class="nd dim" data-on="0-2">Root cause</span></div>
+<div class="g2 mt"><div class="box"><div class="muted">Gold-standard logs</div><div class="cl">L12 · L40 · L77</div></div><div class="box"><div class="muted">Tool output</div><div class="stack"><div class="fx cl" data-on="0-1">L12 · L03 · L91</div><div class="fx cl gd" data-on="2">L12 · L40 · L77</div></div></div></div>
+<div class="br mt"><span>F1-score</span><span class="stack"><span class="tb fx" data-on="0-1"><i class="grow" data-on="1" style="width:33%"></i></span><span class="tb fx" data-on="2"><i class="grow" data-on="2" style="width:100%"></i></span></span><span class="roll"><span class="muted" data-on="1">0.33</span><span class="muted" data-on="2">1.00</span></span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Isolate one component</b><b data-on="1">Score it with code</b><b data-on="2">Tune, repeat, compare F1</b></span></div>
+</div>
+<h3>Why component-level evals?</h3><p>After error analysis finds the weakest step, testing it alone is faster and cleaner than running the whole workflow.</p><ol><li><b>Isolate</b> the target component (e.g. only the log-search tool)</li><li><b>Create gold-standard outputs</b> for that step</li><li><b>Score with code metrics:</b> precision, recall or F1, while tuning</li></ol><p><b>Benefits:</b> a clearer signal (no noise from other steps) and faster team iteration.</p><h3>Fixing non-LLM components (tools, RAG, ML)</h3><ul><li><b>Tune hyperparameters:</b> top-k, date filters, chunk size, similarity thresholds</li><li><b>Swap the provider/tool:</b> another search engine, OCR parser or vector DB</li></ul><h3>Fixing LLM components (easiest → hardest)</h3><ol><li><b>Improve prompts:</b> explicit rules, few-shot examples</li><li><b>Try a different model:</b> choose the winner with component evals</li><li><b>Split the step:</b> e.g. extract specs → generate tests → reflect</li><li><b>Fine-tune (last resort):</b> only for the final 5–10% of accuracy</li></ol></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Cards 01–05 introduce agentic workflows, 06–14 cover the four design patterns in order, and 15–18 explain how to evaluate and improve an agent. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+let bulk=false;function setAll(open){bulk=true;document.querySelectorAll('details').forEach(d=>d.open=open);setTimeout(()=>bulk=false,60)}
+// Compact the header after scrolling. It is fixed, and main reserves its full height (--hh), so shrinking it never
+// changes the page height or scroll position (that used to make it flicker).
+{const hd=document.querySelector('header');let stuck=false;const fit=()=>{hd.classList.add('measure');hd.classList.remove('stuck');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');hd.classList.toggle('stuck',stuck);hd.offsetHeight;hd.classList.remove('measure')};fit();addEventListener('resize',fit);const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+// A card opened by hand jumps to its own full-width row, so bring it into view.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!bulk)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}));
+
+// Stage engine (same as Lectures 1–5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'drag',target,n] · [ms,'rest'].
+const SCENES={
+  s01:{poster:4,loop:12700,beats:[[0,'step',0],[2300,'move','b'],[3100,'click','b',1],[3600,'rest'],[4600,'step',2],[6300,'step',3],[8000,'step',4],[10600,'move','a'],[11400,'click','a',0],[11900,'rest']]},
+  s02:{poster:1,loop:11200,beats:[[0,'step',0],[2400,'move','b'],[3200,'click','b',1],[3700,'rest'],[5600,'move','c'],[6400,'click','c',2],[6900,'rest'],[9100,'move','a'],[9900,'click','a',0],[10400,'rest']]},
+  s03:{poster:1,loop:6900,beats:[[0,'step',0],[2300,'move','go'],[3100,'click','go',1],[3600,'rest']]},
+  s04:{poster:2,loop:10700,beats:[[0,'step',0],[1900,'move','b'],[2700,'click','b',1],[3200,'rest'],[4800,'move','c'],[5600,'click','c',2],[6100,'rest'],[8600,'move','a'],[9400,'click','a',0],[9900,'rest']]},
+  s05:{poster:0,loop:8000,beats:[[0,'step',0],[1900,'step',1],[3800,'step',2],[5700,'step',3]]},
+  s06:{poster:2,loop:7700,beats:[[0,'step',0],[1600,'move','go'],[2400,'click','go',1],[2900,'rest'],[4700,'step',2]]},
+  s07:{poster:3,loop:8200,beats:[[0,'step',0],[1500,'step',1],[3000,'step',2],[5000,'step',3]]},
+  s08:{poster:1,loop:8000,beats:[[0,'step',0],[2000,'move','go'],[2800,'click','go',1],[3300,'rest'],[5300,'step',2]]},
+  s09:{poster:0,loop:11200,beats:[[0,'step',0],[2600,'move','b'],[3400,'click','b',1],[3900,'rest'],[5600,'move','c'],[6400,'click','c',2],[6900,'rest'],[9100,'move','a'],[9900,'click','a',0],[10400,'rest']]},
+  s10:{poster:3,loop:13300,beats:[[0,'step',0],[1400,'step',1],[2800,'step',2],[4200,'step',3],[6400,'move','b'],[7200,'click','b',4],[7700,'rest'],[8700,'step',5],[11200,'move','a'],[12000,'click','a',0],[12500,'rest']]},
+  s11:{poster:3,loop:8300,beats:[[0,'step',0],[1700,'step',1],[3600,'step',2],[5500,'step',3]]},
+  s12:{poster:3,loop:8500,beats:[[0,'step',0],[1400,'move','go'],[2200,'click','go',1],[2700,'rest'],[4200,'step',2],[5800,'step',3]]},
+  s13:{poster:4,loop:9000,beats:[[0,'step',0],[1200,'move','go'],[2000,'click','go',1],[2500,'rest'],[3900,'step',2],[5200,'step',3],[6500,'step',4]]},
+  s14:{poster:3,loop:7400,beats:[[0,'step',0],[1300,'step',1],[2600,'step',2],[4600,'step',3]]},
+  s15:{poster:1,loop:13900,beats:[[0,'step',0],[2200,'move','b'],[3000,'click','b',1],[3500,'rest'],[5200,'move','c'],[6000,'click','c',2],[6500,'rest'],[8400,'move','d'],[9200,'click','d',3],[9700,'rest'],[11800,'move','a'],[12600,'click','a',0],[13100,'rest']]},
+  s16:{poster:0,loop:8500,beats:[[0,'step',0],[2000,'step',1],[4000,'step',2],[6000,'step',3]]},
+  s17:{poster:3,loop:8900,beats:[[0,'step',0],[1600,'step',1],[3600,'move','go'],[4400,'click','go',2],[4900,'rest'],[6100,'step',3]]},
+  s18:{poster:2,loop:7400,beats:[[0,'step',0],[1600,'step',1],[3600,'move','go'],[4400,'click','go',2],[4900,'rest']]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)},
+    drag:b=>{cur.classList.add('down');set(b[3]);at(on(b[2]));setTimeout(()=>cur.classList.remove('down'),1000)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>

@@ -33,15 +33,19 @@ body.mini .num{grid-row:auto}
 body.mini .collapse{justify-content:center}
 body.mini .collapse i{transform:rotate(180deg)}
 .view{flex:1;min-width:0;height:100vh;display:flex;flex-direction:column}
-.top{display:none}
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);background:#f4f1e8}
+.top strong{font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:none}.tabs[hidden]{display:none}
+.tabs{display:flex;flex:none;background:#e9e5da;border-radius:9px;padding:2px}
+.tabs a{padding:5px 12px;border-radius:7px;color:var(--muted);text-decoration:none;font-size:13px}
+.tabs a[aria-current]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px #25354a26}
 iframe{flex:1;width:100%;border:0;background:var(--paper)}
 button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
 .scrim{display:none}
 @media(max-width:860px){
   body{display:block}
   .view{height:100vh}
-  .top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#f4f1e8}
-  .top strong{font-size:15px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu{display:inline-block}
   body.mini nav{width:min(var(--side),86vw)}
   body.mini .brand,body.mini .label{display:block}body.mini .t,body.mini .s,body.mini .collapse span{display:inline}body.mini .brand-mini{display:none}
   body.mini .list a,body.mini .list .soon{grid-template-columns:auto 1fr;justify-items:stretch;padding:10px}body.mini .num{grid-row:span 2}
@@ -63,17 +67,21 @@ button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;bor
 </nav>
 <div class="scrim" onclick="document.body.classList.remove('open')"></div>
 <div class="view">
-  <div class="top"><button onclick="document.body.classList.add('open')" aria-label="Open lecture list">☰ Lectures</button><strong id="cur"></strong></div>
+  <div class="top"><button class="menu" onclick="document.body.classList.add('open')" aria-label="Open lecture list">☰ Lectures</button><strong id="cur"></strong><div class="tabs" id="tabs" role="navigation" aria-label="View"><a id="tabMap">Mind map</a><a id="tabQuiz">Quiz</a></div></div>
   <iframe id="frame" title="Lecture mind map"></iframe>
 </div>
 <script>
-// Add a lecture here once its mind map file exists (set file to null until then).
+// Add a lecture here once its mind map file exists (set file to null until then). Add quiz once its quiz file exists.
 const lectures=[
   {n:1,title:'Software Testing Concepts & Basics',sub:'SDLC models · V&V · Shift-left',file:'mindmap/L1 - Mindmap.html',color:'blue'},
   {n:2,title:'Software Testing Basics & Concepts',sub:'STLC · Testing types · Coverage',file:'mindmap/L2 - Mindmap.html',color:'green'},
   {n:3,title:'Coverage Criteria',sub:'Graph coverage · Data flow · ISP',file:'mindmap/L3 - Mindmap.html',color:'purple'},
-  {n:4,title:'Automated Testing',sub:'Frameworks · Metrics · ROI',file:'mindmap/L4 - Mindmap.html',color:'teal'},
-  {n:5,title:'Intro to GenAI for SW Testing',sub:'LLMs · Prompting · Evaluation',file:'mindmap/L5 - Mindmap.html',color:'orange'}
+  {n:4,title:'Automated Testing',sub:'Frameworks · Metrics · ROI',file:'mindmap/L4 - Mindmap.html',quiz:'quiz/L4 - Quiz.html',color:'teal'},
+  {n:5,title:'Intro to GenAI for SW Testing',sub:'LLMs · Prompting · Evaluation',file:'mindmap/L5 - Mindmap.html',color:'orange'},
+  {n:6,title:'GenAI for Testing: Planning & Data',sub:'Risks · Models · Test data',file:'mindmap/L6 - Mindmap.html',color:'red'},
+  {n:7,title:'RAG for SW Testing',sub:'Chunking · Retrieval · Reranking',file:'mindmap/L7 - Mindmap.html',color:'yellow'},
+  {n:8,title:'Fine-Tuning LLMs for SW Testing',sub:'Data prep · LoRA · Evaluation',file:'mindmap/L8 - Mindmap.html',color:'sand'},
+  {n:9,title:'Agents for SW Testing',sub:'Reflection · Tools · Planning',file:'mindmap/L9 - Mindmap.html',color:'gray'}
 ];
 const list=document.getElementById('list'),frame=document.getElementById('frame');
 const pad=n=>String(n).padStart(2,'0');
@@ -87,13 +95,16 @@ lectures.forEach(l=>{
   li.appendChild(el);list.appendChild(li);l.el=el;
 });
 function route(){
-  const n=+(location.hash.match(/lecture-(\d+)/)||[])[1];
-  const l=lectures.find(x=>x.n===n&&x.file)||lectures.find(x=>x.file);
+  const m=location.hash.match(/lecture-(\d+)(-quiz)?/)||[],n=+m[1];
+  const l=lectures.find(x=>x.n===n&&x.file)||lectures.find(x=>x.file),quiz=!!(m[2]&&l.quiz);
   lectures.forEach(x=>x.el.removeAttribute('aria-current'));l.el.setAttribute('aria-current','page');
-  const src=encodeURI(l.file);
+  const tabs=document.getElementById('tabs'),map=document.getElementById('tabMap'),qz=document.getElementById('tabQuiz');
+  tabs.hidden=!l.quiz;map.href='#lecture-'+l.n;qz.href='#lecture-'+l.n+'-quiz';
+  map.toggleAttribute('aria-current',!quiz);qz.toggleAttribute('aria-current',quiz);
+  const src=encodeURI(quiz?l.quiz:l.file);
   if(frame.getAttribute('src')!==src)frame.setAttribute('src',src);
   document.getElementById('cur').textContent='L'+pad(l.n)+' · '+l.title;
-  document.title='L'+pad(l.n)+' · '+l.title+' — Mind Maps';
+  document.title='L'+pad(l.n)+' · '+l.title+(quiz?' — Quiz':' — Mind Maps');
   document.body.classList.remove('open');
 }
 addEventListener('hashchange',route);route();

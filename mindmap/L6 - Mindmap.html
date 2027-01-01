@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAI for Testing: Planning &amp; Test Data — Mind Map</title>
+<style>
+:root{--ink:#26384c;--muted:#657386;--paper:#faf8f1;--line:#ddd8cc;--shadow:0 4px 16px #25354a12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{max-width:1440px;margin:auto;padding:28px 28px 12px;display:flex;align-items:end;justify-content:space-between;gap:16px}h1{font-size:clamp(24px,3vw,36px);margin:0 0 4px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;cursor:pointer;border:1px solid #cbd3dc;background:white;border-radius:9px;padding:8px 12px;color:#344b64}button:hover{background:#f1f5f9}
+main{max-width:1440px;margin:auto;padding:14px 28px 32px}.hub{width:min(520px,100%);margin:8px auto 22px;background:#263d59;color:white;border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow)}.hub strong{font-size:23px;display:block}.hub span{color:#dce8f5;font-size:13px}.hub:after{content:"";display:block;width:2px;height:23px;background:#a9b7c7;position:relative;top:18px;left:50%;margin-bottom:-23px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}.card{border:1px solid var(--edge);border-radius:15px;background:var(--bg);box-shadow:var(--shadow);overflow:hidden;min-width:0}.card summary{list-style:none;cursor:pointer;padding:15px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card summary::-webkit-details-marker{display:none}.top{display:flex;justify-content:space-between;align-items:center}.num{font-size:11px;font-weight:700;letter-spacing:.7px;border:1px solid var(--edge);padding:4px 8px;border-radius:99px;background:#ffffff99}.emoji{font-size:23px}.card h2{font-size:18px;margin:0 0 3px}.hint{font-size:12px;color:var(--muted)}.toggle{font-size:11px;color:var(--accent);font-weight:700}.content{border-top:1px solid var(--edge);background:#ffffff8c;padding:13px 15px 15px}.content h3{font-size:13px;margin:11px 0 5px;color:var(--accent)}.content h3:first-child{margin-top:0}.content ul{margin:0;padding-left:18px;color:#435367;font-size:13px}.content li{margin:3px 0}.content p{font-size:13px;margin:5px 0;color:#435367}.pill{display:inline-block;background:#ffffffbd;border:1px solid var(--edge);border-radius:7px;padding:5px 8px;margin:3px 3px 0 0;font-size:12px;color:#435367}.wide{grid-column:span 2}.note{color:var(--muted);font-size:12px;margin:20px 2px 0}
+.blue{--bg:#eaf2fb;--edge:#bfd2e8;--accent:#315f91}.orange{--bg:#fff0e2;--edge:#e9c7a5;--accent:#98582f}.green{--bg:#e8f4e9;--edge:#bfddc4;--accent:#39744c}.red{--bg:#fae9e9;--edge:#e5c0c2;--accent:#9c4d54}.purple{--bg:#eee9f7;--edge:#d0c3e4;--accent:#685397}.teal{--bg:#e6f2f2;--edge:#b8d8d8;--accent:#357578}.yellow{--bg:#faf3dc;--edge:#e1d5a9;--accent:#8a702d}.sand{--bg:#f0ece5;--edge:#d6cbbb;--accent:#786448}.gray{--bg:#eceff2;--edge:#cbd1d8;--accent:#44566c}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+@media(max-width:1050px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){header{padding:20px 16px 8px;align-items:start;flex-direction:column}main{padding:12px 16px 24px}.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card[open]{grid-column:1/-1}.card summary{padding:12px;min-height:125px}.content{padding:11px}.card h2{font-size:16px}}@media(max-width:430px){.board{grid-template-columns:1fr}.wide{grid-column:span 1}}
+@media print{body{background:white}header .actions{display:none}.board{grid-template-columns:repeat(3,1fr)}details .content{display:block!important}.card{break-inside:avoid;box-shadow:none}.hub:after{display:none}.stage{display:none}}
+
+/* ---------- Stages: small product-style animations, one per card ---------- */
+.stage{position:relative;margin:2px 0 14px;border-radius:12px;background:#fff;border:1px solid #d5dde3;box-shadow:0 10px 30px #25354a1f,0 1px 2px #25354a14;overflow:hidden;font-size:12px;line-height:1.35;color:#26384c;user-select:none}
+.stage .bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;border-bottom:1px solid #e6ebef;background:#f7f9fa}
+.stage .dots{display:flex;gap:5px;flex:none}.stage .dots i{width:9px;height:9px;border-radius:50%;background:#dfe4e8}
+.stage .wt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#566577;font-weight:600}
+.stage .seg{display:flex;flex:none;background:#e9eef1;border-radius:8px;padding:2px}
+.stage .seg span{padding:3px 8px;border-radius:6px;color:#566577;transition:background .15s,color .15s,box-shadow .15s}
+.stage .seg span.on{background:#fff;color:#26384c;font-weight:600;box-shadow:0 1px 2px #25354a26}
+.stage .btn{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600}
+.stage .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--edge)}
+.stage .body{padding:12px}
+.stage .foot{display:flex;align-items:center;gap:10px;padding:0 12px 12px;color:#566577;min-height:30px}
+.stage .muted{color:#8090a0;font-size:11px}
+.stage code,.stage pre{font:11px/1.45 ui-monospace,Consolas,monospace}
+/* state vocabulary: [data-on] adds .on, [data-off] adds .off */
+.stage .stack{display:grid}.stage .stack>*{grid-area:1/1;min-width:0}
+.stage .fx{opacity:0;transform:translateY(4px);transition:opacity .5s,transform .6s cubic-bezier(.25,.8,.25,1)}.stage .fx.on{opacity:1;transform:none}
+.stage .hl{transition:background .3s,border-color .3s,color .3s}.stage .hl.on{background:var(--bg);border-color:var(--edge);color:var(--accent)}
+.stage .grow{transform:scaleX(0);transform-origin:left}.stage .grow.on{transform:none;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .roll{display:inline-grid;overflow:hidden;vertical-align:bottom}.stage .roll>*{grid-area:1/1;opacity:0;transform:translateY(70%);transition:transform .5s cubic-bezier(.45,0,.1,1),opacity .4s;white-space:nowrap}.stage .roll>.on{opacity:1;transform:none}
+.stage .meter{display:flex;gap:3px}.stage .meter i{width:14px;height:6px;border-radius:3px;background:#e3e8ec;transition:background .5s}.stage .meter i.on{background:var(--accent)}
+.stage .tag{flex:none;display:inline-block;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--bg);color:var(--accent);white-space:nowrap}
+.stage .tag.bad{background:#fae9e9;color:#9c4d54}.stage .tag.good{background:#e8f4e9;color:#39744c}
+.stage .tb{display:block;height:7px;border-radius:4px;background:#eef1f4;overflow:hidden}.stage .tb i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.stage .spn{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #d5dce2;border-top-color:var(--accent);animation:spin .8s linear infinite;vertical-align:-2px;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage .mv{position:absolute;left:0;top:0;will-change:transform;transition:opacity .4s}.stage .mv.go{transition:transform 1s cubic-bezier(.45,0,.1,1),opacity .4s}
+.stage .cur{position:absolute;left:0;top:0;width:24px;height:24px;pointer-events:none;z-index:5;will-change:transform;transition:transform .9s cubic-bezier(.45,0,.1,1)}
+.stage .cur svg{display:block;transition:transform .12s}.stage .cur.down svg{transform:scale(.86)}
+.stage .rw{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #e3e8ec;border-radius:8px;background:#fff;margin-bottom:6px}.stage .rw:last-child{margin-bottom:0}
+.stage .rt{font-weight:600}.stage .rs{color:#8090a0;font-size:11px}
+.stage .box{padding:9px 10px;border:1px solid #e3e8ec;border-radius:9px;background:#fbfcfd}
+.stage .box .tag{margin-top:7px}
+
+.stage .ck{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-size:10px;font-style:normal;font-weight:700;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.25,.8,.25,1);transition-delay:var(--d,0s)}.stage .ck.on{opacity:1;transform:none}
+.stage{container-type:inline-size}
+.stage .ck.x{background:#c9787f}
+.stage .fl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.stage .fl+.fl,.stage .fl+.stack,.stage .stack+.fl{margin-top:9px}
+.stage .nd{padding:5px 9px;border:1px solid #e3e8ec;border-radius:7px;background:#fff;font-weight:600;text-align:center}.stage .nd .rs{font-weight:400}
+.stage .ar{font-style:normal;color:#a9b4bf;flex:none}.stage .dn{text-align:center;color:#a9b4bf;font-size:11px;margin:4px 0}
+.stage .bd{transition:background .3s,border-color .3s,color .3s}.stage .bd.on{background:#fae9e9;border-color:#e5c0c2;color:#9c4d54}
+.stage .gd{transition:background .3s,border-color .3s,color .3s}.stage .gd.on{background:#e8f4e9;border-color:#bfddc4;color:#39744c}
+.stage .dim{transition:opacity .4s}.stage .dim.on{opacity:.3}
+.stage .cl{font:11px/1.5 ui-monospace,Consolas,monospace;padding:1px 6px;border:1px solid transparent;border-radius:5px;color:#435367;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage .cb{padding:7px 6px;border:1px solid #e3e8ec;border-radius:8px;background:#f7f9fa}
+.stage .g2,.stage .g3,.stage .g4{display:grid;gap:8px;align-items:start}.stage .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.stage .g3{grid-template-columns:repeat(3,minmax(0,1fr))}.stage .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage .mt{margin-top:9px}.stage .rw .push{margin-left:auto;flex:none}.stage .rw>div{min-width:0}
+.stage .br{display:grid;grid-template-columns:minmax(0,92px) 1fr 42px;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;border:1px solid transparent}
+.stage svg.ch{display:block;width:100%;height:auto}.stage svg.ch text{font:600 11px Inter,ui-sans-serif,system-ui,sans-serif;fill:#566577}
+.stage .dr{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.45,0,.1,1)}.stage .dr.on{stroke-dashoffset:0}
+.stage .fo{opacity:0;transition:opacity .5s}.stage .fo.on{opacity:1}
+@container (max-width:430px){.stage .tag{white-space:normal}.stage .g3,.stage .g4{grid-template-columns:1fr}.stage .g4.keep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.content .stage code{background:none;padding:0}
+.content ol{margin:0;padding-left:20px;color:#435367;font-size:13px}
+.content code{font:12px ui-monospace,Consolas,monospace;background:#ffffffbd;padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.content pre{font:11.5px/1.5 ui-monospace,Consolas,monospace;background:#ffffffbd;border:1px solid var(--edge);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre;overflow-x:auto;color:#435367}
+.content .tw{overflow-x:auto;margin:6px 0}.content table{border-collapse:collapse;width:100%;font-size:12.5px;color:#435367}.content th{color:var(--accent);text-align:left;font-weight:700}.content th,.content td{border-bottom:1px solid var(--edge);padding:5px 8px 5px 0;vertical-align:top}
+@media(prefers-reduced-motion:reduce){.stage *{transition:none!important;animation:none!important}}
+/* sticky header: full-width paper background, compacts once the page scrolls */
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);transition:padding .2s}
+header h1{transition:font-size .2s}
+main{margin-top:var(--hh,106px)}header.measure,header.measure h1{transition:none}
+header.stuck{padding-top:10px;padding-bottom:10px;box-shadow:0 0 0 100vmax var(--paper),0 1px 0 100vmax var(--line);clip-path:inset(0 -100vmax -1px)}
+header.stuck h1{font-size:20px;margin:0}header.stuck .sub{display:none}header.stuck button{padding:6px 10px;font-size:13px}
+@media(max-width:760px){header.stuck{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}header.stuck h1{font-size:17px}}
+@media print{main{margin-top:0}header{position:static;box-shadow:none;clip-path:none}}
+/* expanded card: full width, animation on the left (pinned while reading), notes on the right */
+.card{overflow:clip;scroll-margin-top:72px}
+.card[open]{grid-column:1/-1}
+.card[open] .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:26px;align-items:start}
+.card[open] .content>*{grid-column:2}
+.card[open] .content>.stage{grid-column:1;grid-row:1/span 60;position:sticky;top:72px;margin:0}
+.card[open] .content>.stage+*{margin-top:0}
+.card[open] .stage svg{max-height:300px}
+@media(min-width:1200px){.card[open] .content{grid-template-columns:minmax(0,600px) minmax(0,1fr)}}
+@media(max-width:760px){.card[open] .content{display:block}.card[open] .content>.stage{position:relative;top:auto;margin:2px 0 14px}}
+@media print{.card[open]{grid-column:auto}.card[open] .content{display:block}}
+</style>
+</head>
+<body>
+<header><div><h1>GenAI for Testing: Planning &amp; Test Data</h1><div class="sub">Lecture 06 · expandable study mind map</div></div><div class="actions"><button onclick="setAll(true)">Expand all</button><button onclick="setAll(false)">Collapse all</button><button onclick="window.print()">Print / Save as PDF</button></div></header>
+<main>
+<div class="hub"><strong>✳ GenAI for Software Testing</strong><span>Risks, models, prompts and test data</span></div>
+<section class="board">
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🎯</span><span class="num">01</span></div><div><h2>Purpose &amp; Value of Testing</h2><div class="hint">The confirmatory trap</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s01" data-stage="s01" role="img" aria-label="Animation: a scripted test passes every written check, then an unstated edge case that nobody scripted turns out to be broken">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Login · scripted run</span><span class="btn" data-t="run">Run script</span></div>
+  <div class="body">
+<div class="rw"><span>Valid login opens the dashboard</span><i class="ck push" data-on="1-3">✓</i></div>
+<div class="rw"><span>Wrong password shows an error</span><i class="ck push" data-on="1-3" style="--d:.3s">✓</i></div>
+<div class="rw"><span>Empty field shows an error</span><i class="ck push" data-on="1-3" style="--d:.6s">✓</i></div>
+<div class="stack mt"><div class="fx box" data-on="1"><div class="rt">3 of 3 passed</div><div class="rs">“The system works as expected.”</div></div>
+<div class="fx box" data-on="2-3"><div class="rt">Nobody scripted this: two logins at the same moment</div><div class="rs">An unstated assumption, so no script checks it</div><span class="tag bad fx" data-on="3">Bug found by exploring</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Confirms only what we wrote down</b><b data-on="2-3">Exploring finds what we didn’t</b></span></div>
+</div>
+<h3>The confirmatory trap</h3><p>Traditional scripted tests only answer one question: “Does the code do what we explicitly wrote down?”</p><ul><li>They miss unstated assumptions and edge cases</li><li>They give a comfortable answer: “the system works as expected”</li></ul><h3>Are scripts bad?</h3><p>No. The issue is the <b>exclusive</b> use of scripts, without other testing methods beside them.</p></div></details>
+
+<details class="card purple wide"><summary><div class="top"><span class="emoji">⭕</span><span class="num">02</span></div><div><h2>Imagination vs. Implementation</h2><div class="hint">James Lyndsay’s two-space model</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s02" data-stage="s02" role="img" aria-label="Animation: two circles, what we want and what we built, are tested in turn and then move together so their overlap grows">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Two-space model</span><div class="seg"><span data-t="a" data-on="0">Before</span><span data-t="b" data-on="1">After</span><span data-t="c" data-on="2">Value</span></div></div>
+  <div class="body">
+<style>.vn circle{transition:transform 1s cubic-bezier(.45,0,.1,1),fill-opacity .5s;fill:var(--accent);fill-opacity:.08;stroke:var(--accent);stroke-width:1.5}.vn .foc.on{fill-opacity:.3}.vn .mvg{transition:transform 1s cubic-bezier(.45,0,.1,1)}.vn .lft.on{transform:translateX(25px)}.vn .rgt.on{transform:translateX(-25px)}</style>
+<svg class="ch vn" viewBox="0 0 520 200"><g class="mvg lft" data-on="2"><circle class="foc" data-on="0" cx="190" cy="112" r="80"/></g><g class="mvg rgt" data-on="2"><circle class="foc" data-on="1" cx="330" cy="112" r="80"/></g><path class="fo" data-on="2" d="M260 46A80 80 0 0 1 260 178A80 80 0 0 1 260 46" style="fill:#39744c;fill-opacity:.25"/>
+<text x="175" y="16" text-anchor="middle">Imagination · what we want</text><text x="345" y="16" text-anchor="middle">Implementation · what we built</text><text class="fo" data-on="2" x="260" y="116" text-anchor="middle" style="fill:#39744c">Value</text></svg>
+<div class="stack"><div class="fx box" data-on="0"><div class="rt">Phase 1 · Question the idea</div><div class="rs">Remove ambiguity before the wrong thing gets built</div></div><div class="fx box" data-on="1"><div class="rt">Phase 2 · Test the product</div><div class="rs">Check it against the idea and find real-world behavior</div></div><div class="fx box" data-on="2"><div class="rt">The overlap is the value delivered</div><div class="rs">Testing is learning that makes the two circles meet</div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Testing the imagination</b><b data-on="1">Testing the implementation</b><b data-on="2">Goal: a bigger overlap</b></span></div>
+</div>
+<div class="cols"><div><h3>Imagination: “what we want”</h3><ul><li>Requirements, user stories</li><li>Mental models, discussions, desires</li><li>Business intent before code is built</li></ul></div><div><h3>Implementation: “what we built”</h3><ul><li>Deployed software, code, infrastructure, data</li><li>Actual behavior</li><li>Real-world side effects</li></ul></div></div><h3>Phase 1 · Testing the imagination</h3><ul><li><b>When:</b> before or during building</li><li><b>How:</b> break down and question features to remove ambiguity and avoid building the wrong thing</li></ul><h3>Phase 2 · Testing the implementation</h3><ul><li><b>When:</b> after building</li><li><b>How:</b> test the product thoroughly to check alignment with the imagination and uncover real-world behaviors</li></ul><h3>Main idea</h3><p>Testing isn’t just running scripts. It is a <b>learning process</b> that overlaps the two circles, moving from confirming expectations to <b>exploring gaps</b>.</p></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🕳️</span><span class="num">03</span></div><div><h2>Types of Gaps</h2><div class="hint">Missing · Unintended · Bugs</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s03" data-stage="s03" role="img" aria-label="Animation: four outcomes for a one-click checkout: a missing notification, an unintended double shipment, a bug, and the overlap where everything works">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">One-click checkout</span><div class="seg"><span data-t="a" data-on="0">Missing</span><span data-t="b" data-on="1">Unintended</span><span data-t="c" data-on="2">Bug</span><span data-t="d" data-on="3">Overlap</span></div></div>
+  <div class="body">
+<div class="g2"><div class="box"><div class="muted">We wanted</div><div class="stack mt"><div class="fx rt" data-on="0">5-minute cancellation notice</div><div class="fx rt" data-on="1">Group both items together</div><div class="fx rt" data-on="2">Receive a group message</div><div class="fx rt" data-on="3">Pay and update the stock</div></div></div>
+<div class="box"><div class="muted">We got</div><div class="stack mt"><div class="fx" data-on="0"><b>Nothing is sent</b></div><div class="fx" data-on="1"><b>2 shipments, double fees</b></div><div class="fx" data-on="2"><b>App crashes</b></div><div class="fx" data-on="3"><b>Paid, stock is live</b></div></div></div></div>
+<div class="stack mt"><div class="fx" data-on="0"><span class="tag bad">In imagination, not in implementation</span></div><div class="fx" data-on="1"><span class="tag bad">In implementation, not in imagination</span></div><div class="fx" data-on="2"><span class="tag bad">Fails on a real-world edge case</span></div><div class="fx" data-on="3"><span class="tag good">Value delivered</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Missing feature</b><b data-on="1">Unintended behavior</b><b data-on="2">Bug or edge case</b><b data-on="3">Overlap = success</b></span></div>
+</div>
+<div class="tw"><table><tr><th>Gap</th><th>Meaning</th><th>Example from the notes</th></tr><tr><td><b>Missing feature</b></td><td>In imagination, not in implementation</td><td>Order is processed, but the planned 5-minute cancellation notification is never sent</td></tr><tr><td><b>Unintended behavior</b></td><td>In implementation, not in imagination</td><td>Two 1-Click items bought within 2 minutes ship separately with double fees</td></tr><tr><td><b>Bugs &amp; edge cases</b></td><td>It fails in real conditions</td><td>The app crashes or drains 20% battery on a WhatsApp group message</td></tr><tr><td><b>Overlap</b></td><td>Success, value delivered</td><td>Payment is processed securely and stock updates in real time</td></tr></table></div><h3>Conclusion</h3><p>Good testing <b>measures the overlap</b>, <b>fixes gaps</b> and gives the team <b>confidence</b> in product quality.</p></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🤝</span><span class="num">04</span></div><div><h2>How Can LLMs Help?</h2><div class="hint">Co-pilot across the testing lifecycle</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s04" data-stage="s04" role="img" aria-label="Animation: the testing cycle lights up stage by stage, showing which LLM ability helps at each one and that execution needs tools">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Testing lifecycle</span></div>
+  <div class="body">
+<div class="fl"><span class="nd hl" data-on="0">Test ideas</span><i class="ar">→</i><span class="nd hl" data-on="1">Test data</span><i class="ar">→</i><span class="nd hl" data-on="2">Execute &amp; observe</span><i class="ar">→</i><span class="nd hl" data-on="3">Report</span></div>
+<div class="stack mt"><div class="fx box" data-on="0"><div class="rt">“Test the login” → lockout, expiry, injection…</div><div class="rs">Takes a basic idea and finds edge cases and risks</div><span class="tag">Expanding</span> <span class="tag">Inferring</span></div>
+<div class="fx box" data-on="1"><div class="rt">Plain text → SQL · Java → Python</div><div class="rs">Turns rules and structures into ready-to-use data</div><span class="tag">Expanding</span> <span class="tag">Transforming</span></div>
+<div class="fx box" data-on="2"><div class="rt">An LLM alone only predicts the result</div><div class="rs">Give it tools and it can really run the test</div><span class="tag bad">LLM alone: prediction</span> <span class="tag good">LLM + tools: execution</span></div>
+<div class="fx box" data-on="3"><div class="rt">Rough notes → clear bug report</div><div class="rs">Logs and exploratory notes, written for the audience</div><span class="tag">Summarizing</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Formulate test ideas</b><b data-on="1">Create data and scripts</b><b data-on="2">Needs tools, not just an LLM</b><b data-on="3">Report findings</b></span></div>
+</div>
+<h3>Enhance, don’t replicate</h3><p>An LLM is a smart co-pilot, not a replacement. Its output comes from <b>statistical probability</b>, not product understanding or human reasoning.</p><ul><li><b>Don’t:</b> ask it to “do all the testing” or generate hundreds of blind test cases</li><li><b>Do:</b> use it on specific tasks, such as brainstorming risks, preparing data and summarizing notes</li></ul><h3>LLM ability at each stage</h3><ul><li><b>Formulate test ideas:</b> expanding ideas, inferring risks and gaps</li><li><b>Create/update data and scripts:</b> expanding and translating (transforming)</li><li><b>Report findings:</b> summarizing raw logs and exploratory notes</li></ul><h3>Can it execute and observe tests?</h3><div class="tw"><table><tr><th>Setup</th><th>What you get</th></tr><tr><td>LLM alone</td><td>Reasoning and prediction, even if it has the source code</td></tr><tr><td>LLM + tools</td><td>Actual execution</td></tr><tr><td>LLM + tools + autonomous decisions</td><td>Agentic testing</td></tr></table></div></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">⚠️</span><span class="num">05</span></div><div><h2>Risk-Based Test Planning</h2><div class="hint">Risks → Activities → Test ideas</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s05" data-stage="s05" role="img" aria-label="Animation: a risk informs a testing activity, which informs a concrete test idea that a generic UI script would never include">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Mobile transfer · plan</span></div>
+  <div class="body">
+<div class="rw fx" data-on="0-3"><span class="tag bad">Risk</span><div><div class="rt">Money deducted twice</div><div class="rs">when the network drops mid-transfer</div></div></div><div class="dn">↓ informs</div>
+<div class="rw fx" data-on="1-3"><span class="tag">Activity</span><div><div class="rt">API idempotency + throttling test</div><div class="rs">the right method for this risk</div></div></div><div class="dn">↓ informs</div>
+<div class="rw fx" data-on="2-3"><span class="tag good">Test idea</span><div><div class="rt">Drop 4G mid-transfer, then retry</div><div class="rs">expected: one deduction only</div></div></div>
+<div class="fx" style="margin-top:8px" data-on="3"><span class="tag">A generic UI script would never catch this</span></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">1 · Identify the risk</b><b data-on="1">2 · Choose the activity</b><b data-on="2-3">3 · Design the test idea</b></span></div>
+</div>
+<h3>The better question</h3><p>LLMs <b>can</b> generate test cases. The real question is why we want them to: many test cases without guidance have no clear goal. Ask instead how LLMs can support <b>test planning</b>.</p><h3>What is a test plan?</h3><ul><li><b>Traditionally:</b> a detailed document with scope, approach, resources and schedule</li><li><b>Today:</b> often informal, lightweight and continuous</li><li><b>The real driver:</b> risks. Risks shape the scope, never the other way around</li></ul><h3>The chain</h3><ol><li><b>Risks:</b> specific, measurable threats to the product</li><li><b>Testing activities:</b> the right method, such as an API load test, exploratory session or security check</li><li><b>Test ideas:</b> targeted scenarios, not blind scripts</li></ol><h3>Example · promo codes</h3><p>Asking for “test cases” returns button colors and empty fields. Asking for <b>risks</b> returns “the same single-use code is applied twice through concurrent requests”.</p></div></details>
+
+<details class="card sand"><summary><div class="top"><span class="emoji">🧩</span><span class="num">06</span></div><div><h2>Why Generic Prompts Fail</h2><div class="hint">No context · Too much context · Slices</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s06" data-stage="s06" role="img" aria-label="Animation: a prompt with no context gives clichés, a prompt with the whole system gives shallow guesses, and one focused slice gives specific risks">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Risk prompt</span><div class="seg"><span data-t="a" data-on="0">No context</span><span data-t="b" data-on="1">Everything</span><span data-t="c" data-on="2">One slice</span></div></div>
+  <div class="body">
+<div class="cb"><div class="stack"><div class="fx cl" data-on="0">Generate risks for a file upload feature.</div><div class="fx cl" data-on="1">Generate risks for the system. [entire architecture…]</div><div class="fx cl" data-on="2">Generate risks for: upload API → virus scan → storage</div></div></div><div class="dn">↓ LLM</div>
+<div class="stack"><div class="fx box" data-on="0"><div class="rt">“Large file, wrong format”</div><span class="tag bad">Internet clichés</span></div><div class="fx box" data-on="1"><div class="rt">A little about everything</div><span class="tag bad">Overwhelmed, shallow guesses</span></div><div class="fx box" data-on="2"><div class="rt">“File is saved before the scan finishes”</div><span class="tag good">Specific to this system</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">Zero context</b><b data-on="1">Too much at once</b><b data-on="2">A focused slice</b></span></div>
+</div>
+<h3>Asking for risks is not enough</h3><p>“Generate risks for a file upload feature” is better than “generate test cases”, but it <b>still fails</b> when the prompt has zero context.</p><ul><li>The LLM doesn’t know your architecture, so it falls back on generic clichés</li><li>It gives surface-level risks and misses real business threats</li></ul><h3>Why not give it the whole system?</h3><p>A full architecture in one prompt overwhelms the LLM and creates shallow guesses.</p><h3>The real skill</h3><p>Break a complex system into <b>focused slices</b> before prompting. Models (next card) are how we slice it systematically.</p></div></details>
+
+<details class="card green"><summary><div class="top"><span class="emoji">🗺️</span><span class="num">07</span></div><div><h2>Models &amp; How to Feed Them</h2><div class="hint">Diagram-as-code · Bullets · Specs</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s07" data-stage="s07" role="img" aria-label="Animation: the same small architecture, UI to API A to APIs B and C, is written as Mermaid code, as bullet flows, and as a JSON map">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Context for the LLM</span><div class="seg"><span data-t="a" data-on="0">Mermaid</span><span data-t="b" data-on="1">Bullets</span><span data-t="c" data-on="2">JSON</span></div></div>
+  <div class="body">
+<div class="fl" style="justify-content:center"><span class="nd">UI</span><i class="ar">→</i><span class="nd">API A</span><i class="ar">→</i><span class="nd">API B · DB 1</span><span class="nd">API C · DB 2</span></div><div class="dn">↓ same model, as text</div>
+<div class="cb"><div class="cl">###Context###</div><div class="stack"><div class="fx" data-on="0"><div class="cl">graph TD</div><div class="cl">  UI --> API_A</div><div class="cl">  API_A --> API_B --> DB_1</div><div class="cl">  API_A --> API_C --> DB_2</div></div>
+<div class="fx" data-on="1"><div class="cl">- UI sends request to API A</div><div class="cl">- API A calls API B &amp; API C</div><div class="cl">- API B reads/writes DB 1</div><div class="cl">- API C reads/writes DB 2</div></div>
+<div class="fx" data-on="2"><div class="cl">{ "service": "API_A",</div><div class="cl">  "calls": ["API_B","API_C"],</div><div class="cl">  "stores": ["DB_1","DB_2"] }</div></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">1 · Diagram-as-code</b><b data-on="1">2 · Structured bullet flows</b><b data-on="2">3 · Machine-readable specs</b></span></div>
+</div>
+<h3>What is a model?</h3><p>An <b>abstract representation</b> of a system (a diagram or a mental image) that simplifies it so we can focus on what matters most.</p><ul><li>It simplifies, accentuates or ignores details, so it is a <b>partial</b> truth</li><li>“All models are wrong, but some are useful.” (George Box)</li><li>Example: a diagram that shows API dependencies and ignores front-end details</li></ul><h3>How to feed a model to an LLM</h3><p>Translate the diagram into structured text inside <code>###Context###</code>:</p><ul><li><b>Diagram-as-code (Mermaid):</b> text syntax mapping API nodes and databases</li><li><b>Structured bullet flows:</b> explicit arrows tracing downstream calls</li><li><b>Machine-readable specs:</b> sliced OpenAPI or a JSON dependency map</li></ul><h3>Why not a screenshot?</h3><p>Vision models can misread crossing arrows, small labels or boundary lines, and you can’t easily slice one flow out of an image.</p></div></details>
+
+<details class="card blue"><summary><div class="top"><span class="emoji">🔬</span><span class="num">08</span></div><div><h2>Model-Based Prompts</h2><div class="hint">Component slice · User flow</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s08" data-stage="s08" role="img" aria-label="Animation: in a booking component diagram one slice is highlighted, sent to the LLM, and returns risks about that interaction only">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Booking API · slice</span><span class="btn" data-t="run">Get risks</span></div>
+  <div class="body">
+<div class="fl"><span class="nd dim" data-on="1-2">Client</span><i class="ar">→</i><span class="nd dim" data-on="1-2">BookingService</span><i class="ar">→</i><span class="nd hl" data-on="1-2">BookingRequest</span><i class="ar">→</i><span class="nd hl" data-on="1-2">Auth API</span></div>
+<div class="fl"><span class="nd dim" data-on="1-2">BookingDatabase</span><i class="ar">→</i><span class="nd dim" data-on="1-2">Database</span></div>
+<div class="cb mt"><div class="cl">Generate architectural risks for the interaction between</div><div class="cl hl" data-on="1-2">BookingRequest and the external Auth API</div></div>
+<div class="stack mt"><div class="fx box" data-on="2"><div class="rt">Auth API is slow: does the booking wait forever?</div><div class="rt">Token expires during the check</div><span class="tag good">Risks for this interaction</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">The full component diagram</b><b data-on="1">Focus on one slice</b><b data-on="2">Targeted risks</b></span></div>
+</div>
+<h3>Component diagram → prompt</h3><p>Focusing on specific components makes the LLM produce risks for <b>that interaction</b>, not broad or unrelated ones.</p><pre>You are an expert software tester. Analyze the UML
+component slice delimited by three hashes and generate
+architectural risks for the interaction between
+BookingRequest and the external Auth API.
+###
+flowchart LR  ...BookingRequest --&gt;|Token| ExternalAuthAPI
+###
+Constraints:
+- Focus ONLY on the slice where BookingRequest sends the Token
+- Do NOT write test cases or UI checks
+- Trace the token validation flow step-by-step before listing risks</pre><h3>User flow diagram → prompt</h3><p>The flow (request bookings → valid token? → expired? → show bookings, otherwise log in) becomes one described behavior:</p><pre>Generate as many risks as possible for the behavior
+delimited by three hashes.
+###
+A user wants to view a list of bookings after logging in.
+They have correct credentials and request the list before
+their authorization has expired.
+###</pre><h3>Data flow diagram</h3><p>Another useful model: it shows external entities, processes, assets, data flows, untrusted data (the token) and the public internet boundary.</p></div></details>
+
+<details class="card yellow"><summary><div class="top"><span class="emoji">🧭</span><span class="num">09</span></div><div><h2>SFDIPOT Mental Models</h2><div class="hint">Seven lenses on one product</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s09" data-stage="s09" role="img" aria-label="Animation: seven lenses, Structure, Function, Data, Interfaces, Platform, Operations and Time, light up over the same feature, and Time produces a new risk">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Booking list · lenses</span></div>
+  <div class="body">
+<div class="g4 keep"><span class="nd hl" data-on="0">Structure</span><span class="nd hl" data-on="1">Function</span><span class="nd hl" data-on="2">Data</span><span class="nd hl" data-on="3">Interfaces</span><span class="nd hl" data-on="4">Platform</span><span class="nd hl" data-on="5">Operations</span><span class="nd hl" data-on="6-7">Time</span></div>
+<div class="stack mt"><div class="fx box rt" data-on="0">What is the product made of?</div><div class="fx box rt" data-on="1">What does it do?</div><div class="fx box rt" data-on="2">What does it process?</div><div class="fx box rt" data-on="3">How can we interact with it?</div><div class="fx box rt" data-on="4">What does it depend on?</div><div class="fx box rt" data-on="5">How will it be used?</div><div class="fx box" data-on="6-7"><div class="rt">How does time affect it?</div><div class="rs">Fast or slow users, many users at once</div><span class="tag good fx" data-on="7">Risk: authorization expires while viewing</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-5">Same product, different lens</b><b data-on="6-7">The Time lens → a new prompt</b></span></div>
+</div>
+<h3>Why heuristics?</h3><p>Formal models are expensive and time-consuming. Instead of building many models, <b>reinterpret one model</b> by changing our view. SFDIPOT (“San Francisco Depot”) comes from James Bach’s Heuristic Test Strategy Model.</p><div class="tw"><table><tr><th>Letter</th><th>Lens</th></tr><tr><td><b>S</b>tructure</td><td>What the product is made of</td></tr><tr><td><b>F</b>unction</td><td>What the product does</td></tr><tr><td><b>D</b>ata</td><td>What the product processes</td></tr><tr><td><b>I</b>nterfaces</td><td>How the product can be interacted with</td></tr><tr><td><b>P</b>latform</td><td>What the product depends on</td></tr><tr><td><b>O</b>perations</td><td>How the product will be used</td></tr><tr><td><b>T</b>ime</td><td>How time affects the product</td></tr></table></div><h3>Example · the Time lens</h3><pre>Generate as many risks as possible for the behavior
+delimited by three hashes.
+Focus on risks around the speed at which the user is using
+the system (fast or slow) and the amount of users who are
+using the system at a point in time.
+Check that each suggestion matches the time conditions
+before outputting them.</pre><p>The last line uses the <b>time-to-think</b> tactic to avoid off-topic suggestions. The response included slow connections, concurrent users, heavy load and expiry during access.</p></div></details>
+
+<details class="card purple"><summary><div class="top"><span class="emoji">🧪</span><span class="num">10</span></div><div><h2>LLMs &amp; Test Cases</h2><div class="hint">Model + risks + existing cases</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s10" data-stage="s10" role="img" aria-label="Animation: a behavior, a risk focus, existing cases and a check instruction are combined; the LLM suggests new cases and the tester keeps the useful ones">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Test case prompt</span><span class="btn" data-t="run">Generate</span></div>
+  <div class="body">
+<div class="rw fx" data-on="0-5"><span class="tag">###</span><span>Behavior: view the booking list</span></div><div class="rw fx" data-on="1-5"><span class="tag">Focus</span><span>User speed and number of users</span></div><div class="rw fx" data-on="2-5"><span class="tag">```</span><span>Existing: TC-1, TC-2, TC-3</span></div><div class="rw fx" data-on="3-5"><span class="tag">Check</span><span>Matches the risks, no repeats</span></div>
+<div class="g3 mt"><div class="fx box" data-on="4-5"><div class="rt">TC-4</div><div class="rs">Single user, fast speed</div></div><div class="fx box" data-on="4-5"><div class="rt">TC-5</div><div class="rs">Concurrent users, normal speed</div></div><div class="fx box gd" data-on="4-5"><div class="rt">TC-6</div><div class="rs">Authorization expires</div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-3">Build the prompt</b><b data-on="4">New suggestions</b><b data-on="5">You decide what is useful</b></span></div>
+</div>
+<h3>We control the direction</h3><p>We used risks to decide what testing to do. <b>We</b> lead the testing, not the LLM.</p><h3>One prompt that combines everything</h3><ul><li><b>Behavior</b> in <code>###</code>: the scenario from the model</li><li><b>Risk focus:</b> user speed and number of users</li><li><b>Existing test cases</b> in three backticks: examples to follow and not repeat</li><li><b>Check instruction:</b> “Check that each suggestion matches the proposed risks before outputting them and that they are not a repeat of the test cases”</li></ul><h3>Result</h3><p>Existing: single user normal speed, single user slow speed, multiple concurrent users. New: <b>fast speed</b>, <b>concurrent users at normal speed</b>, <b>authorization expiry</b>.</p><h3>The goal</h3><p>Not a blind, exhaustive list. Critically evaluate the suggestions and look for useful, novel ideas, or inspiration for your own.</p></div></details>
+
+<details class="card teal"><summary><div class="top"><span class="emoji">🗃️</span><span class="num">11</span></div><div><h2>Simple Test Data</h2><div class="hint">Instructions + rules + fields</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s11" data-stage="s11" role="img" aria-label="Animation: instructions, delimiter rules and field definitions are added to a prompt; the JSON it returns is valid, but one room breaks business logic">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Room data</span><span class="btn" data-t="run">Generate</span></div>
+  <div class="body">
+<div class="cb"><div class="cl fx" data-on="0-4">Generate 5 JSON objects and check that 5 were created</div><div class="cl fx" data-on="1-4">* Each parameter is identified with a %</div><div class="cl fx" data-on="2-4">% type | string | 'single' or 'double'</div><div class="cl fx" data-on="2-4">% beds | integer | 1 to 6</div></div><div class="dn">↓</div>
+<div class="cb fx" data-on="3-4"><div class="cl">"room_name": "Family Suite",</div><div class="cl bd" data-on="4">"type": "double", "beds": 3,</div><div class="cl bd" data-on="4">"image": "https://example.com/room4.jpg"</div></div>
+<div class="stack" style="margin-top:8px"><div class="fx" data-on="3"><span class="tag good">Valid JSON</span></div><div class="fx" data-on="4"><span class="tag bad">Valid syntax, wrong meaning</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">1 · Main instruction</b><b data-on="1">2 · Delimiter rules</b><b data-on="2">3 · The data we want</b><b data-on="3-4">Always inspect the meaning</b></span></div>
+</div>
+<h3>Build the prompt in three parts</h3><ol><li><b>Main instructions</b>, plus time-to-think: “check that 5 JSON objects have been created before outputting”</li><li><b>Rules with delimiters:</b> <code>%</code> marks a parameter, <code>|</code> separates key, type and options</li><li><b>The data</b> we want, following those rules</li></ol><pre>% room_name | string | random
+% type | string | 'single' or 'double'
+% beds | integer | 1 to 6
+% accessible | boolean | true or false
+% features | array[string] | 'Wifi', 'TV' or 'Safe'
+% roomPrice | integer | 100 to 200</pre><h3>Semantic hallucinations</h3><p>Valid syntax does <b>not</b> mean valid business logic. Watch for:</p><ul><li>A “single” hotel room with 3 beds</li><li>Check-out dates earlier than check-in dates</li><li>Broken dummy image URLs</li></ul><h3>Reuse the prompt to</h3><ul><li>Request another structure (JSON → CSV or XML)</li><li>Change the rules (constraints, record counts, delimiters)</li><li>Swap the source data, or translate formats (JSON → <code>CREATE TABLE</code> and <code>INSERT</code>)</li></ul></div></details>
+
+<details class="card orange"><summary><div class="top"><span class="emoji">📐</span><span class="num">12</span></div><div><h2>Format Standards in Prompts</h2><div class="hint">OpenAPI · SQL schema · XSD</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s12" data-stage="s12" role="img" aria-label="Animation: an OpenAPI schema goes into the prompt, and each generated field is matched against the rule that controls it">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">OpenAPI → JSON</span><span class="btn" data-t="run">Generate</span></div>
+  <div class="body">
+<div class="g2"><div class="cb"><div class="cl hl" data-on="1">type: Single|Double|Twin</div><div class="cl hl" data-on="2">roomPrice: 0 to 999</div><div class="cl hl" data-on="3">required: roomNumber</div></div>
+<div class="cb fx" data-on="1-3"><div class="cl hl" data-on="1">"type": "Single"</div><div class="cl hl" data-on="2">"roomPrice": 75</div><div class="cl hl" data-on="3">"roomNumber": "101"</div></div></div>
+<div class="stack mt"><div class="fx box rs" data-on="0">The schema already describes the structure and rules</div><div class="fx" data-on="1"><span class="tag good">Pattern followed</span></div><div class="fx" data-on="2"><span class="tag good">Inside the range</span></div><div class="fx" data-on="3"><span class="tag good">Required field present</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">The standard is the rule book</b><b data-on="1-3">Every field follows the schema</b></span></div>
+</div>
+<h3>When plain rules are not enough</h3><p>With complex requirements, rules in plain language lead to inconsistent or invalid data. Use a data specification (or existing data) instead: <b>OpenAPI v3</b>, <b>SQL schema</b> or <b>XSD</b>.</p><h3>Why standards work well</h3><ul><li>Free and ready to use</li><li>Familiar to LLMs, which were trained on them</li><li>Realistic structure and precise rules</li><li>Easy to customize</li><li>Prompts can be stored in files and reused</li></ul><h3>Example prompt</h3><pre>You are a JSON data generator. Generate a JSON array with 3
+randomized JSON objects based on the OpenAPI schema delimited
+by three hashes. Confirm that all 3 JSON objects match the
+OpenAPI schema rules before outputting the results.
+###
+roomPrice:
+  type: integer
+  minimum: 0
+  maximum: 999
+###</pre><p>It uses the delimiter, format and work-out-the-solution tactics.</p></div></details>
+
+<details class="card red"><summary><div class="top"><span class="emoji">🔒</span><span class="num">13</span></div><div><h2>Data Privacy</h2><div class="hint">Before you paste anything</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s13" data-stage="s13" role="img" aria-label="Animation: real customer data is stopped before it reaches an external LLM and replaced with a dummy structure">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Prompt check</span></div>
+  <div class="body">
+<div class="g2"><div class="box"><div class="muted">Your prompt</div><div class="stack mt"><div class="fx" data-on="0-1"><div class="cl bd" data-on="1">sara@example.com · +20…</div><div class="cl bd" data-on="1">internal pricing schema</div></div><div class="fx" data-on="2-3"><div class="cl">user1@test.invalid</div><div class="cl">dummy schema</div></div></div></div>
+<div class="box"><div class="muted">External LLM</div><div class="stack mt"><div class="fx" data-on="0"><span class="tag">Waiting…</span></div><div class="fx" data-on="1"><span class="tag bad">Stop: real user data and IP</span></div><div class="fx" data-on="2"><span class="tag">Safe to send</span></div><div class="fx" data-on="3"><span class="tag good">Test data generated</span></div></div></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0">About to send…</b><b data-on="1">Check policy and law first</b><b data-on="2-3">Reframe with dummy data</b></span></div>
+</div>
+<h3>Don’t forget data privacy</h3><p>The lecture examples use dummy structures. Real test data often relies on your organization’s <b>intellectual property</b> or <b>user data</b>. Before using it, make sure you are not violating:</p><ul><li>Internal policies on sharing intellectual property</li><li>Laws on user data privacy</li></ul><p>What you can and can’t share decides how you frame the prompt.</p></div></details>
+
+<details class="card gray wide"><summary><div class="top"><span class="emoji">📎</span><span class="num">14</span></div><div><h2>Optional Slides</h2><div class="hint">XML · JSON → SQL · XSD · SQL exports (skipped in lecture)</div></div><span class="toggle">＋ Expand</span></summary><div class="content">
+<div class="stage s14" data-stage="s14" role="img" aria-label="Animation: with only INSERT statements a booking points to a room that does not exist; with CREATE and INSERT the foreign key is respected">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="wt">Two linked tables</span><div class="seg"><span data-t="a" data-on="0-1">INSERT only</span><span data-t="b" data-on="2-3">CREATE + INSERT</span></div></div>
+  <div class="body">
+<div class="g2"><div class="box"><div class="muted">room</div><div class="cl">roomid 1</div><div class="cl gd" data-on="3">roomid 2</div></div><div class="box"><div class="muted">booking</div><div class="stack"><div class="fx cl bd" data-on="0-1">roomid → 7</div><div class="fx cl gd" data-on="2-3">roomid → 2</div></div></div></div>
+<div class="stack mt"><div class="fx box" data-on="0-1"><div class="rt">The LLM sees sample rows only</div><span class="tag bad fx" data-on="1">Room 7 does not exist</span></div><div class="fx box" data-on="2-3"><div class="rt">The LLM also sees the keys and types</div><span class="tag good fx" data-on="3">Relationship is valid</span></div></div>
+  </div>
+  <div class="foot"><span class="roll"><b data-on="0-1">Less context, broken foreign keys</b><b data-on="2-3">Structure + samples = linked data</b></span></div>
+</div>
+<p>These slides are marked optional and were skipped in the lecture.</p><h3>Reworking a prompt (JSON → XML)</h3><p>Reword the instruction to ask for XML, add a root node rule, and keep the same data steps. The output is valid XML but has the same odd choices (single rooms with three beds, dummy URLs), because the prompt has no rules for <b>relationships between data points</b>. Adding many rules makes the prompt hard to manage.</p><h3>Transforming JSON → SQL</h3><p>Ask for an <code>INSERT</code> statement plus the <code>CREATE TABLE</code> it needs, and a check step. The LLM produced correct SQL and kept the original values.</p><h3>XSD as the format</h3><p>Same approach as OpenAPI, for XML. Very useful for NoSQL or XML documents with more than 1,000 elements: minutes instead of hours.</p><h3>SQL exports as prompt guides</h3><ul><li><b>Problem:</b> real data lives in several tables linked by foreign keys</li><li><b>Method:</b> few-shot, giving the structure <b>and</b> sample records</li><li><b>Give both <code>CREATE</code> and <code>INSERT</code>:</b> with only <code>INSERT</code>, foreign keys may point to records that don’t exist</li></ul><h3>Stricter specifications</h3><p>Update the schema, for example with an image pattern that points to real test images, and the LLM returns only those.</p></div></details>
+</section>
+<p class="note">Study tip: every card opens with a short animation of its idea. Cards 01–04 explain the value of testing, 05–10 go from risks to test cases, and 11–13 cover test data. Card 14 is the optional part that was skipped in the lecture. Use “Print / Save as PDF” to export a printable version.</p>
+</main>
+<script>
+let bulk=false;function setAll(open){bulk=true;document.querySelectorAll('details').forEach(d=>d.open=open);setTimeout(()=>bulk=false,60)}
+// Compact the header after scrolling. It is fixed, and main reserves its full height (--hh), so shrinking it never
+// changes the page height or scroll position (that used to make it flicker).
+{const hd=document.querySelector('header');let stuck=false;const fit=()=>{hd.classList.add('measure');hd.classList.remove('stuck');document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');hd.classList.toggle('stuck',stuck);hd.offsetHeight;hd.classList.remove('measure')};fit();addEventListener('resize',fit);const upd=()=>{const y=scrollY;if(!stuck&&y>60||stuck&&y<4){stuck=!stuck;hd.classList.toggle('stuck',stuck)}};addEventListener('scroll',upd,{passive:true});upd()}
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),t=s.querySelector('.toggle');const sync=()=>t.textContent=d.open?'− Collapse':'＋ Expand';sync();d.addEventListener('toggle',sync)});
+// A card opened by hand jumps to its own full-width row, so bring it into view.
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&!bulk)requestAnimationFrame(()=>d.scrollIntoView({behavior:'smooth',block:'start'}))}));
+
+// Stage engine (same as Lectures 1–5). A scene is declarative: [data-on="1,3-5"] gets .on at those steps,
+// [data-at="0:slotA 2:slotB"] travels to [data-slot] elements, [data-t] names cursor targets.
+// Beats: [ms,'step',n] · [ms,'move',target] · [ms,'click',target,n] · [ms,'drag',target,n] · [ms,'rest'].
+const SCENES={
+  s01:{poster:3,loop:8600,beats:[[0,'step',0],[900,'move','run'],[1700,'click','run',1],[2200,'rest'],[3900,'step',2],[5600,'step',3]]},
+  s02:{poster:2,loop:11900,beats:[[0,'step',0],[2600,'move','b'],[3400,'click','b',1],[3900,'rest'],[6000,'move','c'],[6800,'click','c',2],[7300,'rest'],[9800,'move','a'],[10600,'click','a',0],[11100,'rest']]},
+  s03:{poster:1,loop:12900,beats:[[0,'step',0],[2000,'move','b'],[2800,'click','b',1],[3300,'rest'],[4800,'move','c'],[5600,'click','c',2],[6100,'rest'],[7600,'move','d'],[8400,'click','d',3],[8900,'rest'],[10800,'move','a'],[11600,'click','a',0],[12100,'rest']]},
+  s04:{poster:0,loop:10000,beats:[[0,'step',0],[2400,'step',1],[4800,'step',2],[7400,'step',3]]},
+  s05:{poster:3,loop:8100,beats:[[0,'step',0],[1700,'step',1],[3400,'step',2],[5100,'step',3]]},
+  s06:{poster:2,loop:11500,beats:[[0,'step',0],[2400,'move','b'],[3200,'click','b',1],[3700,'rest'],[5600,'move','c'],[6400,'click','c',2],[6900,'rest'],[9400,'move','a'],[10200,'click','a',0],[10700,'rest']]},
+  s07:{poster:0,loop:11100,beats:[[0,'step',0],[2400,'move','b'],[3200,'click','b',1],[3700,'rest'],[5600,'move','c'],[6400,'click','c',2],[6900,'rest'],[9000,'move','a'],[9800,'click','a',0],[10300,'rest']]},
+  s08:{poster:2,loop:7700,beats:[[0,'step',0],[1500,'step',1],[3500,'move','run'],[4300,'click','run',2],[4800,'rest']]},
+  s09:{poster:7,loop:11200,beats:[[0,'step',0],[1100,'step',1],[2200,'step',2],[3300,'step',3],[4400,'step',4],[5500,'step',5],[6600,'step',6],[8200,'step',7]]},
+  s10:{poster:5,loop:10200,beats:[[0,'step',0],[1100,'step',1],[2200,'step',2],[3300,'step',3],[4600,'move','run'],[5400,'click','run',4],[5900,'rest'],[7400,'step',5]]},
+  s11:{poster:4,loop:9600,beats:[[0,'step',0],[1200,'step',1],[2400,'step',2],[3900,'move','run'],[4700,'click','run',3],[5200,'rest'],[6600,'step',4]]},
+  s12:{poster:3,loop:8200,beats:[[0,'step',0],[1300,'move','run'],[2100,'click','run',1],[2600,'rest'],[3800,'step',2],[5400,'step',3]]},
+  s13:{poster:1,loop:8200,beats:[[0,'step',0],[1500,'step',1],[3900,'step',2],[5600,'step',3]]},
+  s14:{poster:3,loop:10500,beats:[[0,'step',0],[1300,'step',1],[3300,'move','b'],[4100,'click','b',2],[4600,'rest'],[5600,'step',3],[8400,'move','a'],[9200,'click','a',0],[9700,'rest']]}
+};
+const CURSOR='<svg height="24" width="24" viewBox="0 0 32 32" fill="none"><g transform="translate(9 6)"><path d="m6.148 18.473 1.863-1.003 1.615-.839-2.568-4.816h4.332l-11.379-11.408v16.015l3.316-3.221z" fill="#fff"/><path d="m6.431 17 1.765-.941-2.775-5.202h3.604l-8.025-8.043v11.188l2.53-2.442z" fill="#000"/></g></svg>';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=s=>{const out=new Set();String(s).split(',').forEach(p=>{const[a,b]=p.split('-').map(Number);for(let i=a;i<=(isNaN(b)?a:b);i++)out.add(i)});return out};
+
+document.querySelectorAll('.stage[data-stage]').forEach(st=>{
+  const def=SCENES[st.dataset.stage];if(!def)return;
+  const ons=[...st.querySelectorAll('[data-on]')].map(el=>[el,steps(el.dataset.on)]);
+  const offs=[...st.querySelectorAll('[data-off]')].map(el=>[el,steps(el.dataset.off)]);
+  const movers=[...st.querySelectorAll('[data-at]')].map(el=>[el,el.dataset.at.split(/\s+/).map(p=>{const[k,v]=p.split(':');return[+k,v]})]);
+  let cur=null;
+  if(def.beats.some(b=>b[1]==='move')){cur=document.createElement('div');cur.className='cur';cur.innerHTML=CURSOR;st.appendChild(cur)}
+  let s=0,timers=[],running=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),b=st.getBoundingClientRect();return{x:a.left-b.left-st.clientLeft,y:a.top-b.top-st.clientTop,w:a.width,h:a.height}};
+  function place(anim){movers.forEach(([el,keys])=>{
+    let slot=keys[0][1];keys.forEach(([k,v])=>{if(k<=s)slot=v});
+    const r=rel(st.querySelector('[data-slot="'+slot+'"]')),pad=+(el.dataset.pad||0);
+    el.classList.toggle('go',anim);el.style.width=(r.w+2*pad)+'px';
+    el.style.transform='translate('+(r.x-pad)+'px,'+(r.y+(r.h-el.offsetHeight)/2)+'px)';
+  })}
+  function set(n,anim=true){
+    s=n;st.dataset.s=n;
+    ons.forEach(([el,on])=>el.classList.toggle('on',on.has(n)));
+    offs.forEach(([el,on])=>el.classList.toggle('off',on.has(n)));
+    place(anim);
+  }
+  const at=p=>{if(cur)cur.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  const rest=()=>({x:st.clientWidth-40,y:st.clientHeight-30});
+  const on=t=>{const r=rel(st.querySelector('[data-t="'+t+'"]'));return{x:r.x+Math.min(r.w*.62,r.w-8),y:r.y+r.h*.7}};
+  const snapCur=()=>{if(!cur)return;cur.style.transition='none';at(rest());cur.offsetWidth;cur.style.transition=''};
+  const act={step:b=>set(b[2]),move:b=>at(on(b[2])),rest:()=>at(rest()),
+    click:b=>{cur.classList.add('down');setTimeout(()=>{cur.classList.remove('down');set(b[3])},120)},
+    drag:b=>{cur.classList.add('down');set(b[3]);at(on(b[2]));setTimeout(()=>cur.classList.remove('down'),1000)}};
+  function loop(){timers=def.beats.map(b=>setTimeout(()=>act[b[1]](b),b[0]));timers.push(setTimeout(loop,def.loop))}
+  function start(){if(running)return;running=true;st.classList.add('run');loop()}
+  function stop(){if(!running)return;running=false;st.classList.remove('run');timers.forEach(clearTimeout);timers=[];set(0,false);snapCur()}
+  function layout(){
+    if(def.compact||st.dataset.compact)st.classList.toggle('compact',st.clientWidth<+(st.dataset.compact||def.compact));
+    place(false);if(!running)snapCur();
+  }
+  set(0,false);layout();new ResizeObserver(layout).observe(st);
+  if(reduce){if(cur)cur.style.display='none';set(def.poster,false);return}
+  new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&st.offsetWidth?start():stop()),{threshold:.4}).observe(st);
+  st.closest('details').addEventListener('toggle',e=>{if(!e.target.open)stop()});
+});
+</script>
+</body></html>
